@@ -1,0 +1,79 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "AutoClip Docs",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#22C55E",
+    "dark": "#15803D"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://autoclip.tv"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/zhouxiaoka/autoclip"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Download",
+      "href": "https://github.com/zhouxiaoka/autoclip/releases/latest"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/zhouxiaoka/autoclip",
+      "website": "https://autoclip.tv"
+    }
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "en/introduction",
+              "en/quickstart",
+              "en/providers"
+            ]
+          },
+          {
+            "group": "CLI, MCP & Self-Hosting",
+            "pages": [
+              "en/mcp",
+              "en/docker",
+              "en/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "cn",
+        "groups": [
+          {
+            "group": "快速上手",
+            "pages": [
+              "cn/introduction",
+              "cn/quickstart",
+              "cn/providers"
+            ]
+          },
+          {
+            "group": "CLI、MCP 与自部署",
+            "pages": [
+              "cn/mcp",
+              "cn/docker",
+              "cn/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

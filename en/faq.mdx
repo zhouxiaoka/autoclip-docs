@@ -1,0 +1,30 @@
+---
+title: "Troubleshooting & FAQ"
+description: "Common installation, provider validation, and export fixes."
+---
+
+## macOS says "App is damaged" or "Unidentified developer"
+
+Until Apple Developer ID notarization is complete, right-click **AutoClip.app** → **Open** on first launch (or go to **System Settings → Privacy & Security → Open Anyway**).
+
+## Windows SmartScreen warning
+
+We have applied to the **SignPath Foundation** open-source Windows code-signing program. Until signed builds ship, click **More info → Run anyway** on the SmartScreen prompt if you downloaded directly from [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases).
+
+## `Invalid wheel filename` when installing CLI manually
+
+Prefer installing directly from PyPI:
+
+```bash
+pip install autoclip-mcp
+# or
+uvx autoclip-mcp
+```
+
+If installing a downloaded `.whl` file offline, keep the exact original PEP 427 filename (`autoclip_mcp-x.y.z-py3-none-any.whl`) without shortening or renaming it.
+
+## Need more help?
+
+- Bug reports: [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
+- Feature ideas & Q&A: [GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
+- Contact: `hi@autoclip.tv`

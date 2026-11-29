@@ -1,0 +1,26 @@
+---
+title: "AI Providers & Models"
+description: "Recommended providers, local Ollama setup, and common troubleshooting."
+---
+
+AutoClip separates **Highlight Analysis**, **Visual Understanding**, **Speech Recognition (ASR)**, and **Cover Generation** so you can mix and match cloud and local models.
+
+## Recommended Cloud Providers
+
+| Provider | Best For | Recommended Model |
+| --- | --- | --- |
+| **Alibaba Bailian (DashScope)** | Fast, affordable Chinese & English clipping | `qwen-plus` / `qwen3.8-flash` |
+| **DeepSeek** | Low-cost text highlight analysis | `deepseek-flash` |
+| **Google Gemini** | Multimodal video + vision understanding | `gemini-2.5-flash` |
+| **MiniMax (Standard & Token Plan)** | OpenAI-compatible `https://api.minimaxi.com/v1` (CN) / `https://api.minimax.io/v1` (Intl) | `MiniMax-M3.1-Flash` |
+| **OpenAI / OpenRouter / 88API / APIMart** | Multi-model relays & custom endpoints | Any OpenAI-compatible chat model |
+
+## 100% Local with Ollama
+
+1. Start Ollama locally (`http://localhost:11434/v1`).
+2. Pull a recommended model such as `qwen2.5:7b` or `qwen3.5:9b`.
+3. In **Settings → AI Models**, select **Ollama**, click **Test & Enable**, and AutoClip automatically handles `think: false` for hybrid reasoning models.
+
+## Custom HTTP Headers & Reasoning Effort
+
+For custom OpenAI-compatible gateways, open **Advanced Request Options** on the provider card to set custom HTTP headers, `reasoning_effort`, or extra JSON body fields.

@@ -1,0 +1,30 @@
+---
+title: "常见问题与故障排查"
+description: "安装拦截、模型校验失败、离线安装等高频问题解答。"
+---
+
+## macOS 提示“无法验证开发者”或“已损坏”
+
+在完成 Apple 公证之前，首次打开请**右键点击 AutoClip.app → 打开**，或在「系统设置 → 隐私与安全性」中点击「仍要打开」。
+
+## Windows 出现 SmartScreen 蓝屏拦截
+
+我们已提交 **SignPath Foundation** 开源 Windows 代码签名申请。在签名正式生效前，若安装包来自官方 [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases)，点击「更多信息 → 仍要运行」即可。
+
+## 手动安装 CLI 报 `Invalid wheel filename`
+
+推荐直接从 PyPI 一键安装：
+
+```bash
+pip install autoclip-mcp
+# 或
+uvx autoclip-mcp
+```
+
+若需要离线安装 `.whl` 文件，**请保留原始完整文件名**（`autoclip_mcp-x.y.z-py3-none-any.whl`），不要改短或重命名。
+
+## 反馈与联系
+
+- Bug 反馈：[GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
+- 需求建议与交流：[GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
+- 官方邮箱：`hi@autoclip.tv`

@@ -1,0 +1,26 @@
+---
+title: "大模型与服务商配置指南"
+description: "推荐云端服务商、本地 Ollama 与 MiniMax Token Plan 配置方法。"
+---
+
+AutoClip 将**高光分析、画面理解、语音转写（ASR）、AI 封面**拆分为独立槽位，你可以自由混搭云端 API 和本地模型。
+
+## 推荐云端服务商
+
+| 服务商 | 适用场景 | 推荐模型 |
+| --- | --- | --- |
+| **阿里云百炼（DashScope）** | 国内直连稳定、性价比高 | `qwen-plus` / `qwen3.8-flash` |
+| **DeepSeek** | 超低成本文本高光分析 | `deepseek-flash` |
+| **Google Gemini** | 强多模态与视觉理解 | `gemini-2.5-flash` |
+| **MiniMax（标准 Key 与 Token Plan）** | OpenAI 兼容端点 `https://api.minimaxi.com/v1`（国内）或 `https://api.minimax.io/v1`（国际） | `MiniMax-M3.1-Flash` |
+| **88API / APIMart / OpenRouter / 自定义中转** | 多模型聚合与中转网关 | 任意 OpenAI 兼容对话模型 |
+
+## 100% 本地运行（Ollama）
+
+1. 在本机启动 Ollama（默认地址 `http://localhost:11434/v1`）。
+2. 拉取推荐模型（如 `qwen2.5:7b` 或 `qwen3.5:9b`）。
+3. 在 **设置 → 服务商与模型** 中选择 **Ollama** 并点击 **测试并启用**（AutoClip 会自动为 Qwen3/3.5 等混合思考模型关闭默认深度思考以加快结构化输出）。
+
+## 自定义请求头与 `reasoning_effort`
+
+如果使用自建网关或第三方中转站，可在服务商详情的 **高级请求参数** 中配置自定义 HTTP Headers、`reasoning_effort` 与额外 JSON 请求体参数。
