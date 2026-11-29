@@ -1,0 +1,55 @@
+---
+title: "Game Streams & Live Replays"
+description: "Capture clutch gaming highlights directly from OBS Replay Buffer or import Twitch and YouTube VODs in AutoClip v1.6."
+---
+
+Starting in **v1.6**, AutoClip includes a dedicated **Game Live Replays** workflow built for streamers and gaming creators. Capture instant replays directly from **OBS Studio** while you play, or pull highlights from **Twitch and YouTube livestreams** without downloading giant multi-hour files by hand.
+
+## 1. Connect OBS Replay Buffer
+
+AutoClip monitors your OBS Replay Buffer output folder (or connects to OBS directly) so every time you press your replay hotkey after a clutch play, the clip lands inside AutoClip ready for vertical formatting and highlight packaging.
+
+<Frame caption="Game Live Replays dashboard — monitor live OBS replay captures">
+  <img src="/images/v1.6/en-02-replays-obs.jpg" alt="Game Live Replays OBS dashboard" />
+</Frame>
+
+<Steps>
+  <Step title="Enable Replay Buffer in OBS Studio">
+    In OBS Studio, open **Settings → Output → Replay Buffer**, enable **Replay Buffer**, and set a buffer length (typically 30–120 seconds) plus a convenient **Save Replay** hotkey.
+  </Step>
+  <Step title="Configure OBS Settings in AutoClip">
+    Open **Game Live Replays** in AutoClip and configure your OBS WebSocket / replay folder path, target aspect ratio (such as stacked facecam + gameplay 9:16), and auto-packaging template.
+  </Step>
+  <Step title="Capture & Auto-Package While Streaming">
+    Hit your OBS hotkey mid-stream. AutoClip picks up the saved replay automatically, transcribes commentary, scores excitement peaks, and prepares a ready-to-post vertical card.
+  </Step>
+</Steps>
+
+<Frame caption="OBS Replay Settings — configure capture directory, WebSocket connection, and packaging defaults">
+  <img src="/images/v1.6/en-03-replays-obs-settings.jpg" alt="OBS Replay Settings in AutoClip" />
+</Frame>
+
+## 2. Import Twitch & YouTube Stream VODs
+
+Already finished a 4-hour stream? Switch to the **Twitch / Stream Import** tab to paste a Twitch VOD or YouTube Live URL. AutoClip fetches the stream segments, locates high-energy reactions and commentary spikes, and slices them into short-form candidates.
+
+<Frame caption="Twitch & Stream VOD Import — pull highlights directly from livestream URLs">
+  <img src="/images/v1.6/en-04-replays-twitch.jpg" alt="Twitch VOD and stream import" />
+</Frame>
+
+<Tip>
+  **Subscriber-Only or Age-Restricted VODs:** If a Twitch or YouTube VOD fails to download, enable browser cookie import in the URL import dialog so AutoClip can authenticate using your local browser session.
+</Tip>
+
+## 3. Review Highlight Result Cards
+
+Every captured replay or extracted VOD moment appears as an interactive **Result Card** showing the generated hook title, duration, platform preview, and one-click export or publish controls.
+
+<Frame caption="Generated highlight result card — preview, edit captions, and export to Shorts/TikTok/Reels">
+  <img src="/images/v1.6/en-05-result-card.jpg" alt="Generated highlight result card" />
+</Frame>
+
+## Next Steps
+
+- Customize your gaming channel's look with [AI Style Cloner & 34+ Templates](/en/workflows/style-cloner).
+- Auto-generate click-worthy covers and publish across platforms in [Packaging & Publishing](/en/workflows/packaging-and-publish).

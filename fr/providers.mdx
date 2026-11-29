@@ -1,0 +1,65 @@
+---
+title: "Fournisseurs d'IA et modèles locaux"
+description: "Connectez des fournisseurs de LLM cloud (OpenAI, Gemini, DeepSeek, MiniMax, DashScope, APIMart) ou travaillez 100 % hors ligne avec Ollama en local."
+---
+
+AutoClip sépare l'**Analyse des moments forts**, la **Compréhension visuelle (Cloneur de style et couvertures)**, la **Reconnaissance vocale (ASR)** et la **Génération de métadonnées**, vous permettant de combiner librement API cloud et modèles locaux sans aucune dépendance à un fournisseur unique.
+
+<Frame caption="Paramètres → Modèles d'IA — configurez des fournisseurs cloud, des passerelles personnalisées ou Ollama en local">
+  <img src="/images/feature-models.png" alt="Paramètres des fournisseurs et modèles d'IA dans AutoClip" />
+</Frame>
+
+## Fournisseurs cloud pris en charge
+
+| Fournisseur | URL de base / Compatibilité | Modèles recommandés | Idéal pour |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | API officielle OpenAI (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | Évaluation équilibrée des moments forts en anglais/multilingue et tâches de vision |
+| **Google Gemini** | Google AI Studio / API Gemini | `gemini-2.5-flash` | Compréhension multimodale vidéo + vision (Cloneur de style, couvertures), offre gratuite généreuse |
+| **DeepSeek** | API officielle DeepSeek | `deepseek-chat` / `deepseek-flash` | Analyse textuelle des moments forts à faible coût et haute précision |
+| **MiniMax (Standard & Token Plan)** | Compatible OpenAI : `https://api.minimaxi.com/v1` (CN) ou `https://api.minimax.io/v1` (Global) | `MiniMax-M3.1-Flash` | Découpage rapide et économique avec point de terminaison `/v1` compatible OpenAI |
+| **Alibaba Bailian (DashScope / Qwen)** | Mode DashScope / compatible OpenAI | `qwen-plus`, `qwen3.8-flash` | Découpage rapide de podcasts en chinois, anglais et bilingues |
+| **APIMart / OpenRouter / Relais personnalisés** | Toute passerelle `/v1` compatible OpenAI | Tout modèle chat/vision compatible OpenAI | Accès à plusieurs modèles amont via une clé unique |
+
+<Note>
+  **Point de terminaison MiniMax Token Plan :** lorsque vous utilisez une clé API MiniMax Token Plan ou Standard, assurez-vous que l'URL de base pointe vers le point de terminaison `/v1` compatible OpenAI (`https://api.minimaxi.com/v1` pour la Chine continentale ou `https://api.minimax.io/v1` pour l'international) et sélectionnez `MiniMax-M3.1-Flash` (ou l'identifiant du modèle inclus dans votre abonnement).
+</Note>
+
+## 100 % local avec Ollama
+
+Exécutez AutoClip entièrement hors ligne et sans aucun coût par jeton grâce à [Ollama](https://ollama.com/) (ou LM Studio) :
+
+<Steps>
+  <Step title="Démarrer Ollama et télécharger un modèle">
+    Installez Ollama et téléchargez un modèle recommandé adapté à votre RAM/VRAM :
+
+    ```bash
+    ollama pull qwen2.5:7b
+    # ou pour un meilleur raisonnement/qualité multilingue sur les machines avec 16 Go+ de RAM :
+    ollama pull qwen3.5:9b
+    ```
+  </Step>
+  <Step title="Sélectionner Ollama dans les paramètres d'AutoClip">
+    Ouvrez **Paramètres → Modèles d'IA**, choisissez **Ollama** (point de terminaison par défaut `http://localhost:11434/v1`), sélectionnez votre modèle téléchargé et cliquez sur **Tester et activer**.
+  </Step>
+  <Step title="Gestion automatique du raisonnement hybride Qwen3">
+    Les modèles à raisonnement hybride tels que **Qwen3 / Qwen3.5** peuvent émettre de longues chaînes `<think>` qui ralentissent l'extraction JSON des moments forts. AutoClip envoie automatiquement `think: false` lors de la validation Ollama et des appels de découpage structuré afin que les exécutions locales restent rapides et déterministes.
+  </Step>
+</Steps>
+
+## Matrice de comparaison : Local vs Cloud
+
+| Critère | API Cloud (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 100 % Local (Ollama + Whisper/SenseVoice local) |
+| :--- | :--- | :--- |
+| **Matériel requis** | N'importe quel ordinateur portable (8 Go de RAM) | 16 Go+ de RAM (Apple Silicon ou GPU NVIDIA recommandé) |
+| **Vitesse (vidéo d'1 h)** | Rapide (généralement 20–60 s pour l'analyse LLM) | Dépend du GPU local ou de la mémoire unifiée |
+| **Coût** | Paiement à l'usage (souvent \$0.02–\$0.05 par heure de vidéo ; offres gratuites disponibles) | \$0 de coût récurrent |
+| **Confidentialité** | Seules les transcriptions (et des images optionnelles pour la vision) sont envoyées au fournisseur choisi | 100 % isolé (air-gapped) — rien ne quitte votre ordinateur |
+| **Meilleur cas d'usage** | Créateurs quotidiens, podcasts multilingues, Cloneur de style IA | Rushs d'entreprise sensibles, déplacements hors ligne, traitements par lots à coût nul |
+
+## Options de requête avancées
+
+Si vous vous connectez via un proxy d'entreprise ou une passerelle personnalisée compatible OpenAI, développez **Options de requête avancées** sur la carte du fournisseur pour configurer :
+
+- Des en-têtes HTTP personnalisés (pour l'authentification de la passerelle ou les balises de routage)
+- Des surcharges de `reasoning_effort` pour les modèles capables de raisonnement
+- Des paramètres supplémentaires dans le corps JSON transmis directement au point de terminaison amont

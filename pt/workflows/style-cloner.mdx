@@ -1,0 +1,59 @@
+---
+title: "AI Style Cloner e 34+ Templates"
+description: "Clone estilos visuais de qualquer clipe de referência com o AI Style Cloner (v1.6.4) e personalize mais de 34 templates de vídeo integrados."
+---
+
+Todo canal tem uma identidade visual reconhecível — combinações de fontes, ritmo das legendas, cores de destaque, margens de enquadramento e elementos editoriais. Com o **AI Style Cloner (v1.6.4)** e **mais de 34 templates integrados**, o AutoClip permite adotar um visual validado com um clique ou extrair um estilo personalizado diretamente de qualquer clipe de referência.
+
+## Clone Qualquer Estilo com o AI Style Cloner
+
+Em vez de ajustar manualmente dezenas de controles deslizantes de fonte, contorno, sombra e layout, envie um vídeo ou quadro de referência para o **AI Style Cloner**. O AutoClip analisa a hierarquia tipográfica, a paleta de cores, o tratamento das legendas e a geometria de enquadramento, gerando uma predefinição reutilizável que você pode aplicar em todos os seus próximos clipes.
+
+<Frame caption="Barra do AI Style Cloner — inicie a extração de estilo diretamente pelo seletor de templates">
+  <img src="/images/v1.6/style-cloner-bar.png" alt="Barra do AI Style Cloner" />
+</Frame>
+
+<Steps>
+  <Step title="Abrir o AI Style Cloner">
+    Clique no botão **AI Style Cloner** na barra de templates da tela de importação ou dentro do Studio.
+  </Step>
+  <Step title="Fornecer um Clipe de Referência ou Captura de Tela">
+    Envie um clipe curto de referência ou captura de tela cujo estilo de legenda, tratamento de título e layout você deseja reproduzir.
+  </Step>
+  <Step title="Inspecionar e Salvar Sua Predefinição Clonada">
+    Revise os tokens de cor extraídos, a tipografia e a pré-visualização do layout no modal. Ajuste qualquer detalhe se desejar e salve como um template personalizado reutilizável para o seu canal.
+  </Step>
+</Steps>
+
+<Frame caption="Modal do AI Style Cloner — analise referências visuais e salve um template reutilizável">
+  <img src="/images/v1.6/style-cloner-modal.png" alt="Modal do AI Style Cloner" />
+</Frame>
+
+<Note>
+  O AI Style Cloner usa um modelo com capacidade de visão (como Google Gemini `gemini-2.5-flash` ou OpenAI GPT-4o / GPT-4.1) configurado em **Configurações → Modelos de IA**. Veja [Provedores de IA e Modelos Locais](/pt/providers) para conferir a configuração do seu modelo de visão.
+</Note>
+
+## Explore Mais de 34 Templates Integrados
+
+O AutoClip traz **mais de 34 templates prontos para produção** que cobrem comentários editoriais, entrevistas em podcast, legendas cinéticas de estilo street, faixas de notícias, letterbox cinematográfico e retratos com profundidade 3D.
+
+Navegue pelas pré-visualizações ao vivo na [Galeria de Templates do AutoClip](https://autoclip.tv/templates/).
+
+| Família de Templates | Melhor Para | Características Visuais |
+| :--- | :--- | :--- |
+| **Editorial** | Podcasts, entrevistas com fundadores, ensaios | Hierarquia limpa serif/sans, faixa de título no topo, fólio opcional do canal |
+| **Street** | Shorts de alta energia, TikTok, Reels | Legendas cinéticas palavra por palavra em destaque, contornos de alto contraste |
+| **News** | Atualizações de tecnologia, comentários, notícias urgentes | Tarja inferior (lower-third), enquadramento nítido em estilo noticiário |
+| **Cinema** | Narrativas, documentários, ensaios no YouTube | Enquadramento letterbox, legendas sutis cinematográficas, interface minimalista |
+| **3D Depth** | Vídeos falando para a câmera e monólogos | Camadas com separação de profundidade e tipografia atrás do apresentador |
+
+## Alternância do Fólio Editorial do Canal
+
+Os templates editoriais incluem uma opção de **Fólio Editorial do Canal** (metadados de cabeçalho/rodapé como nome do canal, número do episódio ou @arroba).
+
+- **Ative** para séries de podcasts com marca e quadros recorrentes em que o enquadramento consistente dos episódios fortalece o reconhecimento do público.
+- **Desative** diretamente nas opções do template quando quiser um visual limpo em tela cheia, sem textos de cabeçalho ou rodapé.
+
+<Tip>
+  Todos os templates integrados e clonados também ficam acessíveis pela CLI e pelo servidor MCP através das ferramentas `list_styles` e `start_quick_output`. Veja [CLI e Servidor MCP](/pt/mcp).
+</Tip>

@@ -1,0 +1,55 @@
+---
+title: "Streams de jeu et replays en direct"
+description: "Capturez vos meilleures actions de jeu directement depuis le tampon de relecture OBS ou importez des VOD Twitch et YouTube dans AutoClip v1.6."
+---
+
+À partir de la **v1.6**, AutoClip inclut un workflow dédié aux **Replays de jeu en direct** conçu pour les streamers et créateurs gaming. Capturez des replays instantanés directement depuis **OBS Studio** pendant que vous jouez, ou extrayez des moments forts depuis vos **streams Twitch et YouTube** sans avoir à télécharger manuellement d'énormes fichiers de plusieurs heures.
+
+## 1. Connecter le tampon de relecture OBS
+
+AutoClip surveille le dossier de sortie du tampon de relecture OBS (ou se connecte directement à OBS) : chaque fois que vous appuyez sur votre raccourci de replay après une action décisive, le clip arrive dans AutoClip prêt pour la mise en forme verticale et l'habillage.
+
+<Frame caption="Tableau de bord Replays de jeu en direct — surveillez les captures de replay OBS en direct">
+  <img src="/images/v1.6/en-02-replays-obs.jpg" alt="Tableau de bord OBS Replays de jeu en direct" />
+</Frame>
+
+<Steps>
+  <Step title="Activer le tampon de relecture dans OBS Studio">
+    Dans OBS Studio, ouvrez **Paramètres → Sortie → Tampon de relecture**, activez le **Tampon de relecture**, et définissez une durée de tampon (généralement 30 à 120 secondes) ainsi qu'un raccourci pratique **Enregistrer la relecture**.
+  </Step>
+  <Step title="Configurer les paramètres OBS dans AutoClip">
+    Ouvrez **Replays de jeu en direct** dans AutoClip et configurez votre connexion WebSocket OBS / chemin du dossier de replays, le format cible (par exemple webcam + gameplay empilés en 9:16) et le modèle d'habillage automatique.
+  </Step>
+  <Step title="Capturer et habiller automatiquement pendant le stream">
+    Appuyez sur votre raccourci OBS en plein stream. AutoClip récupère automatiquement le replay enregistré, transcrit les commentaires, évalue les pics d'intensité et prépare une carte verticale prête à publier.
+  </Step>
+</Steps>
+
+<Frame caption="Paramètres de replay OBS — configurez le répertoire de capture, la connexion WebSocket et les options d'habillage par défaut">
+  <img src="/images/v1.6/en-03-replays-obs-settings.jpg" alt="Paramètres de replay OBS dans AutoClip" />
+</Frame>
+
+## 2. Importer des VOD de streams Twitch et YouTube
+
+Vous venez de terminer un stream de 4 heures ? Passez à l'onglet **Import Twitch / Stream** pour coller une URL de VOD Twitch ou de YouTube Live. AutoClip récupère les segments du stream, repère les réactions intenses et les pics de commentaires, puis les découpe en candidats de formats courts.
+
+<Frame caption="Import de VOD Twitch et de streams — extrayez des moments forts directement depuis des URL de live">
+  <img src="/images/v1.6/en-04-replays-twitch.jpg" alt="Import de VOD Twitch et de streams" />
+</Frame>
+
+<Tip>
+  **VOD réservées aux abonnés ou soumises à une limite d'âge :** si le téléchargement d'une VOD Twitch ou YouTube échoue, activez l'importation des cookies du navigateur dans la boîte de dialogue d'importation d'URL afin qu'AutoClip puisse s'authentifier via votre session de navigateur locale.
+</Tip>
+
+## 3. Passer en revue les cartes de résultats
+
+Chaque replay capturé ou moment extrait d'une VOD apparaît sous forme de **Carte de résultat** interactive affichant le titre d'accroche généré, la durée, l'aperçu par plateforme et les commandes d'exportation ou de publication en un clic.
+
+<Frame caption="Carte de résultat générée — prévisualisez, modifiez les sous-titres et exportez vers Shorts/TikTok/Reels">
+  <img src="/images/v1.6/en-05-result-card.jpg" alt="Carte de résultat générée" />
+</Frame>
+
+## Étapes suivantes
+
+- Personnalisez l'apparence de votre chaîne gaming avec [Cloneur de style IA et 34+ modèles](/fr/workflows/style-cloner).
+- Générez automatiquement des couvertures percutantes et publiez sur plusieurs plateformes dans [Habillage et publication](/fr/workflows/packaging-and-publish).

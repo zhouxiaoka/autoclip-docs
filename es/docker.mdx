@@ -1,0 +1,118 @@
+---
+title: "Autoalojamiento con Docker"
+description: "Despliega AutoClip en Linux, Mac Intel o servidores privados mediante Docker Compose con volúmenes persistentes y guía para proxy inverso."
+---
+
+Usa Docker Compose para ejecutar AutoClip en servidores Linux, Macs Intel, dispositivos NAS o cualquier entorno donde prefieras una interfaz web accesible desde el navegador.
+
+**Requisitos previos:** Docker Engine y Docker Compose v2 (`docker compose`), además de espacio suficiente en disco para material fuente, modelos locales, cachés y exportaciones renderizadas.
+
+## Inicio rápido con Docker Compose
+
+<Steps>
+  <Step title="Clona el repositorio y crea .env">
+    ```bash
+    git clone https://github.com/zhouxiaoka/autoclip.git
+    cd autoclip
+    cp env.example .env
+    ```
+
+    Edita `.env` para configurar tu proveedor de IA predeterminado (o déjalo para configurarlo desde la interfaz web de ajustes tras el arranque):
+
+    ```dotenv
+    LLM_PROVIDER=dashscope
+    API_MODEL_NAME=qwen-plus
+    API_DASHSCOPE_API_KEY=your_api_key
+    ```
+  </Step>
+
+  <Step title="Prepara los directorios montados por bind">
+    Crea los directorios en el host y asigna la propiedad al usuario `autoclip` del contenedor para que las escrituras en SQLite y las subidas multimedia funcionen sin errores en Linux:
+
+    ```bash
+    mkdir -p data logs uploads
+    docker compose build
+    docker compose run --rm --no-deps --user root --entrypoint sh autoclip \
+      -c 'chown -R autoclip:autoclip /app/data /app/logs /app/uploads'
+    ```
+  </Step>
+
+  <Step title="Inicia la pila">
+    ```bash
+    docker compose up -d
+    docker compose ps
+    ```
+  </Step>
+</Steps>
+
+## Endpoints de servicio predeterminados
+
+| Servicio | URL predeterminada | Notas |
+| :--- | :--- | :--- |
+| **Interfaz web** | `http://localhost:3000` | AutoClip Studio y panel principal |
+| **Documentación de API del backend** | `http://localhost:8000/docs` | Documentación interactiva OpenAPI |
+| **Comprobación de estado** | `http://localhost:8000/api/v1/health/` | Devuelve HTTP 200 cuando el backend está listo |
+| **Monitor Flower** | `http://localhost:5555` | Monitor de colas y workers de Celery (solo redes de confianza) |
+
+## Volúmenes persistentes y copias de seguridad
+
+El archivo `docker-compose.yml` predeterminado persiste todo el estado mediante montajes bind:
+
+| Ruta en el host | Ruta en el contenedor | Datos almacenados |
+| :--- | :--- | :--- |
+| `./data` | `/app/data` | Base de datos SQLite, metadatos de proyectos, clips renderizados y ajustes de la aplicación |
+| `./logs` | `/app/logs` | Registros de la aplicación y de los workers |
+| `./uploads` | `/app/uploads` | Material fuente subido y transcripciones |
+
+Para respaldar tu instancia de forma segura, espera a que terminen las tareas activas, detén la pila y archiva los directorios montados junto con `.env`:
+
+```bash
+docker compose stop
+tar -czf "../autoclip-backup-$(date +%Y%m%d-%H%M%S).tar.gz" data logs uploads .env
+docker compose start
+```
+
+<Warning>
+  Las copias de seguridad contienen tu archivo `.env` y las claves de API guardadas de tus proveedores. Guarda los archivos comprimidos en un lugar seguro y nunca los subas a un repositorio público.
+</Warning>
+
+## Variables de entorno y Ollama en el host
+
+Principales variables de entorno admitidas en `.env` (consulta `env.example` para ver la lista completa):
+
+- `LLM_PROVIDER`: Clave del proveedor activo (`openai`, `gemini`, `deepseek`, `minimax`, `dashscope`, `ollama`, etc.)
+- `API_MODEL_NAME`: Nombre del modelo predeterminado para análisis de momentos destacados
+- `OPENAI_BASE_URL`: URL base personalizada para pasarelas compatibles con OpenAI u Ollama en el host
+
+Para conectar los contenedores con **Ollama ejecutándose en tu máquina anfitriona**:
+
+```dotenv
+LLM_PROVIDER=ollama
+OPENAI_BASE_URL=http://host.docker.internal:11434/v1
+API_MODEL_NAME=qwen2.5:7b
+```
+
+En Docker Engine sobre Linux, añade `extra_hosts` tanto bajo `autoclip` como bajo `celery-worker` en `docker-compose.yml` para que `host.docker.internal` resuelva hacia la puerta de enlace del host:
+
+```yaml
+extra_hosts:
+  - "host.docker.internal:host-gateway"
+```
+
+## Proxy inverso y consejos de seguridad
+
+La pila predeterminada está pensada para uso local o en redes LAN de confianza. Si expones AutoClip detrás de **Nginx**, **Caddy** o **Traefik**:
+
+- **Nunca expongas Redis (`6379`) ni Flower (`5555`)** a Internet público. Enlázalos a `127.0.0.1` o protégelos detrás de una VPN o autenticación Zero-Trust.
+- **Aumenta los límites de tamaño de subida y los tiempos de espera**: Las subidas de video y exportaciones largas con FFmpeg requieren límites amplios en el proxy (por ejemplo `client_max_body_size 4G;` y un `proxy_read_timeout` extendido en Nginx).
+- **Habilita el paso de WebSockets**: Reenvía las cabeceras `Upgrade` y `Connection` para que las actualizaciones de progreso en tiempo real lleguen con fluidez al navegador.
+- **Exige autenticación**: Coloca AutoClip detrás de Basic Auth, Authelia, Authentik o Cloudflare Access cuando lo alojes en un dominio público.
+
+## Actualización y mantenimiento
+
+```bash
+git pull --ff-only
+docker compose up -d --build
+```
+
+Usa `docker compose logs --tail=100 autoclip celery-worker` para inspeccionar los registros de ejecución en cualquier momento.

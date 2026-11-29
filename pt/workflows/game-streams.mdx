@@ -1,0 +1,55 @@
+---
+title: "Streams de Jogos e Replays ao Vivo"
+description: "Capture jogadas decisivas diretamente do OBS Replay Buffer ou importe VODs da Twitch e do YouTube no AutoClip v1.6."
+---
+
+A partir da **v1.6**, o AutoClip inclui um fluxo dedicado de **Replays de Jogos ao Vivo** desenvolvido para streamers e criadores de conteúdo gamer. Capture replays instantâneos diretamente do **OBS Studio** enquanto joga, ou extraia destaques de **transmissões ao vivo da Twitch e do YouTube** sem precisar baixar arquivos gigantes de várias horas manualmente.
+
+## 1. Conectar o Replay Buffer do OBS
+
+O AutoClip monitora a pasta de saída do Replay Buffer do OBS (ou se conecta diretamente ao OBS) para que, toda vez que você pressionar a tecla de atalho de replay após uma jogada incrível, o clipe apareça dentro do AutoClip pronto para formatação vertical e empacotamento de destaques.
+
+<Frame caption="Painel de Replays de Jogos ao Vivo — monitore capturas de replay do OBS em tempo real">
+  <img src="/images/v1.6/en-02-replays-obs.jpg" alt="Painel de Replays de Jogos ao Vivo do OBS" />
+</Frame>
+
+<Steps>
+  <Step title="Ativar o Replay Buffer no OBS Studio">
+    No OBS Studio, abra **Configurações → Saída → Buffer de Replay**, ative o **Buffer de Replay** e defina uma duração de buffer (normalmente 30–120 segundos) além de uma tecla de atalho prática para **Salvar Replay**.
+  </Step>
+  <Step title="Configurar o OBS no AutoClip">
+    Abra **Replays de Jogos ao Vivo** no AutoClip e configure o caminho do WebSocket / pasta de replay do OBS, a proporção de destino (como facecam + gameplay empilhados em 9:16) e o template de empacotamento automático.
+  </Step>
+  <Step title="Capturar e Empacotar Automaticamente Durante a Live">
+    Pressione sua tecla de atalho do OBS no meio da transmissão. O AutoClip detecta o replay salvo automaticamente, transcreve os comentários, pontua picos de empolgação e prepara um card vertical pronto para postar.
+  </Step>
+</Steps>
+
+<Frame caption="Configurações de Replay do OBS — defina o diretório de captura, conexão WebSocket e padrões de empacotamento">
+  <img src="/images/v1.6/en-03-replays-obs-settings.jpg" alt="Configurações de Replay do OBS no AutoClip" />
+</Frame>
+
+## 2. Importar VODs da Twitch e do YouTube
+
+Já terminou uma live de 4 horas? Alterne para a aba **Importar Twitch / Stream** para colar a URL de um VOD da Twitch ou de uma Live do YouTube. O AutoClip busca os segmentos da transmissão, localiza reações de alta energia e picos de comentários e os recorta em candidatos a clipes curtos.
+
+<Frame caption="Importação de VOD da Twitch e Streams — extraia destaques diretamente de URLs de transmissões ao vivo">
+  <img src="/images/v1.6/en-04-replays-twitch.jpg" alt="Importação de VOD da Twitch e streams" />
+</Frame>
+
+<Tip>
+  **VODs Exclusivos para Inscritos ou com Restrição de Idade:** Se um VOD da Twitch ou do YouTube falhar ao baixar, ative a importação de cookies do navegador na janela de importação por URL para que o AutoClip possa autenticar usando sua sessão local do navegador.
+</Tip>
+
+## 3. Revisar Cards de Resultado dos Destaques
+
+Cada replay capturado ou momento extraído de VOD aparece como um **Card de Resultado** interativo exibindo o título de gancho gerado, a duração, a pré-visualização por plataforma e controles de exportação ou publicação em um clique.
+
+<Frame caption="Card de resultado de destaque gerado — visualize, edite legendas e exporte para Shorts/TikTok/Reels">
+  <img src="/images/v1.6/en-05-result-card.jpg" alt="Card de resultado de destaque gerado" />
+</Frame>
+
+## Próximos Passos
+
+- Personalize o visual do seu canal gamer com o [AI Style Cloner e 34+ Templates](/pt/workflows/style-cloner).
+- Gere capas chamativas automaticamente e publique em várias plataformas em [Empacotamento e Publicação](/pt/workflows/packaging-and-publish).

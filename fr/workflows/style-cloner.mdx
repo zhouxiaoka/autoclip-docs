@@ -1,0 +1,59 @@
+---
+title: "Cloneur de style IA et 34+ modèles"
+description: "Clonez les styles visuels de n'importe quel clip de référence avec le Cloneur de style IA (v1.6.4) et personnalisez plus de 34 modèles vidéo intégrés."
+---
+
+Chaque chaîne possède une signature visuelle reconnaissable — associations de polices, rythme des sous-titres, couleurs d'accentuation, marges de cadrage et habillage éditorial. Grâce au **Cloneur de style IA (v1.6.4)** et à **plus de 34 modèles intégrés**, AutoClip vous permet d'adopter un rendu éprouvé en un clic ou d'extraire un style personnalisé directement depuis n'importe quel clip de référence.
+
+## Cloner n'importe quel style avec le Cloneur de style IA
+
+Au lieu de régler manuellement des dizaines de curseurs de police, de contour, d'ombre et de mise en page, déposez une vidéo ou une image de référence dans le **Cloneur de style IA**. AutoClip analyse sa hiérarchie typographique, sa palette de couleurs, le traitement des sous-titres et la géométrie du cadrage, puis génère un préréglage de modèle réutilisable à appliquer sur tous vos futurs clips.
+
+<Frame caption="Barre du Cloneur de style IA — lancez l'extraction de style directement depuis le sélecteur de modèles">
+  <img src="/images/v1.6/style-cloner-bar.png" alt="Barre du Cloneur de style IA" />
+</Frame>
+
+<Steps>
+  <Step title="Ouvrir le Cloneur de style IA">
+    Cliquez sur le bouton **Cloneur de style IA** dans la barre des modèles sur l'écran d'importation ou dans Studio.
+  </Step>
+  <Step title="Fournir un clip de référence ou une capture d'écran">
+    Téléversez un court clip de référence ou une capture d'écran dont vous souhaitez reproduire le style de sous-titres, le traitement des titres et la mise en page.
+  </Step>
+  <Step title="Inspecter et enregistrer votre préréglage cloné">
+    Vérifiez les jetons de couleur extraits, la typographie et l'aperçu de mise en page dans la fenêtre modale. Ajustez les détails si souhaité, puis enregistrez-le comme modèle personnalisé réutilisable pour votre chaîne.
+  </Step>
+</Steps>
+
+<Frame caption="Fenêtre du Cloneur de style IA — analysez les visuels de référence et enregistrez un modèle réutilisable">
+  <img src="/images/v1.6/style-cloner-modal.png" alt="Fenêtre du Cloneur de style IA" />
+</Frame>
+
+<Note>
+  Le Cloneur de style IA utilise un modèle doté de capacités de vision (tel que Google Gemini `gemini-2.5-flash` ou OpenAI GPT-4o / GPT-4.1) configuré dans **Paramètres → Modèles d'IA**. Consultez [Fournisseurs d'IA et modèles locaux](/fr/providers) pour vérifier votre configuration de modèle vision.
+</Note>
+
+## Explorer plus de 34 modèles intégrés
+
+AutoClip est livré avec **plus de 34 modèles prêts pour la production** couvrant le commentaire éditorial, les interviews podcast, les sous-titres cinétiques de rue, les bandeaux d'actualités, le format cinéma letterbox et les portraits à profondeur 3D.
+
+Parcourez les aperçus visuels en direct dans la [Galerie de modèles AutoClip](https://autoclip.tv/templates/).
+
+| Famille de modèles | Idéal pour | Caractéristiques visuelles |
+| :--- | :--- | :--- |
+| **Editorial** | Podcasts, interviews de fondateurs, essais | Hiérarchie serif/sans épurée, bandeau de titre supérieur, mention de chaîne optionnelle |
+| **Street** | Shorts dynamiques, TikTok, Reels | Sous-titres cinétiques mot par mot en gras, contours à fort contraste |
+| **News** | Actualités tech, commentaires, clips d'info | Bandeau inférieur façon journal TV, cadrage type téléscripteur net |
+| **Cinema** | Storytelling, documentaires, essais YouTube | Cadrage letterbox, sous-titres cinématographiques subtils, habillage minimaliste |
+| **3D Depth** | Face caméra et monologues de créateurs | Calques de profondeur séparant le sujet avec typographie placée derrière l'intervenant |
+
+## Option Mention éditoriale de chaîne (Editorial Channel Folio)
+
+Les modèles éditoriaux incluent un interrupteur **Editorial Channel Folio** (métadonnées d'en-tête et de pied de page telles que le nom de la chaîne, le numéro d'épisode ou le pseudo).
+
+- **Activez-le** pour les séries de podcasts de marque et les rubriques récurrentes où un cadrage d'épisode cohérent renforce la reconnaissance par le public.
+- **Désactivez-le** directement depuis les options du modèle lorsque vous souhaitez un rendu épuré plein écran sans texte d'en-tête ni de pied de page.
+
+<Tip>
+  Tous les modèles intégrés et clonés sont également accessibles depuis le CLI et le serveur MCP via les outils `list_styles` et `start_quick_output`. Consultez [CLI et serveur MCP](/fr/mcp).
+</Tip>

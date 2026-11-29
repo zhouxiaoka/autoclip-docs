@@ -1,0 +1,86 @@
+---
+title: "Desktop Installation"
+description: "Install AutoClip Desktop on macOS or Windows x64, verify system requirements, and handle OS security prompts."
+---
+
+AutoClip ships as a standalone, local-first desktop application for **macOS** and **Windows x64** with a bundled portable Python runtime and FFmpeg — no manual dependency setup required.
+
+Download the latest installer from [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest) or the [AutoClip Website](https://autoclip.tv/).
+
+## Choose Your Platform
+
+<Tabs>
+  <Tab title="macOS (Apple Silicon & Intel)">
+    ### Download the Installer
+
+    - **Apple Silicon (M1 / M2 / M3 / M4)**: Download `AutoClip_*_aarch64.dmg` (recommended native build).
+    - **Intel Mac (x64)**: Download the Intel `.dmg` when available, or run AutoClip via [Docker Self-Hosting](/en/docker).
+
+    ### Install & First Launch
+
+    <Steps>
+      <Step title="Move AutoClip to Applications">
+        Open the downloaded `.dmg` file and drag **AutoClip.app** into your **Applications** folder.
+      </Step>
+      <Step title="Approve macOS Gatekeeper (First Launch Only)">
+        Because AutoClip is community-built open-source software, macOS Gatekeeper may display *"AutoClip cannot be opened because the developer cannot be verified"* or *"AutoClip is damaged"* on first launch.
+
+        Use either method below to allow the app:
+
+        - **Right-click → Open**: Right-click (or Control-click) **AutoClip.app** in **Applications**, select **Open**, and click **Open** in the dialog. Alternatively, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+        - **Terminal (`xattr -cr`)**: If macOS reports the app as damaged due to the quarantine attribute, clear it in Terminal and relaunch:
+
+        ```bash
+        xattr -cr /Applications/AutoClip.app
+        open /Applications/AutoClip.app
+        ```
+      </Step>
+      <Step title="Verify Runtime Initialization">
+        On first launch, AutoClip unpacks its isolated local runtime and verifies FFmpeg automatically. Once the dashboard loads, you are ready for the [5-Minute Quickstart](/en/quickstart).
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Windows x64">
+    ### Download the Installer
+
+    - **Windows 10 / 11 (64-bit)**: Download `AutoClip_*_x64-setup.exe` from [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest).
+
+    ### Install & First Launch
+
+    <Steps>
+      <Step title="Bypass Windows SmartScreen (First Launch Only)">
+        Until SignPath Foundation open-source code signing is active on all builds, Windows Defender SmartScreen may display *"Windows protected your PC"*.
+
+        If you downloaded the installer directly from the official GitHub Releases page, click **More info** → **Run anyway**.
+      </Step>
+      <Step title="Complete Setup & Portable Runtime Unpack">
+        Follow the installer wizard. AutoClip installs a self-contained portable Python runtime and FFmpeg into its application directory so it will not conflict with any system Python or environment variables on your PC.
+      </Step>
+      <Step title="Launch AutoClip">
+        Open **AutoClip** from the Start Menu or Desktop shortcut. On the first launch, allow local loopback access if prompted by Windows Firewall so the desktop UI can communicate with the local backend.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## System Requirements
+
+| Component | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **Operating System** | macOS 13+ (Ventura) or Windows 10 64-bit | macOS 14+ (Apple Silicon) or Windows 11 64-bit |
+| **CPU** | 4-core x64 / Apple Silicon | Apple M1/M2/M3/M4 or 8-core Intel/AMD |
+| **RAM** | 8 GB | 16 GB+ (required for local Ollama or Whisper Large) |
+| **Disk Space** | 5 GB free (app + runtime) | 20 GB+ free (source videos, caches, local ASR/LLM models) |
+| **GPU** | Integrated graphics | Apple Silicon unified memory or NVIDIA GPU (CUDA) for faster local transcription & encoding |
+| **Network** | Required only for cloud APIs or URL downloads | Offline capable when using local Ollama + local Whisper/SenseVoice |
+
+<Tip>
+  **Isolated Updates & Local Privacy:** AutoClip stores all projects, SQLite databases, settings, and rendered media in your local application data directory. Upgrading to a newer installer preserves your projects and API settings automatically, and no raw footage or personal keys are ever uploaded to AutoClip servers.
+</Tip>
+
+## Next Steps
+
+- Continue to [First Clip in 5 Minutes](/en/quickstart) to connect your AI provider and render your first clips.
+- Running on Linux or a headless server? See [Docker Self-Hosting](/en/docker).
+- Want to drive AutoClip from Claude Code or Cursor? See [CLI & MCP Server](/en/mcp).

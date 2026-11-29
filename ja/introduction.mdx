@@ -1,0 +1,56 @@
+---
+title: "AutoClip へようこそ"
+description: "クリエイター、配信者、開発者向けのオープンソース＆ローカルファーストな AI 動画クリッピングデスクトップアプリおよび MCP サーバー。"
+---
+
+AutoClip は、ポッドキャスト、インタビュー、講義、ライブ配信などの長尺動画を、AI ハイライト検出、バイリンガル／CJK 字幕、34種類以上のビジュアルテンプレート、自動生成カバー、各プラットフォーム向け投稿文を備えた、そのまま公開できるショートクリップへ変換します。独自のクラウド API キーまたは完全無料のローカル Ollama モデルを使用して、macOS または Windows マシン上でオールローカルにレンダリングできます。
+
+<Frame caption="AutoClip デスクトップ ホームダッシュボード — ローカル映像の読み込み、URL の貼り付け、ライブゲームリプレイのキャプチャに対応">
+  <img src="/images/v1.6/en-01-home.jpg" alt="AutoClip デスクトップ ホームダッシュボード" />
+</Frame>
+
+## AutoClip の実際の出力例
+
+長尺のポッドキャスト対談（「AI at the controls」— Sam Altman × Alex Heath）から AutoClip がエンドツーエンドで生成した実際の縦型ハイライトクリップです。マルチスピーカーフレーミング、アニメーション字幕、エディトリアルスタイルの装飾まで自動で仕上がっています。
+
+<Frame caption="AutoClip の実際の出力例: Sam Altman × Alex Heath ポッドキャストハイライト（9:16 縦型）">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## クリエイターやチームが AutoClip を選ぶ理由
+
+- **ローカルファースト＆サブスクリプション不要**: Python、FFmpeg、およびオプションのローカル Whisper / SenseVoice 音声認識を同梱した無料のオープンソースデスクトップアプリです。公開操作を行わない限り、元の動画素材がマシン外部に送信されることはありません。
+- **34種類以上のビジュアルテンプレート＆ AI Style Cloner**: Editorial、Street、Cinema、News、3D デプスポートレートなどのレイアウトを自在に切り替えられるほか、任意の参考クリップからフォント、配色、フレーミングを数秒でクローンできます。
+- **ライブゲームリプレイ＆配信の取り込み**: OBS リプレイバッファに直接接続したり、Twitch や YouTube の VOD を取り込んだりして、ゲームの熱い瞬間を縦型ハイライトに変換できます。
+- **好きな AI プロバイダーを選択可能**: OpenAI、Google Gemini、DeepSeek、MiniMax、Alibaba Bailian（DashScope / Qwen）、APIMart、あるいは完全オフラインの Ollama や LM Studio を自由に組み合わせて利用できます。
+- **CLI ＆ MCP サーバー内蔵**: `uvx autoclip-mcp` または `pip install autoclip-mcp` を通じて、Claude Code、Cursor、Windsurf、Antigravity からクリッピングワークフローを自動化できます。
+
+## ドキュメントを探す
+
+<CardGroup cols={2}>
+  <Card title="デスクトップ版のインストール" icon="download" href="/ja/installation">
+    macOS（Apple Silicon ＆ Intel）および Windows x64 へのダウンロード・インストール手順と、初回起動時のセキュリティ確認方法を解説します。
+  </Card>
+  <Card title="5分で最初のクリップを作成" icon="rocket" href="/ja/quickstart">
+    AI モデルの接続から最初の動画の読み込み、投稿可能な縦型クリップの書き出しまでをステップバイステップで案内します。
+  </Card>
+  <Card title="ポッドキャスト＆インタビューの切り抜き" icon="microphone" href="/ja/workflows/podcast">
+    マルチスピーカーのリフレーミング、ハイライトスコアリング、バイリンガル＆ CJK 字幕の改行処理、Studio での微調整を紹介します。
+  </Card>
+  <Card title="ゲーム配信＆ライブリプレイ" icon="gamepad" href="/ja/workflows/game-streams">
+    OBS リプレイバッファの接続、Twitch ＆ YouTube VOD の取り込み、ハイライト結果カードの確認方法を説明します。
+  </Card>
+  <Card title="AI Style Cloner ＆ テンプレート" icon="wand-magic-sparkles" href="/ja/workflows/style-cloner">
+    任意の参考クリップからビジュアルスタイルを抽出し、34種類以上のカスタマイズ可能なテンプレートを活用します。
+  </Card>
+  <Card title="AI プロバイダー＆ローカルモデル" icon="microchip" href="/ja/providers">
+    クラウド API（OpenAI、Gemini、DeepSeek、MiniMax、DashScope）の設定や、Ollama を使った完全オフライン実行の方法を解説します。
+  </Card>
+</CardGroup>

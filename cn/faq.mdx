@@ -1,30 +1,68 @@
 ---
-title: "常见问题与故障排查"
-description: "安装拦截、模型校验失败、离线安装等高频问题解答。"
+title: "常见问题与排错"
+description: "快速解决安装放行、FFmpeg 与语音识别、Ollama Qwen3、MiniMax 接口地址、中日文字幕保留以及导出诊断包等常见问题。"
 ---
 
-## macOS 提示“无法验证开发者”或“已损坏”
+遇到安装拦截、模型测试失败或切片异常时，可以先按下方分类逐项排查。如果问题仍未解决，请导出诊断包并前往 [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues) 反馈。
 
-在完成 Apple 公证之前，首次打开请**右键点击 AutoClip.app → 打开**，或在「系统设置 → 隐私与安全性」中点击「仍要打开」。
+<AccordionGroup>
+  <Accordion title="macOS 打开提示「已损坏，无法打开」或「无法验证开发者」怎么办？">
+    由于开源社区版尚未经过 Apple 商业公证，macOS Gatekeeper 会默认拦截从互联网下载的应用。
 
-## Windows 出现 SmartScreen 蓝屏拦截
+    最快的解决方法是打开「终端（Terminal）」执行以下命令清除隔离属性，然后重新双击打开即可：
 
-我们已提交 **SignPath Foundation** 开源 Windows 代码签名申请。在签名正式生效前，若安装包来自官方 [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases)，点击「更多信息 → 仍要运行」即可。
+    ```bash
+    xattr -cr /Applications/AutoClip.app
+    ```
 
-## 手动安装 CLI 报 `Invalid wheel filename`
+    也可以在 **系统设置 → 隐私与安全性** 中点击 **仍要打开**。详细图文说明见 [桌面端安装指南](/cn/installation)。
+  </Accordion>
 
-推荐直接从 PyPI 一键安装：
+  <Accordion title="Windows 安装或启动时弹出蓝色 SmartScreen「Windows 已保护你的电脑」？">
+    这是因为开源安装包暂未购买商业 EV 代码签名证书，并非病毒。
 
-```bash
-pip install autoclip-mcp
-# 或
-uvx autoclip-mcp
-```
+    请点击弹窗正文下方的 **更多信息（More info）**，然后点击 **仍要运行（Run anyway）** 即可继续。同时建议将 AutoClip 安装在纯英文目录（如 `D:\AutoClip`），并在杀毒软件误报时将安装目录加入白名单。
+  </Accordion>
 
-若需要离线安装 `.whl` 文件，**请保留原始完整文件名**（`autoclip_mcp-x.y.z-py3-none-any.whl`），不要改短或重命名。
+  <Accordion title="提示缺少 FFmpeg 或本地语音识别（Whisper）失败怎么排查？">
+    请按以下顺序检查：
 
-## 反馈与联系
+    1. **桌面端用户**：Windows 与 macOS 桌面安装包已内置或支持一键安装所需运行组件。如语音转字幕报错，请进入 **设置 → 默认模型 → 语音转字幕**，检查本地 Whisper 组件是否已下载完成，或尝试切换网络后重试。
+    2. **CLI / 源码用户**：运行 `autoclip doctor` 检查 `ffmpeg` 与 `faster-whisper` 状态。macOS 可执行 `brew install ffmpeg`，本地语音识别可执行 `pip install faster-whisper`。
+    3. **磁盘与路径**：确保磁盘剩余空间充足（至少 5 GB 以上），且原视频路径中不含异常特殊字符；如果已有 `.srt` 字幕，建议直接随视频一并导入以跳过语音识别。
+  </Accordion>
 
-- Bug 反馈：[GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
-- 需求建议与交流：[GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
-- 官方邮箱：`hi@autoclip.tv`
+  <Accordion title="本地 Ollama 使用 Qwen3 模型时，测试连接或切片解析失败怎么办？">
+    AutoClip 已内置对 **Ollama Qwen3 `thinking` 思考模式** 的自动适配，通常无需手动关闭思考模式。若测试连接仍失败，请检查：
+
+    1. 确认本机 Ollama 服务正在运行（在终端执行 `ollama list` 确认目标模型如 `qwen3:8b` 已拉取成功）；
+    2. 确认设置中的 Base URL 为 `http://localhost:11434/v1`（若在 Docker 中访问宿主机 Ollama，应填写 `http://host.docker.internal:11434/v1`）；
+    3. Ollama 无需填写 API Key，请确认未误填无效代理环境变量（如全局 HTTP 代理拦截了 `localhost` 流量）；
+    4. 若本机显存/内存较小导致首次加载模型超时，可先在终端执行一次 `ollama run qwen3:8b "hi"` 预热模型，再回到 AutoClip 点击 **测试连接**。
+  </Accordion>
+
+  <Accordion title="配置 MiniMax（含 Token Plan / M3.1-Flash）时接口报 404 或鉴权失败？">
+    MiniMax 的 OpenAI 兼容接口与 Token Plan 套餐对接口路径有明确要求：
+
+    - 请确认 Base URL **必须以 `/v1` 结尾**（不要遗漏 `/v1`，也不要多拼 `/chat/completions`）；
+    - 确认所填的模型 ID（如 `MiniMax-M3.1-Flash`）在你的当前 MiniMax 账号或 Token Plan 套餐可用列表中；
+    - 修改 Base URL 或模型名后，先点击 **测试连接** 确认返回成功，再点击 **保存**。
+  </Accordion>
+
+  <Accordion title="如何确保日文、中文字幕准确保留且不乱码或错误换行？">
+    AutoClip 内置针对中文、日文与英文的排版与编码处理：
+
+    - 如果你导入外部 `.srt` 字幕，请确保文件保存为 **UTF-8 编码**；
+    - 如需保留原视频的日文或中文字幕内容而不被改写为其他语种，请在导入/输出设置中确认目标语言设置与原字幕语种一致；
+    - 竖屏满屏中/日文字幕会自动按语义两行分页，如果某些专有名词或特殊断句希望微调，可以在生成后进入 **Studio 编辑器** 直接点选修改并重新渲染。
+  </Accordion>
+
+  <Accordion title="遇到其他 Bug，如何导出诊断包反馈问题？">
+    为了帮助维护者快速定位问题（同时保护你的个人视频与隐私），请按以下步骤导出并提交诊断信息：
+
+    1. 在 AutoClip 桌面端打开 **设置 → 诊断与日志（或帮助菜单）**，点击 **导出诊断包（Export Diagnostics）**；
+    2. 诊断包会自动汇总当前应用版本号、操作系统信息、脱敏后的配置状态与近期运行日志；
+    3. 请确认提交前**不要附带你的 API Key、原始个人视频或敏感路径**；
+    4. 前往 [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues) 新建 Issue，写明你的**操作系统、AutoClip 版本号、复现步骤**，并附上脱敏后的报错日志或诊断摘要。
+  </Accordion>
+</AccordionGroup>

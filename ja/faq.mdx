@@ -1,0 +1,80 @@
+---
+title: "トラブルシューティング＆FAQ"
+description: "macOS Gatekeeper、Windows SmartScreen、FFmpeg/ASR のエラー、Ollama Qwen3 の思考プローブ、MiniMax エンドポイント、CJK 字幕に関する解決策。"
+---
+
+インストール、モデル設定、字幕レンダリング、書き出しに関するよくある質問と解決策をまとめました。
+
+<AccordionGroup>
+  <Accordion title="macOS で「AutoClip は壊れている」または「開発元を検証できない」と表示される">
+    AutoClip はコミュニティによってビルドされたオープンソースソフトウェアであるため、すべてのリリースで Apple Developer ID による公証（Notarization）が有効になるまでは、初回起動時に macOS Gatekeeper が起動をブロックする場合があります。
+
+    1. **アプリケーション**フォルダ内の **AutoClip.app** を右クリック（または Control キーを押しながらクリック）して **開く** を選択し、確認ダイアログで **開く** をクリックします。
+    2. または、**システム設定 → プライバシーとセキュリティ** を開き、一番下までスクロールして **このまま開く** をクリックします。
+    3. 検疫フラグにより macOS が「*壊れている*」と表示する場合は、ターミナルで以下を実行してください:
+
+    ```bash
+    xattr -cr /Applications/AutoClip.app
+    open /Applications/AutoClip.app
+    ```
+  </Accordion>
+
+  <Accordion title="Windows Defender SmartScreen に「Windows によって PC が保護されました」と表示される">
+    現在、オープンソース向け Windows コード署名プログラム **SignPath Foundation** へ申請中です。署名済みビルドが提供されるまでの間、リリース直後のインストーラーに対して Windows SmartScreen が警告を表示することがあります。
+
+    公式の [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases) ページから `AutoClip_*_x64-setup.exe` を直接ダウンロードした場合は、**詳細情報** → **実行** をクリックしてください。
+  </Accordion>
+
+  <Accordion title="インポートまたは書き出し中に FFmpeg や音声認識（ASR）が失敗する">
+    - **デスクトップアプリ:** AutoClip には独自のポータブル Python と FFmpeg ランタイムが同梱されています。書き出しが即座に失敗する場合は、ディスクに最低 5〜10 GB 以上の空き容量があること、およびウイルス対策ソフトが AutoClip インストールフォルダ内の `ffmpeg` を隔離していないことを確認してください。
+    - **CLI / MCP サーバー:** シェルの `PATH` 上に `ffmpeg` がインストールされ、アクセス可能であることを確認してください（`ffmpeg -version`）。
+    - **ローカル ASR (Whisper / SenseVoice):** 初回実行時には音声モデルの重みファイルがダウンロードされます。ダウンロード途中でネットワークが切断された場合は再試行するか、先にローカル動画と `.srt` ファイルを一緒にインポートしてパイプラインをテストしてください。
+  </Accordion>
+
+  <Accordion title="Ollama の Qwen3 / Qwen3.5 が「Test & Enable」中にハングまたはタイムアウトする">
+    `qwen3` や `qwen3.5` などのハイブリッド推論モデルは、デフォルトで内部の `<think>` ブロック生成に多くのトークンを消費するため、接続テストや JSON 抽出がタイムアウトすることがあります。
+
+    - 最新の AutoClip リリースへアップグレードしてください — AutoClip は Ollama Qwen3 モデルのテストおよび呼び出し時に自動で `think: false` を渡します。
+    - Ollama が起動しており、`http://localhost:11434/v1`（Docker 内の場合は `http://host.docker.internal:11434/v1`）へ到達可能であること、およびモデル名が `ollama list` の出力と完全に一致していることを確認してください。
+  </Accordion>
+
+  <Accordion title="MiniMax Token Plan または Standard API の検証に失敗する">
+    MiniMax では旧来のエンドポイントではなく、OpenAI 互換の `/v1` Base URL を指定する必要があります:
+
+    - **中国本土:** `https://api.minimaxi.com/v1`
+    - **国際版（Global）:** `https://api.minimax.io/v1`
+
+    `MiniMax-M3.1-Flash`（またはご利用プランに含まれる正確なモデル ID）を選択し、API キーを貼り付けて **Test & Enable** をクリックしたあと、**Save** をクリックしてください。
+  </Accordion>
+
+  <Accordion title="日本語・中国語などの CJK 字幕の改行位置が不自然、または文字化け（豆腐）する">
+    - **元の表記を保持:** 日本語・中国語・韓国語の字幕をそのまま維持したい場合は、自動翻訳設定が無効になっていることを確認してください。
+    - **フォントの対応範囲:** AutoClip のビルトインテンプレートには CJK 対応の字幕タイポグラフィが同梱されています。Studio で仮名・漢字・ハングルのグリフを持たないカスタムシステムフォントを選択した場合は、ビルトインの CJK 対応フォントファミリーに戻して再レンダリングしてください。
+  </Accordion>
+
+  <Accordion title="pip install が「Invalid wheel filename」エラーで失敗する">
+    可能な限り PyPI から直接インストールしてください:
+
+    ```bash
+    pip install autoclip-mcp
+    # または
+    uvx autoclip-mcp
+    ```
+
+    `.whl` ファイルをオフラインでインストールする場合は、ファイル名を変更しないでください — `pip` は厳密な PEP 427 ファイル名形式（例: `autoclip_mcp-1.6.4-py3-none-any.whl`）を要求します。
+  </Accordion>
+
+  <Accordion title="診断情報をエクスポートして GitHub Issue を立てるにはどうすればよいですか？">
+    バグを報告する際、診断情報を添えていただくと再現と修正を迅速に行えます:
+
+    1. **AutoClip のバージョン**（Settings 画面または `autoclip --version` で確認）、**OS とアーキテクチャ**（例: macOS arm64 / Windows 11 x64）、**使用中の AI プロバイダーとモデル** を控えてください。
+    2. **Settings → Diagnostics / Logs**（Docker の場合は `./logs/`）から関連するエラーログをエクスポートまたはコピーします。公開レポートには**生の API キーや個人的なローカルパスを絶対に含めないでください**。
+    3. 再現手順と、可能であればスクリーンショットを添えて [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues/new/choose) から Issue を作成してください。
+  </Accordion>
+</AccordionGroup>
+
+## さらにサポートが必要ですか？
+
+- **バグ報告:** [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
+- **機能リクエスト＆コミュニティ Q&A:** [GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
+- **メール:** `hi@autoclip.tv`

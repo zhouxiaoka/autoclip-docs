@@ -1,0 +1,65 @@
+---
+title: "AI プロバイダー＆ローカルモデル"
+description: "クラウド LLM プロバイダー（OpenAI、Gemini、DeepSeek、MiniMax、DashScope、APIMart）の接続方法と、ローカル Ollama を使った完全オフライン実行を解説します。"
+---
+
+AutoClip は **ハイライト分析**、**視覚理解（Style Cloner・カバー生成）**、**音声認識（ASR）**、**メタデータ生成** の役割を分離しているため、特定のベンダーに縛られることなくクラウド API とローカルモデルを自由に組み合わせて利用できます。
+
+<Frame caption="Settings → AI Models — クラウドプロバイダー、カスタムゲートウェイ、またはローカル Ollama の設定">
+  <img src="/images/feature-models.png" alt="AutoClip AI プロバイダーおよびモデル設定画面" />
+</Frame>
+
+## 対応クラウドプロバイダー
+
+| プロバイダー | ベース URL / 互換性 | 推奨モデル | 適した用途 |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | 公式 OpenAI API (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | バランスの取れた英語・多言語ハイライト評価とビジョン処理 |
+| **Google Gemini** | Google AI Studio / Gemini API | `gemini-2.5-flash` | マルチモーダルな動画・画像理解（Style Cloner、カバー）、充実した無料枠 |
+| **DeepSeek** | 公式 DeepSeek API | `deepseek-chat` / `deepseek-flash` | 低コストかつ高精度なテキストハイライト分析 |
+| **MiniMax (Standard & Token Plan)** | OpenAI 互換: `https://api.minimaxi.com/v1` (中国本土) または `https://api.minimax.io/v1` (グローバル) | `MiniMax-M3.1-Flash` | OpenAI 互換 `/v1` エンドポイントによる高速・高コスパなクリッピング |
+| **Alibaba Bailian (DashScope / Qwen)** | DashScope / OpenAI 互換モード | `qwen-plus`, `qwen3.8-flash` | 中国語・英語・バイリンガルポッドキャストの高速クリッピング |
+| **APIMart / OpenRouter / カスタムリレー** | 任意の OpenAI 互換 `/v1` ゲートウェイ | 任意の OpenAI 互換チャット／ビジョンモデル | 単一のキーで複数のアップストリームモデルを利用したい場合 |
+
+<Note>
+  **MiniMax Token Plan エンドポイント:** MiniMax Token Plan または Standard API キーを使用する場合は、Base URL が OpenAI 互換の `/v1` エンドポイント（中国本土は `https://api.minimaxi.com/v1`、国際版は `https://api.minimax.io/v1`）を指していることを確認し、`MiniMax-M3.1-Flash`（または契約プランのモデル ID）を選択してください。
+</Note>
+
+## Ollama で完全ローカル実行
+
+[Ollama](https://ollama.com/)（または LM Studio）を使えば、トークン課金ゼロ・完全オフラインで AutoClip を実行できます。
+
+<Steps>
+  <Step title="Ollama を起動してモデルをプル">
+    Ollama をインストールし、マシンの RAM / VRAM 容量に適した推奨モデルをプルします。
+
+    ```bash
+    ollama pull qwen2.5:7b
+    # 16 GB 以上のマシンで、より高い推論力・多言語品質が必要な場合:
+    ollama pull qwen3.5:9b
+    ```
+  </Step>
+  <Step title="AutoClip の設定で Ollama を選択">
+    **Settings → AI Models** を開き、**Ollama**（デフォルトのエンドポイントは `http://localhost:11434/v1`）を選んで、プルしたモデルを指定し **Test & Enable** をクリックします。
+  </Step>
+  <Step title="Qwen3 ハイブリッド推論の自動制御">
+    **Qwen3 / Qwen3.5** などのハイブリッド推論モデルは、デフォルトで長い `<think>` 思考チェーンを出力し、JSON 形式のハイライト抽出を遅くすることがあります。AutoClip は Ollama の検証時や構造化クリッピング呼び出し時に自動で `think: false` を送信し、ローカル実行を高速かつ安定させます。
+  </Step>
+</Steps>
+
+## ローカル vs クラウド比較表
+
+| 比較項目 | クラウド API (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 完全ローカル (Ollama + ローカル Whisper/SenseVoice) |
+| :--- | :--- | :--- |
+| **必要なハードウェア** | 一般的なノート PC（RAM 8 GB） | RAM 16 GB 以上（Apple Silicon または NVIDIA GPU 推奨） |
+| **処理速度（1時間の動画）** | 高速（LLM 分析は通常 20〜60 秒） | ローカルの GPU／ユニファイドメモリ性能に依存 |
+| **コスト** | 従量課金（動画 1 時間あたり \$0.02〜\$0.05 程度、無料枠あり） | ランニングコスト \$0 |
+| **プライバシー** | 文字起こしテキスト（およびビジョン機能用のフレーム画像）のみを選択したプロバイダーへ送信 | 完全エアギャップ — コンピュータ外部へ一切送信されない |
+| **最適なユースケース** | 日常的なクリエイター、多言語ポッドキャスト、AI Style Cloner | 機密性の高い企業映像、オフライン環境での移動中作業、コストゼロのバッチ処理 |
+
+## 詳細リクエストオプション（Advanced Request Options）
+
+社内プロキシやカスタム OpenAI 互換ゲートウェイを経由して接続する場合は、プロバイダーカードの **Advanced Request Options** を展開して以下を設定できます。
+
+- カスタム HTTP ヘッダー（ゲートウェイ認証やルーティングタグ用）
+- 推論対応モデル向けの `reasoning_effort` 上書き設定
+- アップストリームエンドポイントへ直接渡す追加 JSON ボディパラメーター

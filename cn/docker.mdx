@@ -1,101 +1,74 @@
 ---
-title: "Docker 与 Web 部署"
-description: "使用 Docker Compose 在本地或服务器部署 AutoClip Web 版。"
+title: "Docker 自托管部署"
+description: "使用 Docker Compose 在 Linux 服务器、Intel Mac 或局域网主机上部署 AutoClip Web 版。"
 ---
 
-[简体中文](DOCKER.md) · [README](../README.md) · [FAQ](FAQ.en.md)
+如果你需要在 **Linux 服务器、Intel Mac、NAS 或团队内网** 上以 Web 方式运行 AutoClip，推荐使用官方提供的 `Docker Compose` 方案。默认编排栈包含 Web 前端、FastAPI 后端、Redis、Celery Worker、Celery Beat 与 Flower 任务监控面板。
 
-Use Docker for Linux, Intel Mac, servers, or a web interface. Install Docker and Docker Compose v2; the commands use `docker compose`. Allow additional disk space for footage, models, caches, and exports.
+## 环境准备
 
-## First startup
+- 已安装 Docker 与 **Docker Compose v2**（使用 `docker compose` 命令）；
+- 预留充足磁盘空间（建议 20 GB+）用于存放上传视频、语音模型、临时缓存与导出成片。
 
-```bash
-git clone https://github.com/zhouxiaoka/autoclip.git
-cd autoclip
-cp env.example .env
-```
+## 快速启动
 
-Edit `.env` to set `LLM_PROVIDER`, `API_MODEL_NAME`, and the provider’s API key. Alternatively, configure them in the web Settings after startup. Example:
+<Steps>
+  <Step title="克隆仓库并准备环境变量文件">
+    ```bash
+    git clone https://github.com/zhouxiaoka/autoclip.git
+    cd autoclip
+    cp env.example .env
+    ```
 
-```dotenv
-LLM_PROVIDER=dashscope
-API_MODEL_NAME=qwen-plus
-API_DASHSCOPE_API_KEY=your_api_key
-```
+    打开 `.env` 填入初始模型配置（也可以启动后在 Web 界面「设置」页中可视化配置）：
 
-Model availability depends on your provider and account. Model settings saved in the app may take precedence over environment variables. Test the connection and save after switching providers.
+    ```dotenv
+    LLM_PROVIDER=dashscope
+    API_MODEL_NAME=qwen-plus
+    API_DASHSCOPE_API_KEY=your_api_key
+    ```
+  </Step>
 
-```bash
-mkdir -p data logs uploads
-docker compose build
-docker compose run --rm --no-deps --user root --entrypoint sh autoclip -c 'chown -R autoclip:autoclip /app/data /app/logs /app/uploads'
-docker compose up -d
-docker compose ps
-```
+  <Step title="创建持久化目录并授权">
+    在宿主机提前创建三个持久化目录，并将其属主设置为镜像内的 `autoclip` 用户（Linux 宿主机尤为重要，避免数据库只读或写入权限不足）：
 
-The ownership command makes the three project bind mounts writable by the image’s `autoclip` user, particularly on Linux. It changes ownership of these directories and their contents; use empty directories for a new deployment. World-writable `777` permissions are unnecessary.
+    ```bash
+    mkdir -p data logs uploads
+    docker compose build
+    docker compose run --rm --no-deps --user root --entrypoint sh autoclip -c 'chown -R autoclip:autoclip /app/data /app/logs /app/uploads'
+    ```
+  </Step>
 
-| Entry point | Default address |
-| --- | --- |
-| Web interface | [http://localhost:3000](http://localhost:3000) |
-| API documentation | [http://localhost:8000/docs](http://localhost:8000/docs) |
-| Health check | [http://localhost:8000/api/v1/health/](http://localhost:8000/api/v1/health/) |
-| Flower task monitor | [http://localhost:5555](http://localhost:5555) |
+  <Step title="一键后台启动服务">
+    ```bash
+    docker compose up -d
+    docker compose ps
+    ```
+  </Step>
+</Steps>
 
-The default stack starts the app, Redis, Celery Worker, Celery Beat, and Flower. It is intended for local or trusted-network use. Public hosting needs access controls and network isolation; do not expose Redis or Flower directly to the internet.
+启动完成后，各默认访问入口如下：
 
-## Models and subtitles
-
-See [env.example](../env.example) and [docker-compose.yml](../docker-compose.yml) for supported provider variables. Model configuration can be saved through web Settings; environment variables are not the only option.
-
-Start local model services on the host. Example for host Ollama with Docker Desktop:
-
-```dotenv
-LLM_PROVIDER=ollama
-OPENAI_BASE_URL=http://host.docker.internal:11434/v1
-API_MODEL_NAME=qwen2.5:7b
-```
-
-Linux Docker Engine may require this under both the `autoclip` and `celery-worker` services:
-
-```yaml
-extra_hosts:
-  - "host.docker.internal:host-gateway"
-```
-
-Resolving the hostname is not enough: the model service must listen on an interface reachable from the container, and the firewall must allow the connection. Container `localhost` does not refer to your host. After environment or Compose changes, run `docker compose up -d` to recreate affected containers. Update any old address saved in Settings as well.
-
-Videos without subtitles need speech components and model files. Initial setup may take time; start with a local video plus SRT to verify the pipeline. See the [installation guide](USER_INSTALLATION_GUIDE.en.md).
-
-## Troubleshooting
-
-```bash
-docker compose ps
-docker compose logs --tail=100 autoclip celery-worker
-curl -f http://localhost:8000/api/v1/health/
-```
-
-| Symptom | What to check |
-| --- | --- |
-| Web page unavailable | App container status and port conflicts on 3000 / 8000 |
-| Jobs remain queued | Worker and Redis health; keep the dedicated queue arguments in the supplied Compose file |
-| Permission denied / read-only database | Container write access to `data/`, `logs/`, and `uploads/` |
-| Model test fails | Provider, model, key, saved Base URL, and container access to local model services |
-| No clips generated | Subtitle, analysis, scoring, and export checks in the [FAQ](FAQ.en.md) |
-
-To change a host port, change only the left side of the mapping, for example `"3001:3000"`, then visit the new host port. Do not delete the database to fix startup problems.
-
-## Data and backups
-
-The supplied Compose file uses bind mounts, not a video data volume named `autoclip_data`:
-
-| Host | Container | Contents |
+| 服务入口 | 默认地址 | 说明 |
 | --- | --- | --- |
-| `./data` | `/app/data` | Database, projects, settings, and related data |
-| `./logs` | `/app/logs` | Logs |
-| `./uploads` | `/app/uploads` | Uploaded files |
+| **Web 操作界面** | `http://localhost:3000` | AutoClip 前端主界面 |
+| **API 文档（Swagger）** | `http://localhost:8000/docs` | FastAPI 交互式接口文档 |
+| **健康检查接口** | `http://localhost:8000/api/v1/health/` | 用于探活与监控告警 |
+| **Flower 任务监控** | `http://localhost:5555` | 查看 Celery 异步切片任务队列 |
 
-`redis_data` stores Redis data; it is not a project backup. Wait for active jobs to finish, stop services, and back up the three directories plus `.env`:
+## 持久化目录与备份策略
+
+Compose 默认采用宿主机绑定挂载（Bind Mounts），确保容器重建或升级后项目数据不会丢失：
+
+| 宿主机路径 | 容器内路径 | 存储内容 |
+| --- | --- | --- |
+| `./data` | `/app/data` | SQLite 数据库、项目元数据、设置与导出产物 |
+| `./logs` | `/app/logs` | 后端与 Worker 运行日志 |
+| `./uploads` | `/app/uploads` | 用户上传的原始视频与字幕文件 |
+
+<Note>
+  `redis_data` 卷仅用于缓存队列状态，不能替代项目备份。执行版本升级或迁移前，建议先等待运行中的任务结束，然后停止服务并打包备份：
+</Note>
 
 ```bash
 docker compose stop
@@ -103,26 +76,51 @@ tar -czf "../autoclip-backup-$(date +%Y%m%d-%H%M%S).tar.gz" data logs uploads .e
 docker compose start
 ```
 
-Backups contain videos and settings that may include keys. Store them securely. Before restoring, stop services and preserve a copy of the current directories, then restore and check ownership. Never overwrite your only copy.
+## 常用环境变量与连接宿主机 Ollama
 
-## Updating and stopping
+常用 `.env` 变量包括：
+- `LLM_PROVIDER`：模型供应商标识（如 `dashscope`、`deepseek`、`openai`、`gemini`、`minimax`、`ollama`）
+- `API_MODEL_NAME`：默认调用的模型名称
+- `API_DASHSCOPE_API_KEY` / `OPENAI_API_KEY` 等：对应供应商密钥
+- `OPENAI_BASE_URL`：自定义或本地模型 OpenAI 兼容接口地址
 
-Back up, update the source, and rebuild. Check `git status` and resolve local changes first; do not force-overwrite them.
+如果希望容器内的 AutoClip 调用**宿主机上运行的 Ollama**，请在 `.env` 中配置：
+
+```dotenv
+LLM_PROVIDER=ollama
+OPENAI_BASE_URL=http://host.docker.internal:11434/v1
+API_MODEL_NAME=qwen3:8b
+```
+
+在 **Linux Docker Engine** 上，还需在 `docker-compose.yml` 的 `autoclip` 与 `celery-worker` 服务下添加：
+
+```yaml
+extra_hosts:
+  - "host.docker.internal:host-gateway"
+```
+
+并确认宿主机的 Ollama 监听在容器可访问的网卡地址（如 `OLLAMA_HOST=0.0.0.0`）且防火墙已放行 `11434` 端口。修改后执行 `docker compose up -d` 使配置生效。
+
+## 反向代理与公网安全建议
+
+<Warning>
+  默认 Compose 栈面向本地或可信内网设计。**切勿将 Redis（6379）或 Flower（5555）端口直接暴露到公网！**
+</Warning>
+
+如需通过域名在团队内网或公网访问，建议使用 **Nginx** 或 **Caddy** 作为反向代理并开启 HTTPS 与访问鉴权（如 Basic Auth / VPN / Zero Trust）：
+
+- 仅对外暴露反向代理的 `80/443` 端口，将 `docker-compose.yml` 中的 `3000`、`8000` 端口绑定为 `127.0.0.1:3000:3000`；
+- 调大反向代理的请求体大小限制（例如 Nginx 设置 `client_max_body_size 4G;`）与超时时间（`proxy_read_timeout 600s;`），避免上传长视频或等待分析时触发 `413` / `504` 超时；
+- 若使用 WebSocket 或流式进度推送，确保代理正确透传 `Upgrade` 与 `Connection` 请求头。
+
+## 日常更新与排错
 
 ```bash
+# 查看容器状态与最近日志
+docker compose ps
+docker compose logs --tail=100 autoclip celery-worker
+
+# 拉取最新代码并重建（请先做好数据备份）
 git pull --ff-only
 docker compose up -d --build
 ```
-
-Use `docker compose stop` to pause services or `docker compose down` to remove containers while retaining bind-mounted data. Routine restarts do not need `--volumes`.
-
-## Development mode
-
-The [development stack](../docker/docker-compose.dev.yml) is for source development and may use the same ports as production. Do not run both at once:
-
-```bash
-docker compose -f docker-compose.dev.yml up -d --build
-docker compose -f docker-compose.dev.yml logs -f
-```
-
-See the [FAQ](FAQ.en.md) for more troubleshooting and [Releases](https://github.com/zhouxiaoka/autoclip/releases) for version changes.

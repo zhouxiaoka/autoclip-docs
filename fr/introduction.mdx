@@ -1,0 +1,56 @@
+---
+title: "Bienvenue sur AutoClip"
+description: "Application de bureau open source, local-first, et serveur MCP de montage vidéo par IA pour les créateurs, streamers et développeurs."
+---
+
+AutoClip transforme vos vidéos longues — podcasts, interviews, conférences et diffusions en direct — en clips courts prêts à publier grâce à la détection de moments forts par IA, aux sous-titres bilingues/CJK, à plus de 34 modèles visuels, aux couvertures générées automatiquement et aux textes adaptés à chaque plateforme. Tout est rendu localement sur votre machine macOS ou Windows à l'aide de votre propre clé API cloud ou de modèles locaux Ollama 100 % gratuits.
+
+<Frame caption="Tableau de bord d'accueil d'AutoClip Desktop — importez des fichiers locaux, collez des URL ou capturez des replays de jeu en direct">
+  <img src="/images/v1.6/en-01-home.jpg" alt="Tableau de bord d'accueil d'AutoClip Desktop" />
+</Frame>
+
+## Voir AutoClip en action
+
+Voici un véritable clip vertical de moment fort généré de bout en bout par AutoClip à partir d'une interview podcast longue (« AI at the controls » — Sam Altman × Alex Heath), avec cadrage multi-intervenants, sous-titres animés et habillage éditorial :
+
+<Frame caption="Résultat réel d'AutoClip : moment fort du podcast Sam Altman × Alex Heath (portrait 9:16)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## Pourquoi les créateurs et les équipes choisissent AutoClip
+
+- **Local-First et zéro abonnement** : application de bureau gratuite et open source intégrant Python, FFmpeg et une reconnaissance vocale locale optionnelle (Whisper / SenseVoice). Vos rushs bruts ne quittent jamais votre machine, sauf si vous choisissez de les publier.
+- **Plus de 34 modèles visuels et Cloneur de style IA** : passez d'une mise en page Éditorial, Street, Cinéma, Actualités ou Portrait avec profondeur 3D — ou clonez la typographie, la palette de couleurs et le cadrage de n'importe quel clip de référence en quelques secondes.
+- **Replays de jeu en direct et import de streams** : connectez-vous directement à votre tampon de relecture OBS ou importez des VOD Twitch et YouTube pour transformer vos actions décisives en temps forts verticaux.
+- **Apportez votre propre fournisseur d'IA** : combinez librement OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian (DashScope / Qwen), APIMart, ou Ollama et LM Studio 100 % hors ligne.
+- **CLI et serveur MCP intégrés** : automatisez vos flux de découpage depuis Claude Code, Cursor, Windsurf ou Antigravity via `uvx autoclip-mcp` ou `pip install autoclip-mcp`.
+
+## Explorer la documentation
+
+<CardGroup cols={2}>
+  <Card title="Installation sur ordinateur" icon="download" href="/fr/installation">
+    Téléchargez et installez AutoClip sur macOS (Apple Silicon et Intel) ou Windows x64, avec les étapes de sécurité au premier lancement.
+  </Card>
+  <Card title="Premier clip en 5 minutes" icon="rocket" href="/fr/quickstart">
+    Connectez un modèle d'IA, importez votre première vidéo et exportez des clips verticaux prêts à publier étape par étape.
+  </Card>
+  <Card title="Découpage de podcasts et d'interviews" icon="microphone" href="/fr/workflows/podcast">
+    Recadrage multi-intervenants, évaluation des moments forts, retour à la ligne bilingue et CJK et ajustements dans Studio.
+  </Card>
+  <Card title="Streams de jeu et replays en direct" icon="gamepad" href="/fr/workflows/game-streams">
+    Connectez le tampon de relecture OBS, importez des VOD Twitch et YouTube et passez en revue les cartes de résultats.
+  </Card>
+  <Card title="Cloneur de style IA et modèles" icon="wand-magic-sparkles" href="/fr/workflows/style-cloner">
+    Extrayez les styles visuels de n'importe quel clip de référence et explorez plus de 34 modèles personnalisables.
+  </Card>
+  <Card title="Fournisseurs d'IA et modèles locaux" icon="microchip" href="/fr/providers">
+    Configurez des API cloud (OpenAI, Gemini, DeepSeek, MiniMax, DashScope) ou exécutez le tout 100 % hors ligne avec Ollama.
+  </Card>
+</CardGroup>

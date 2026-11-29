@@ -1,0 +1,118 @@
+---
+title: "Auto-hospedagem com Docker"
+description: "Implante o AutoClip no Linux, Mac Intel ou servidores privados usando Docker Compose com volumes persistentes e orientações de proxy reverso."
+---
+
+Use o Docker Compose para executar o AutoClip em servidores Linux, Macs Intel, dispositivos NAS ou qualquer ambiente em que você prefira uma interface web acessível pelo navegador.
+
+**Pré-requisitos:** Docker Engine e Docker Compose v2 (`docker compose`), além de espaço em disco suficiente para vídeos de origem, modelos locais, caches e exportações renderizadas.
+
+## Início Rápido com Docker Compose
+
+<Steps>
+  <Step title="Clonar o Repositório e Criar o .env">
+    ```bash
+    git clone https://github.com/zhouxiaoka/autoclip.git
+    cd autoclip
+    cp env.example .env
+    ```
+
+    Edite o `.env` para configurar seu provedor de IA padrão (ou deixe para configurar pela interface Web de Configurações após iniciar):
+
+    ```dotenv
+    LLM_PROVIDER=dashscope
+    API_MODEL_NAME=qwen-plus
+    API_DASHSCOPE_API_KEY=your_api_key
+    ```
+  </Step>
+
+  <Step title="Preparar os Diretórios Montados (Bind Mounts)">
+    Crie os diretórios no host e atribua a propriedade ao usuário `autoclip` do contêiner para que gravações no SQLite e uploads de mídia funcionem corretamente no Linux:
+
+    ```bash
+    mkdir -p data logs uploads
+    docker compose build
+    docker compose run --rm --no-deps --user root --entrypoint sh autoclip \
+      -c 'chown -R autoclip:autoclip /app/data /app/logs /app/uploads'
+    ```
+  </Step>
+
+  <Step title="Iniciar a Stack">
+    ```bash
+    docker compose up -d
+    docker compose ps
+    ```
+  </Step>
+</Steps>
+
+## Endpoints Padrão dos Serviços
+
+| Serviço | URL Padrão | Observações |
+| :--- | :--- | :--- |
+| **Interface Web** | `http://localhost:3000` | AutoClip Studio e painel principal |
+| **Documentação da API Backend** | `http://localhost:8000/docs` | Documentação interativa OpenAPI |
+| **Verificação de Saúde (Health Check)** | `http://localhost:8000/api/v1/health/` | Retorna HTTP 200 quando o backend está pronto |
+| **Monitor Flower** | `http://localhost:5555` | Monitor de workers e filas Celery (apenas em redes confiáveis) |
+
+## Volumes Persistentes e Backups
+
+O `docker-compose.yml` padrão persiste todo o estado usando bind mounts:
+
+| Caminho no Host | Caminho no Contêiner | Dados Armazenados |
+| :--- | :--- | :--- |
+| `./data` | `/app/data` | Banco SQLite, metadados de projetos, clipes renderizados e configurações do app |
+| `./logs` | `/app/logs` | Logs da aplicação e dos workers |
+| `./uploads` | `/app/uploads` | Vídeos de origem enviados e transcrições |
+
+Para fazer backup da instância com segurança, aguarde a conclusão dos trabalhos ativos, pare a stack e arquive os diretórios montados junto com o `.env`:
+
+```bash
+docker compose stop
+tar -czf "../autoclip-backup-$(date +%Y%m%d-%H%M%S).tar.gz" data logs uploads .env
+docker compose start
+```
+
+<Warning>
+  Os backups contêm seu arquivo `.env` e as chaves de API salvas dos provedores. Armazene os arquivos com segurança e nunca os envie para um repositório público.
+</Warning>
+
+## Variáveis de Ambiente e Ollama no Host
+
+Principais variáveis de ambiente compatíveis no `.env` (consulte `env.example` para a lista completa):
+
+- `LLM_PROVIDER`: Chave do provedor ativo (`openai`, `gemini`, `deepseek`, `minimax`, `dashscope`, `ollama`, etc.)
+- `API_MODEL_NAME`: Nome do modelo padrão para análise de destaques
+- `OPENAI_BASE_URL`: URL base personalizada para gateways compatíveis com OpenAI ou Ollama no host
+
+Para conectar os contêineres ao **Ollama em execução na máquina host**:
+
+```dotenv
+LLM_PROVIDER=ollama
+OPENAI_BASE_URL=http://host.docker.internal:11434/v1
+API_MODEL_NAME=qwen2.5:7b
+```
+
+No Docker Engine no Linux, adicione `extra_hosts` tanto em `autoclip` quanto em `celery-worker` no `docker-compose.yml` para que `host.docker.internal` resolva para o gateway do host:
+
+```yaml
+extra_hosts:
+  - "host.docker.internal:host-gateway"
+```
+
+## Dicas de Proxy Reverso e Segurança
+
+A stack padrão foi projetada para uso local ou em rede local (LAN) confiável. Se você expuser o AutoClip atrás do **Nginx**, **Caddy** ou **Traefik**:
+
+- **Nunca exponha o Redis (`6379`) ou o Flower (`5555`)** à internet pública. Vincule-os a `127.0.0.1` ou proteja-os atrás de VPN / autenticação Zero-Trust.
+- **Aumente os limites de tamanho de upload e timeouts**: Uploads de vídeo e exportações longas do FFmpeg exigem limites generosos no proxy (por exemplo, `client_max_body_size 4G;` e `proxy_read_timeout` estendido no Nginx).
+- **Habilite o repasse de WebSocket**: Encaminhe os cabeçalhos `Upgrade` e `Connection` para que as atualizações de progresso em tempo real cheguem suavemente ao navegador.
+- **Exija autenticação**: Coloque o AutoClip atrás de Basic Auth, Authelia, Authentik ou Cloudflare Access ao hospedar em um domínio público.
+
+## Atualização e Manutenção
+
+```bash
+git pull --ff-only
+docker compose up -d --build
+```
+
+Use `docker compose logs --tail=100 autoclip celery-worker` para inspecionar os logs de execução a qualquer momento.

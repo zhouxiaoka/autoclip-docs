@@ -1,26 +1,65 @@
 ---
-title: "AI Providers & Models"
-description: "Recommended providers, local Ollama setup, and common troubleshooting."
+title: "AI Providers & Local Models"
+description: "Connect cloud LLM providers (OpenAI, Gemini, DeepSeek, MiniMax, DashScope, APIMart) or run 100% offline with local Ollama."
 ---
 
-AutoClip separates **Highlight Analysis**, **Visual Understanding**, **Speech Recognition (ASR)**, and **Cover Generation** so you can mix and match cloud and local models.
+AutoClip separates **Highlight Analysis**, **Visual Understanding (Style Cloner & Covers)**, **Speech Recognition (ASR)**, and **Metadata Generation** so you can mix and match cloud APIs and local models with zero vendor lock-in.
 
-## Recommended Cloud Providers
+<Frame caption="Settings → AI Models — configure cloud providers, custom gateways, or local Ollama">
+  <img src="/images/feature-models.png" alt="AutoClip AI Providers and Models settings" />
+</Frame>
 
-| Provider | Best For | Recommended Model |
-| --- | --- | --- |
-| **Alibaba Bailian (DashScope)** | Fast, affordable Chinese & English clipping | `qwen-plus` / `qwen3.8-flash` |
-| **DeepSeek** | Low-cost text highlight analysis | `deepseek-flash` |
-| **Google Gemini** | Multimodal video + vision understanding | `gemini-2.5-flash` |
-| **MiniMax (Standard & Token Plan)** | OpenAI-compatible `https://api.minimaxi.com/v1` (CN) / `https://api.minimax.io/v1` (Intl) | `MiniMax-M3.1-Flash` |
-| **OpenAI / OpenRouter / 88API / APIMart** | Multi-model relays & custom endpoints | Any OpenAI-compatible chat model |
+## Supported Cloud Providers
+
+| Provider | Base URL / Compatibility | Recommended Models | Best For |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | Official OpenAI API (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | Balanced English/multilingual highlight scoring and vision tasks |
+| **Google Gemini** | Google AI Studio / Gemini API | `gemini-2.5-flash` | Multimodal video + vision understanding (Style Cloner, covers), generous free tier |
+| **DeepSeek** | Official DeepSeek API | `deepseek-chat` / `deepseek-flash` | Low-cost, high-accuracy text highlight analysis |
+| **MiniMax (Standard & Token Plan)** | OpenAI-compatible: `https://api.minimaxi.com/v1` (CN) or `https://api.minimax.io/v1` (Global) | `MiniMax-M3.1-Flash` | Fast, cost-effective clipping with OpenAI-compatible `/v1` endpoint |
+| **Alibaba Bailian (DashScope / Qwen)** | DashScope / OpenAI-compatible mode | `qwen-plus`, `qwen3.8-flash` | Fast Chinese, English, and bilingual podcast clipping |
+| **APIMart / OpenRouter / Custom Relays** | Any OpenAI-compatible `/v1` gateway | Any OpenAI-compatible chat/vision model | Single-key access to multiple upstream models |
+
+<Note>
+  **MiniMax Token Plan Endpoint:** When using a MiniMax Token Plan or Standard API key, make sure the Base URL points to the OpenAI-compatible `/v1` endpoint (`https://api.minimaxi.com/v1` for Mainland China or `https://api.minimax.io/v1` for International) and select `MiniMax-M3.1-Flash` (or your subscribed model ID).
+</Note>
 
 ## 100% Local with Ollama
 
-1. Start Ollama locally (`http://localhost:11434/v1`).
-2. Pull a recommended model such as `qwen2.5:7b` or `qwen3.5:9b`.
-3. In **Settings → AI Models**, select **Ollama**, click **Test & Enable**, and AutoClip automatically handles `think: false` for hybrid reasoning models.
+Run AutoClip completely offline with zero per-token cost using [Ollama](https://ollama.com/) (or LM Studio):
 
-## Custom HTTP Headers & Reasoning Effort
+<Steps>
+  <Step title="Start Ollama & Pull a Model">
+    Install Ollama and pull a recommended model suited to your RAM/VRAM:
 
-For custom OpenAI-compatible gateways, open **Advanced Request Options** on the provider card to set custom HTTP headers, `reasoning_effort`, or extra JSON body fields.
+    ```bash
+    ollama pull qwen2.5:7b
+    # or for stronger reasoning/multilingual quality on 16 GB+ machines:
+    ollama pull qwen3.5:9b
+    ```
+  </Step>
+  <Step title="Select Ollama in AutoClip Settings">
+    Open **Settings → AI Models**, choose **Ollama** (default endpoint `http://localhost:11434/v1`), select your pulled model, and click **Test & Enable**.
+  </Step>
+  <Step title="Automatic Qwen3 Hybrid Reasoning Handling">
+    Hybrid reasoning models such as **Qwen3 / Qwen3.5** can emit long `<think>` chains that slow down JSON highlight extraction. AutoClip automatically sends `think: false` during Ollama validation and structured clipping calls so local runs stay fast and deterministic.
+  </Step>
+</Steps>
+
+## Local vs. Cloud Decision Matrix
+
+| Criteria | Cloud API (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 100% Local (Ollama + Local Whisper/SenseVoice) |
+| :--- | :--- | :--- |
+| **Hardware Required** | Any laptop (8 GB RAM) | 16 GB+ RAM (Apple Silicon or NVIDIA GPU recommended) |
+| **Speed (1-hour video)** | Fast (typically 20–60s for LLM analysis) | Depends on local GPU/unified memory |
+| **Cost** | Pay-as-you-go (often \$0.02–\$0.05 per hour of video; free tiers available) | \$0 ongoing cost |
+| **Privacy** | Only transcripts (and optional frames for vision) are sent to your chosen provider | 100% air-gapped — nothing leaves your computer |
+| **Best Use Case** | Daily creators, multi-language podcasts, AI Style Cloner | Sensitive corporate footage, offline travel, zero-cost batch jobs |
+
+## Advanced Request Options
+
+If you connect through a corporate proxy or custom OpenAI-compatible gateway, expand **Advanced Request Options** on the provider card to configure:
+
+- Custom HTTP headers (for gateway auth or routing tags)
+- `reasoning_effort` overrides for reasoning-capable models
+- Extra JSON body parameters passed directly to the upstream endpoint

@@ -1,0 +1,80 @@
+---
+title: "Solução de Problemas e Perguntas Frequentes"
+description: "Soluções para Gatekeeper do macOS, Windows SmartScreen, problemas de FFmpeg/ASR, sondas de raciocínio do Ollama Qwen3, endpoints MiniMax e legendas CJK."
+---
+
+Encontre abaixo respostas rápidas para dúvidas comuns sobre instalação, configuração de modelos, renderização de legendas e exportação.
+
+<AccordionGroup>
+  <Accordion title="O macOS diz 'AutoClip está danificado' ou 'Desenvolvedor não identificado'">
+    Como o AutoClip é um software de código aberto desenvolvido pela comunidade, o Gatekeeper do macOS pode bloquear a primeira execução até que a notarização com Apple Developer ID esteja ativa em todas as versões.
+
+    1. Clique com o botão direito (ou Control + clique) em **AutoClip.app** dentro de **Aplicativos** (**Applications**), escolha **Abrir** e depois confirme **Abrir**.
+    2. Como alternativa, abra **Ajustes do Sistema → Privacidade e Segurança**, role até a parte inferior e clique em **Abrir Mesmo Assim**.
+    3. Se o macOS informar especificamente que o app está *"danificado"* devido aos sinalizadores de quarentena, execute isto no Terminal:
+
+    ```bash
+    xattr -cr /Applications/AutoClip.app
+    open /Applications/AutoClip.app
+    ```
+  </Accordion>
+
+  <Accordion title="O Windows Defender SmartScreen exibe 'O Windows protegeu o computador'">
+    Solicitamos ingresso no programa de assinatura de código para projetos de código aberto da **SignPath Foundation**. Enquanto as compilações assinadas não são publicadas, o Windows SmartScreen pode exibir um aviso para instaladores recém-lançados.
+
+    Se você baixou `AutoClip_*_x64-setup.exe` diretamente da página oficial de [Releases no GitHub](https://github.com/zhouxiaoka/autoclip/releases), clique em **Mais informações** → **Executar assim mesmo**.
+  </Accordion>
+
+  <Accordion title="FFmpeg ou Reconhecimento de Fala (ASR) falha durante a importação ou exportação">
+    - **Aplicativo Desktop:** O AutoClip já inclui seu próprio runtime portátil de Python e FFmpeg. Se uma exportação falhar imediatamente, verifique se há pelo menos 5–10 GB de espaço livre em disco e se o antivírus não colocou o `ffmpeg` em quarentena dentro da pasta de instalação do AutoClip.
+    - **CLI / Servidor MCP:** Certifique-se de que o `ffmpeg` está instalado e acessível no `PATH` do seu shell (`ffmpeg -version`).
+    - **ASR Local (Whisper / SenseVoice):** A primeira execução baixa os pesos do modelo de fala. Se a conexão cair no meio do download, tente novamente ou teste o pipeline primeiro importando um vídeo local acompanhado de um arquivo `.srt`.
+  </Accordion>
+
+  <Accordion title="Ollama Qwen3 / Qwen3.5 trava ou atinge timeout durante Testar e Ativar">
+    Modelos de raciocínio híbrido como `qwen3` e `qwen3.5` consomem tokens extras gerando blocos internos `<think>` por padrão, o que pode causar timeout em testes de conexão ou na extração em JSON.
+
+    - Atualize para a versão mais recente do AutoClip — o AutoClip envia automaticamente `think: false` ao testar e chamar modelos Qwen3 no Ollama.
+    - Verifique se o Ollama está em execução e acessível em `http://localhost:11434/v1` (ou `http://host.docker.internal:11434/v1` dentro do Docker) e se o nome do modelo corresponde exatamente ao exibido em `ollama list`.
+  </Accordion>
+
+  <Accordion title="MiniMax Token Plan ou API Padrão falha na validação">
+    A MiniMax exige a URL Base `/v1` compatível com OpenAI em vez de um endpoint legado:
+
+    - **China Continental:** `https://api.minimaxi.com/v1`
+    - **Internacional:** `https://api.minimax.io/v1`
+
+    Selecione `MiniMax-M3.1-Flash` (ou o ID exato do modelo incluído no seu plano), cole sua chave de API, clique em **Testar e Ativar** e depois clique em **Salvar**.
+  </Accordion>
+
+  <Accordion title="Legendas em japonês, chinês ou CJK quebram linha de forma estranha ou exibem caracteres ausentes">
+    - **Preservar o Texto Original:** Certifique-se de que a tradução automática esteja desativada se você quiser preservar literalmente as legendas originais em japonês/chinês/coreano.
+    - **Cobertura de Fontes:** O AutoClip inclui tipografia compatível com CJK nos templates integrados. Se você selecionou uma fonte personalizada do sistema no Studio que não possui glifos Kana/Kanji/Hanzi, volte para uma família de fontes integrada compatível com CJK e renderize novamente.
+  </Accordion>
+
+  <Accordion title="pip install falha com 'Invalid wheel filename'">
+    Instale diretamente pelo PyPI sempre que possível:
+
+    ```bash
+    pip install autoclip-mcp
+    # ou
+    uvx autoclip-mcp
+    ```
+
+    Se estiver instalando um arquivo `.whl` offline, não o renomeie — o `pip` exige o formato exato de nome de arquivo da PEP 427 (por exemplo `autoclip_mcp-1.6.4-py3-none-any.whl`).
+  </Accordion>
+
+  <Accordion title="Como exportar diagnósticos e abrir uma Issue no GitHub?">
+    Ao relatar um bug, incluir detalhes de diagnóstico ajuda a reproduzir e corrigir rapidamente:
+
+    1. Anote sua **versão do AutoClip** (exibida em Configurações ou via `autoclip --version`), **sistema operacional e arquitetura** (ex.: macOS arm64 / Windows 11 x64) e **provedor / modelo de IA**.
+    2. Exporte ou copie os logs de erro relevantes em **Configurações → Diagnósticos / Logs** (ou `./logs/` no Docker). **Nunca inclua chaves de API reais ou caminhos pessoais privados** em relatórios públicos.
+    3. Abra uma issue em [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues/new/choose) com os passos para reproduzir e uma captura de tela, se aplicável.
+  </Accordion>
+</AccordionGroup>
+
+## Ainda Precisa de Ajuda?
+
+- **Relatos de Bugs:** [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
+- **Solicitações de Recursos e Dúvidas da Comunidade:** [GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
+- **E-mail:** `hi@autoclip.tv`

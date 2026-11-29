@@ -1,0 +1,77 @@
+---
+title: "5분 만에 첫 클립 만들기"
+description: "AutoClip을 새로 설치한 상태에서 5분 이내에 첫 게시용 세로형 클립을 완성하는 단계별 가이드입니다."
+---
+
+AutoClip은 macOS 및 Windows용 **무료 로컬 우선 데스크톱 앱**입니다. 아래 단계를 따라 AI 모델을 연결하고 영상을 가져와 바로 게시할 수 있는 숏폼 클립을 내보내 보세요.
+
+<Steps>
+  <Step title="AutoClip Desktop 설치 및 실행">
+    [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest)에서 최신 빌드를 다운로드해 설치합니다. 첫 실행 시 macOS Gatekeeper 또는 Windows SmartScreen 경고가 나타나면 [데스크톱 설치 가이드](/ko/installation)를 참고하세요.
+  </Step>
+
+  <Step title="AI 프로바이더 설정">
+    AutoClip 자체는 무료 오픈소스입니다. 스크립트를 분석하고, 최고의 순간을 선정하며, 제목과 캡션을 작성하기 위한 LLM만 연결하면 됩니다. 저렴한 클라우드 API(보통 1시간 영상 기준 \$0.02–\$0.05 수준) 또는 **무료 로컬 Ollama** 중 선택할 수 있습니다.
+
+    1. 지원하는 프로바이더에서 API 키를 발급받습니다:
+       - **Google Gemini**: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (무료 티어 제공)
+       - **OpenAI / DeepSeek / MiniMax / DashScope (Qwen) / OpenRouter**: 기본 프리셋 내장
+    2. API 키를 복사한 뒤 AutoClip으로 돌아옵니다. AutoClip은 클립보드의 키를 감지해 원클릭 **Fill into Provider** 바를 표시하거나, **Settings → AI Models**에서 프로바이더를 선택하고 키를 붙여넣은 뒤 **Test & Enable**을 클릭하여 저장할 수 있습니다.
+
+    <Frame caption="2단계: AI 프로바이더 설정">
+      <img src="/images/quickstart/step2-api-setup-en.gif" alt="API 설정" />
+    </Frame>
+
+    <Tip>
+      API 비용 없이 100% 오프라인 환경을 원하시나요? [Ollama](https://ollama.com/)를 설치하고 `qwen2.5:7b` 또는 `qwen3.5:9b` 모델을 받은 뒤 **Settings → AI Models**에서 **Ollama**를 선택하세요. 자세한 내용은 [AI 프로바이더 및 로컬 모델](/ko/providers)을 참고하세요.
+    </Tip>
+  </Step>
+
+  <Step title="영상 가져오기 및 클립 생성">
+    1. **영상 추가**: 로컬 영상(`MP4`, `MOV`, `MKV`)을 홈 화면으로 드래그하거나 **YouTube, Bilibili, Twitch VOD** 링크를 붙여넣습니다.
+    2. **플랫폼 및 스타일 선택**: **TikTok / Instagram Reels / YouTube Shorts (9:16)** 또는 **YouTube Landscape (16:9)** 등 목표 포맷을 선택하고 비주얼 템플릿을 고른 뒤, 자막 삽입(burn-in)이나 커버 생성 옵션을 켭니다.
+    3. **생성(Generate) 클릭**: AutoClip이 오디오를 받아쓰고(ASR), 하이라이트 후보를 점수화하며, 화자 리프레이밍과 애니메이션 자막 렌더링, 커버 및 홍보 문구 패키징까지 모두 로컬에서 처리합니다.
+
+    <Frame caption="3단계: 영상 가져오기 및 클립 생성">
+      <img src="/images/quickstart/step3-import-output-en.gif" alt="영상 가져오기 및 결과 생성" />
+    </Frame>
+  </Step>
+
+  <Step title="결과 카드 검토 및 내보내기">
+    생성된 하이라이트 카드를 확인하고 재생을 미리 보기 합니다. 필요한 경우 Studio에서 트리밍 지점이나 자막 텍스트를 수정한 뒤, 완성된 클립과 게시 준비 완료 키트(Ready-to-Post Kit)를 출력 폴더로 바로 내보낼 수 있습니다.
+
+    <Frame caption="점수, 제목, 내보내기 작업이 포함된 생성된 하이라이트 결과 카드">
+      <img src="/images/v1.6/en-05-result-card.jpg" alt="생성된 하이라이트 결과 카드" />
+    </Frame>
+  </Step>
+</Steps>
+
+## 영상 워크스루 및 샘플 결과물
+
+자동 프레이밍, 애니메이션 자막, 에디토리얼 패키징이 적용되어 긴 토론 영상(*"Who gets to see your AI chats?"*)에서 AutoClip이 직접 생성한 실제 세로형 클립을 감상해 보세요:
+
+<Frame caption="샘플 AutoClip 결과물: 'Who gets to see your AI chats?' (9:16 세로형 클립)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-11-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-11.mp4"
+  />
+</Frame>
+
+<Note>
+  **전체 YouTube 워크스루:** 내레이션이 포함된 전체 영상 가이드를 선호하시나요? 공식 전체 YouTube 워크스루 영상이 공개되면 이 곳에 바로 임베드해 시청하실 수 있으며, 위 단계별 GIF를 따라 지금 바로 첫 실행을 완료할 수도 있습니다.
+</Note>
+
+## 다음으로 살펴볼 문서
+
+<CardGroup cols={2}>
+  <Card title="팟캐스트 및 인터뷰 워크플로우" icon="microphone" href="/ko/workflows/podcast">
+    다중 화자 프레이밍, 이중 언어 자막, Studio 타임라인 세밀 조정을 알아봅니다.
+  </Card>
+  <Card title="AI 스타일 클로너 및 34+ 템플릿" icon="wand-magic-sparkles" href="/ko/workflows/style-cloner">
+    클릭 한 번으로 내 채널만의 고유한 비주얼 아이덴티티를 그대로 구현하세요.
+  </Card>
+</CardGroup>

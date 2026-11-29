@@ -1,0 +1,77 @@
+---
+title: "Primer clip en 5 minutos"
+description: "Pasa de una instalación recién hecha de AutoClip a tus primeros clips verticales listos para publicar en menos de 5 minutos."
+---
+
+AutoClip es una **aplicación de escritorio gratuita y local-first** para macOS y Windows. Sigue estos pasos para conectar un modelo de IA, importar un video y exportar clips cortos listos para publicar.
+
+<Steps>
+  <Step title="Instala y abre AutoClip Desktop">
+    Descarga e instala la compilación más reciente desde [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest). Si aparece un aviso de Gatekeeper en macOS o SmartScreen en Windows durante el primer inicio, sigue la guía de [Instalación de escritorio](/es/installation).
+  </Step>
+
+  <Step title="Configura tu proveedor de IA">
+    AutoClip es gratuito y de código abierto. Solo necesitas un LLM para analizar transcripciones, elegir los mejores momentos y redactar títulos y subtítulos — ya sea mediante una API en la nube de bajo costo (normalmente entre \$0.02 y \$0.05 por video de 1 hora) o con **Ollama local gratuito**.
+
+    1. Crea una clave de API en cualquier proveedor compatible:
+       - **Google Gemini**: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (nivel gratuito disponible)
+       - **OpenAI / DeepSeek / MiniMax / DashScope (Qwen) / OpenRouter**: ajustes predefinidos integrados y listos para usar
+    2. Copia tu clave de API y vuelve a AutoClip. AutoClip detecta claves en tu portapapeles y te ofrece una barra de un clic **Fill into Provider**; también puedes abrir **Settings → AI Models**, seleccionar tu proveedor, pegar la clave, hacer clic en **Test & Enable** y guardar.
+
+    <Frame caption="Paso 2: Configura tu proveedor de IA">
+      <img src="/images/quickstart/step2-api-setup-en.gif" alt="Configuración de API" />
+    </Frame>
+
+    <Tip>
+      ¿Quieres una configuración 100 % sin conexión y sin costo de API? Instala [Ollama](https://ollama.com/), descarga `qwen2.5:7b` o `qwen3.5:9b` y selecciona **Ollama** en **Settings → AI Models**. Consulta [Proveedores de IA y modelos locales](/es/providers) para más detalles.
+    </Tip>
+  </Step>
+
+  <Step title="Importa un video y genera clips">
+    1. **Añade material**: Arrastra un video local (`MP4`, `MOV`, `MKV`) a la pantalla de inicio o pega un enlace de **YouTube, Bilibili o un VOD de Twitch**.
+    2. **Elige plataformas y estilo**: Selecciona formatos de destino como **TikTok / Instagram Reels / YouTube Shorts (9:16)** o **YouTube Horizontal (16:9)**, elige una plantilla visual y activa subtítulos incrustados o portadas.
+    3. **Haz clic en Generate**: AutoClip transcribe el audio, puntúa los momentos destacados candidatos, reencuadra a los locutores, renderiza subtítulos animados y empaqueta portadas y textos de publicación localmente.
+
+    <Frame caption="Paso 3: Importa y genera clips">
+      <img src="/images/quickstart/step3-import-output-en.gif" alt="Importación y generación de resultados" />
+    </Frame>
+  </Step>
+
+  <Step title="Revisa las tarjetas de resultados y exporta">
+    Inspecciona las tarjetas de momentos destacados generadas, previsualiza la reproducción, ajusta los puntos de recorte o el texto de los subtítulos en Studio si es necesario y exporta tus clips terminados y kits listos para publicar directamente a tu carpeta de salida.
+
+    <Frame caption="Tarjeta de resultado generada con puntuación, título y acciones de exportación">
+      <img src="/images/v1.6/en-05-result-card.jpg" alt="Tarjeta de resultado de momento destacado generada" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Recorrido en video y resultado de ejemplo
+
+Mira un clip vertical real producido por AutoClip a partir de un debate largo (*"Who gets to see your AI chats?"*) con encuadre automático, subtítulos animados y empaquetado editorial:
+
+<Frame caption="Ejemplo de resultado de AutoClip: 'Who gets to see your AI chats?' (clip vertical 9:16)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-11-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-11.mp4"
+  />
+</Frame>
+
+<Note>
+  **Recorrido completo en YouTube:** ¿Prefieres una visita guiada narrada en video? Puedes incrustar o sustituir aquí el video oficial completo de YouTube cuando se publique, o seguir los GIFs paso a paso de arriba para completar tu primera ejecución de inmediato.
+</Note>
+
+## A dónde ir después
+
+<CardGroup cols={2}>
+  <Card title="Flujo para pódcasts y entrevistas" icon="microphone" href="/es/workflows/podcast">
+    Ajusta el encuadre multilocutor, los subtítulos bilingües y las líneas de tiempo en Studio.
+  </Card>
+  <Card title="AI Style Cloner y más de 34 plantillas" icon="wand-magic-sparkles" href="/es/workflows/style-cloner">
+    Replica exactamente la identidad visual de tu canal en un solo clic.
+  </Card>
+</CardGroup>

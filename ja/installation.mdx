@@ -1,0 +1,86 @@
+---
+title: "デスクトップ版のインストール"
+description: "macOS または Windows x64 への AutoClip Desktop のインストール方法、システム要件、OS セキュリティ警告への対処法を説明します。"
+---
+
+AutoClip は **macOS** および **Windows x64** 向けのスタンドアロン・ローカルファーストなデスクトップアプリケーションとして提供されており、ポータブルな Python ランタイムと FFmpeg を同梱しているため、手動での依存関係セットアップは不要です。
+
+最新のインストーラーは [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest) または [AutoClip 公式サイト](https://autoclip.tv/) からダウンロードしてください。
+
+## プラットフォームを選択
+
+<Tabs>
+  <Tab title="macOS (Apple Silicon & Intel)">
+    ### インストーラーのダウンロード
+
+    - **Apple Silicon (M1 / M2 / M3 / M4)**: `AutoClip_*_aarch64.dmg` をダウンロードしてください（推奨のネイティブビルド）。
+    - **Intel Mac (x64)**: 利用可能な場合は Intel 版の `.dmg` をダウンロードするか、[Docker セルフホスティング](/ja/docker)経由で AutoClip を実行してください。
+
+    ### インストールと初回起動
+
+    <Steps>
+      <Step title="AutoClip をアプリケーションフォルダへ移動">
+        ダウンロードした `.dmg` ファイルを開き、**AutoClip.app** を **Applications（アプリケーション）** フォルダへドラッグします。
+      </Step>
+      <Step title="macOS Gatekeeper を許可する（初回起動時のみ）">
+        AutoClip はコミュニティによってビルドされたオープンソースソフトウェアであるため、初回起動時に macOS Gatekeeper が *「"AutoClip" は開発元を検証できないため開けません」* または *「"AutoClip" は壊れているため開けません」* と表示する場合があります。
+
+        以下のいずれかの方法で起動を許可してください。
+
+        - **右クリック → 開く**: **アプリケーション**フォルダ内の **AutoClip.app** を右クリック（または Control キーを押しながらクリック）して **開く** を選び、ダイアログで **開く** をクリックします。または、**システム設定 → プライバシーとセキュリティ** を開き、下にスクロールして **このまま開く** をクリックします。
+        - **ターミナル (`xattr -cr`)**: 検疫属性（quarantine）により「壊れている」と表示される場合は、ターミナルで属性を解除してから再起動してください。
+
+        ```bash
+        xattr -cr /Applications/AutoClip.app
+        open /Applications/AutoClip.app
+        ```
+      </Step>
+      <Step title="ランタイムの初期化を確認">
+        初回起動時に、AutoClip は分離されたローカルランタイムを展開し、FFmpeg を自動的に検証します。ダッシュボードが表示されたら、[5分で最初のクリップを作成](/ja/quickstart) に進む準備は完了です。
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Windows x64">
+    ### インストーラーのダウンロード
+
+    - **Windows 10 / 11 (64-bit)**: [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest) から `AutoClip_*_x64-setup.exe` をダウンロードします。
+
+    ### インストールと初回起動
+
+    <Steps>
+      <Step title="Windows SmartScreen を通過する（初回起動時のみ）">
+        SignPath Foundation によるオープンソースコード署名がすべてのビルドに適用されるまでの間、Windows Defender SmartScreen に *「Windows によって PC が保護されました」* と表示される場合があります。
+
+        公式の GitHub Releases ページから直接インストーラーをダウンロードしたことを確認のうえ、**詳細情報** → **実行** をクリックしてください。
+      </Step>
+      <Step title="セットアップの完了とポータブルランタイムの展開">
+        インストーラーウィザードの指示に従います。AutoClip は自己完結型のポータブル Python ランタイムと FFmpeg をアプリケーションディレクトリ内にインストールするため、PC 上のシステム Python や環境変数と競合することはありません。
+      </Step>
+      <Step title="AutoClip を起動">
+        スタートメニューまたはデスクトップのショートカットから **AutoClip** を開きます。初回起動時に Windows ファイアウォールから確認が表示された場合は、デスクトップ UI がローカルバックエンドと通信できるようローカルループバックアクセスを許可してください。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## システム要件
+
+| 項目 | 最小要件 | 推奨環境 |
+| :--- | :--- | :--- |
+| **OS** | macOS 13+ (Ventura) または Windows 10 64-bit | macOS 14+ (Apple Silicon) または Windows 11 64-bit |
+| **CPU** | 4コア x64 / Apple Silicon | Apple M1/M2/M3/M4 または 8コア Intel/AMD |
+| **メモリ (RAM)** | 8 GB | 16 GB 以上（ローカル Ollama や Whisper Large の利用に必要） |
+| **空き容量** | 5 GB 以上（アプリ＋ランタイム） | 20 GB 以上（元動画、キャッシュ、ローカル ASR/LLM モデル用） |
+| **GPU** | 内蔵グラフィックス | Apple Silicon ユニファイドメモリまたは NVIDIA GPU (CUDA)（ローカル文字起こし・エンコードの高速化に有効） |
+| **ネットワーク** | クラウド API 利用時または URL ダウンロード時のみ必要 | ローカル Ollama ＋ ローカル Whisper/SenseVoice 使用時はオフライン動作可能 |
+
+<Tip>
+  **分離されたアップデートとローカルプライバシー:** AutoClip はすべてのプロジェクト、SQLite データベース、設定、レンダリング済みメディアをローカルのアプリケーションデータディレクトリに保存します。新しいインストーラーへアップグレードしてもプロジェクトや API 設定は自動的に保持され、元の映像や個人の API キーが AutoClip サーバーにアップロードされることは一切ありません。
+</Tip>
+
+## 次のステップ
+
+- [5分で最初のクリップを作成](/ja/quickstart) に進み、AI プロバイダーを接続して最初のクリップを書き出しましょう。
+- Linux やヘッドレスサーバーで実行する場合は、[Docker セルフホスティング](/ja/docker) をご覧ください。
+- Claude Code や Cursor から AutoClip を操作したい場合は、[CLI ＆ MCP サーバー](/ja/mcp) をご覧ください。

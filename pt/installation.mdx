@@ -1,0 +1,86 @@
+---
+title: "Instalação no Desktop"
+description: "Instale o AutoClip Desktop no macOS ou Windows x64, verifique os requisitos do sistema e resolva avisos de segurança do sistema operacional."
+---
+
+O AutoClip é distribuído como um aplicativo desktop independente e local-first para **macOS** e **Windows x64**, com runtime portátil do Python e FFmpeg integrados — sem necessidade de configuração manual de dependências.
+
+Baixe o instalador mais recente em [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest) ou no [Site do AutoClip](https://autoclip.tv/).
+
+## Escolha Sua Plataforma
+
+<Tabs>
+  <Tab title="macOS (Apple Silicon e Intel)">
+    ### Baixar o Instalador
+
+    - **Apple Silicon (M1 / M2 / M3 / M4)**: Baixe `AutoClip_*_aarch64.dmg` (compilação nativa recomendada).
+    - **Mac Intel (x64)**: Baixe o `.dmg` para Intel quando disponível, ou execute o AutoClip via [Auto-hospedagem com Docker](/pt/docker).
+
+    ### Instalar e Primeira Execução
+
+    <Steps>
+      <Step title="Mover o AutoClip para Aplicativos">
+        Abra o arquivo `.dmg` baixado e arraste o **AutoClip.app** para a pasta **Aplicativos** (**Applications**).
+      </Step>
+      <Step title="Aprovar o Gatekeeper do macOS (Apenas na Primeira Execução)">
+        Como o AutoClip é um software de código aberto desenvolvido pela comunidade, o Gatekeeper do macOS pode exibir *"AutoClip não pode ser aberto porque o desenvolvedor não pode ser verificado"* ou *"AutoClip está danificado"* na primeira execução.
+
+        Use qualquer um dos métodos abaixo para autorizar o aplicativo:
+
+        - **Clique com o botão direito → Abrir**: Clique com o botão direito (ou Control + clique) em **AutoClip.app** dentro de **Aplicativos**, selecione **Abrir** e clique em **Abrir** na caixa de diálogo. Como alternativa, abra **Ajustes do Sistema → Privacidade e Segurança**, role até o final e clique em **Abrir Mesmo Assim**.
+        - **Terminal (`xattr -cr`)**: Se o macOS informar que o app está danificado devido ao atributo de quarentena, remova-o pelo Terminal e abra novamente:
+
+        ```bash
+        xattr -cr /Applications/AutoClip.app
+        open /Applications/AutoClip.app
+        ```
+      </Step>
+      <Step title="Verificar a Inicialização do Runtime">
+        Na primeira execução, o AutoClip descompacta seu runtime local isolado e verifica o FFmpeg automaticamente. Assim que o painel carregar, você estará pronto para o [Guia Rápido de 5 Minutos](/pt/quickstart).
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Windows x64">
+    ### Baixar o Instalador
+
+    - **Windows 10 / 11 (64 bits)**: Baixe `AutoClip_*_x64-setup.exe` em [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest).
+
+    ### Instalar e Primeira Execução
+
+    <Steps>
+      <Step title="Ignorar o Windows SmartScreen (Apenas na Primeira Execução)">
+        Enquanto a assinatura de código de código aberto da SignPath Foundation não estiver ativa em todas as compilações, o Windows Defender SmartScreen pode exibir *"O Windows protegeu o computador"*.
+
+        Se você baixou o instalador diretamente da página oficial de Releases no GitHub, clique em **Mais informações** → **Executar assim mesmo**.
+      </Step>
+      <Step title="Concluir a Instalação e Descompactação do Runtime Portátil">
+        Siga o assistente de instalação. O AutoClip instala um runtime portátil isolado do Python e o FFmpeg dentro do seu próprio diretório de aplicativo, evitando conflitos com qualquer instalação do Python ou variáveis de ambiente do seu PC.
+      </Step>
+      <Step title="Iniciar o AutoClip">
+        Abra o **AutoClip** pelo Menu Iniciar ou pelo atalho na Área de Trabalho. Na primeira execução, permita o acesso de loopback local caso o Firewall do Windows solicite, para que a interface desktop possa se comunicar com o backend local.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Requisitos do Sistema
+
+| Componente | Mínimo | Recomendado |
+| :--- | :--- | :--- |
+| **Sistema Operacional** | macOS 13+ (Ventura) ou Windows 10 64 bits | macOS 14+ (Apple Silicon) ou Windows 11 64 bits |
+| **CPU** | 4 núcleos x64 / Apple Silicon | Apple M1/M2/M3/M4 ou Intel/AMD de 8 núcleos |
+| **RAM** | 8 GB | 16 GB+ (necessário para Ollama local ou Whisper Large) |
+| **Espaço em Disco** | 5 GB livres (app + runtime) | 20 GB+ livres (vídeos de origem, caches, modelos locais de ASR/LLM) |
+| **GPU** | Gráficos integrados | Memória unificada Apple Silicon ou GPU NVIDIA (CUDA) para transcrição e codificação locais mais rápidas |
+| **Rede** | Necessária apenas para APIs na nuvem ou downloads por URL | Capaz de rodar offline ao usar Ollama local + Whisper/SenseVoice local |
+
+<Tip>
+  **Atualizações Isoladas e Privacidade Local:** O AutoClip armazena todos os projetos, bancos de dados SQLite, configurações e mídias renderizadas no diretório local de dados de aplicativos. Atualizar para um instalador mais recente preserva seus projetos e configurações de API automaticamente, e nenhum vídeo bruto ou chave pessoal é enviado aos servidores do AutoClip.
+</Tip>
+
+## Próximos Passos
+
+- Continue para [Primeiro Clipe em 5 Minutos](/pt/quickstart) para conectar seu provedor de IA e renderizar seus primeiros clipes.
+- Executando no Linux ou em um servidor headless? Veja [Auto-hospedagem com Docker](/pt/docker).
+- Quer controlar o AutoClip pelo Claude Code ou Cursor? Veja [CLI e Servidor MCP](/pt/mcp).

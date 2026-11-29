@@ -1,0 +1,71 @@
+---
+title: "Cortes de Podcasts e Entrevistas"
+description: "Transforme podcasts longos e entrevistas com vários participantes em destaques verticais com enquadramento inteligente, pontuação de destaques e legendas bilíngues/CJK."
+---
+
+O AutoClip foi projetado para lidar com podcasts, bate-papos e entrevistas em vídeo de 1 a 3 horas sem precisar procurar trechos manualmente. Ele identifica argumentos completos e ganchos marcantes, acompanha os participantes em enquadramento vertical 9:16 e ajusta legendas multilíngues dentro das zonas seguras.
+
+## Exemplo Real de Saída
+
+Aqui está um clipe vertical sem edição manual gerado pelo AutoClip a partir de uma entrevista em podcast com duas pessoas (*"AI at the controls"* — Sam Altman × Alex Heath):
+
+<Frame caption="Resultado de destaque de podcast do AutoClip — Sam Altman × Alex Heath">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## Fluxo Completo para Podcasts
+
+<Steps>
+  <Step title="Importar Vídeo ou Colar uma URL de Podcast">
+    Arraste sua gravação bruta em `MP4` / `MOV` / `MKV` para o AutoClip, ou cole um link do YouTube / Bilibili. Se você já tiver uma transcrição `.srt` precisa, anexe-a junto com o vídeo para pular o reconhecimento de fala e acelerar a análise.
+  </Step>
+
+  <Step title="Pontuação de Destaques por IA e Seleção de Ganchos">
+    O AutoClip segmenta a transcrição em arcos temáticos coerentes em vez de fatias arbitrárias de tempo. Cada clipe candidato recebe uma **pontuação de destaque** com base na força do gancho, completude narrativa e densidade emocional ou informacional — priorizando os melhores momentos de 30 a 90 segundos.
+  </Step>
+
+  <Step title="Enquadramento Multi-Participantes">
+    Escolha um layout vertical que combine com a configuração de câmeras do seu programa:
+    - **Participante Ativo / Foco Dinâmico**: Acompanha quem está falando e alterna suavemente entre planos abertos e closes.
+    - **Tela Dividida / Dois Participantes**: Empilha dois apresentadores ou convidados de forma limpa em 9:16 quando ambos reagem simultaneamente.
+    - **Editorial / Retrato com Profundidade 3D**: Combina o vídeo enquadrado com títulos de destaque no topo, fólio do canal e tipografia com profundidade.
+  </Step>
+
+  <Step title="Quebra de Legendas Bilíngues, em Japonês e CJK">
+    O AutoClip preserva a fidelidade do texto original para **inglês, chinês, japonês, coreano e legendas bilíngues**:
+    - Quebra de linha natural evita pontuação órfã e palavras divididas ao meio em textos CJK e latinos.
+    - Estilos de destaque animados palavra por palavra e frase por frase mantêm alta retenção sem sobrepor os botões da interface do TikTok, Reels ou Shorts.
+  </Step>
+
+  <Step title="Ajustar no Studio e Exportar em Lote">
+    Abra qualquer clipe gerado no **AutoClip Studio** para ajustar pontos de entrada/saída, corrigir o nome de um participante na transcrição, trocar templates visuais ou ajustar o posicionamento da legenda antes de renderizar.
+  </Step>
+</Steps>
+
+## Revisar Clipes e Editar no Studio
+
+Navegue por todos os candidatos pontuados no espaço de trabalho **Clipes**, compare pontuações e títulos de gancho e vá direto para o **Studio** para ajustes precisos quadro a quadro:
+
+<Frame caption="Espaço de trabalho Clipes — compare pontuações de destaques por IA, títulos e cards prontos para exportar">
+  <img src="/images/clips-v1.4.0.png" alt="Espaço de trabalho Clipes do AutoClip" />
+</Frame>
+
+<Frame caption="AutoClip Studio — refine limites de corte, legendas, enquadramento e camadas de template">
+  <img src="/images/studio-v1.4.0.png" alt="Editor AutoClip Studio" />
+</Frame>
+
+<Tip>
+  **Dica para Programas Multilíngues:** Se o seu podcast alterna entre inglês e japonês/chinês, selecione um mecanismo de ASR multilíngue (como Whisper ou SenseVoice) e desative a tradução automática agressiva nas configurações de legenda para que ambos os idiomas sejam exibidos com precisão lado a lado.
+</Tip>
+
+## Próximos Passos
+
+- Dê a cada episódio um visual característico com o [AI Style Cloner e 34+ Templates](/pt/workflows/style-cloner).
+- Gere capas automáticas e publique diretamente no Shorts, TikTok e Reels em [Empacotamento e Publicação](/pt/workflows/packaging-and-publish).

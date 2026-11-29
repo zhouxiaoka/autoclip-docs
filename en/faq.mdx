@@ -1,30 +1,80 @@
 ---
 title: "Troubleshooting & FAQ"
-description: "Common installation, provider validation, and export fixes."
+description: "Solutions for macOS Gatekeeper, Windows SmartScreen, FFmpeg/ASR issues, Ollama Qwen3 thinking probes, MiniMax endpoints, and CJK subtitles."
 ---
 
-## macOS says "App is damaged" or "Unidentified developer"
+Find quick answers to common installation, model configuration, subtitle rendering, and export questions below.
 
-Until Apple Developer ID notarization is complete, right-click **AutoClip.app** → **Open** on first launch (or go to **System Settings → Privacy & Security → Open Anyway**).
+<AccordionGroup>
+  <Accordion title="macOS says 'AutoClip is damaged' or 'Unidentified developer'">
+    Because AutoClip is community-built open-source software, macOS Gatekeeper may block the first launch until Apple Developer ID notarization is active on all releases.
 
-## Windows SmartScreen warning
+    1. Right-click (or Control-click) **AutoClip.app** in **Applications** and choose **Open**, then confirm **Open**.
+    2. Alternatively, open **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**.
+    3. If macOS specifically reports the app as *"damaged"* due to quarantine flags, run this in Terminal:
 
-We have applied to the **SignPath Foundation** open-source Windows code-signing program. Until signed builds ship, click **More info → Run anyway** on the SmartScreen prompt if you downloaded directly from [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases).
+    ```bash
+    xattr -cr /Applications/AutoClip.app
+    open /Applications/AutoClip.app
+    ```
+  </Accordion>
 
-## `Invalid wheel filename` when installing CLI manually
+  <Accordion title="Windows Defender SmartScreen shows 'Windows protected your PC'">
+    We have applied to the **SignPath Foundation** open-source Windows code-signing program. Until signed builds ship, Windows SmartScreen may show a warning for freshly released installers.
 
-Prefer installing directly from PyPI:
+    If you downloaded `AutoClip_*_x64-setup.exe` directly from the official [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases) page, click **More info** → **Run anyway**.
+  </Accordion>
 
-```bash
-pip install autoclip-mcp
-# or
-uvx autoclip-mcp
-```
+  <Accordion title="FFmpeg or Speech Recognition (ASR) fails during import or export">
+    - **Desktop App:** AutoClip bundles its own portable Python and FFmpeg runtime. If an export fails immediately, check that you have at least 5–10 GB of free disk space and that your antivirus did not quarantine `ffmpeg` inside the AutoClip install folder.
+    - **CLI / MCP Server:** Ensure `ffmpeg` is installed and accessible in your shell `PATH` (`ffmpeg -version`).
+    - **Local ASR (Whisper / SenseVoice):** The first run downloads speech model weights. If your network drops mid-download, retry or test the pipeline first by importing a local video paired with an `.srt` file.
+  </Accordion>
 
-If installing a downloaded `.whl` file offline, keep the exact original PEP 427 filename (`autoclip_mcp-x.y.z-py3-none-any.whl`) without shortening or renaming it.
+  <Accordion title="Ollama Qwen3 / Qwen3.5 hangs or times out during Test & Enable">
+    Hybrid reasoning models such as `qwen3` and `qwen3.5` spend extra tokens generating internal `<think>` blocks by default, which can cause connection probes or JSON extraction to time out.
 
-## Need more help?
+    - Upgrade to the latest AutoClip release — AutoClip automatically passes `think: false` when probing and calling Ollama Qwen3 models.
+    - Verify Ollama is running and reachable at `http://localhost:11434/v1` (or `http://host.docker.internal:11434/v1` inside Docker) and that the model name matches `ollama list` exactly.
+  </Accordion>
 
-- Bug reports: [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
-- Feature ideas & Q&A: [GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
-- Contact: `hi@autoclip.tv`
+  <Accordion title="MiniMax Token Plan or Standard API fails validation">
+    MiniMax requires the OpenAI-compatible `/v1` Base URL rather than a legacy endpoint:
+
+    - **Mainland China:** `https://api.minimaxi.com/v1`
+    - **International:** `https://api.minimax.io/v1`
+
+    Select `MiniMax-M3.1-Flash` (or the exact model ID included in your plan), paste your API key, click **Test & Enable**, and then click **Save**.
+  </Accordion>
+
+  <Accordion title="Japanese, Chinese, or CJK subtitles wrap awkwardly or show missing characters">
+    - **Preserve Original Script:** Make sure auto-translation is disabled if you want original Japanese/Chinese/Korean subtitles preserved verbatim.
+    - **Font Coverage:** AutoClip ships with CJK-compatible caption typography for built-in templates. If you selected a custom system font in Studio that lacks Kana/Kanji/Hanzi glyphs, switch back to a built-in CJK-safe font family and re-render.
+  </Accordion>
+
+  <Accordion title="pip install fails with 'Invalid wheel filename'">
+    Install directly from PyPI whenever possible:
+
+    ```bash
+    pip install autoclip-mcp
+    # or
+    uvx autoclip-mcp
+    ```
+
+    If you are installing a `.whl` file offline, do not rename it — `pip` enforces the exact PEP 427 filename format (for example `autoclip_mcp-1.6.4-py3-none-any.whl`).
+  </Accordion>
+
+  <Accordion title="How do I export diagnostics and open a GitHub Issue?">
+    When reporting a bug, including diagnostic details helps us reproduce and fix it quickly:
+
+    1. Note your **AutoClip version** (shown in Settings or via `autoclip --version`), **OS & architecture** (e.g., macOS arm64 / Windows 11 x64), and **AI provider / model**.
+    2. Export or copy the relevant error logs from **Settings → Diagnostics / Logs** (or `./logs/` in Docker). **Never include raw API keys or private personal paths** in public reports.
+    3. Open an issue on [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues/new/choose) with your steps to reproduce and a screenshot if applicable.
+  </Accordion>
+</AccordionGroup>
+
+## Still Need Help?
+
+- **Bug Reports:** [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
+- **Feature Requests & Community Q&A:** [GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
+- **Email:** `hi@autoclip.tv`

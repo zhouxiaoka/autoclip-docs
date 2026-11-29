@@ -1,0 +1,118 @@
+---
+title: "Самостоятельный хостинг в Docker"
+description: "Разверните AutoClip на Linux, Intel Mac или частных серверах с помощью Docker Compose с постоянными томами и рекомендациями по обратному прокси."
+---
+
+Используйте Docker Compose для запуска AutoClip на серверах Linux, Intel Mac, устройствах NAS или в любой среде, где предпочтителен веб-интерфейс в браузере.
+
+**Предварительные требования:** Docker Engine и Docker Compose v2 (`docker compose`), а также достаточный объём свободного места на диске для исходных видео, локальных моделей, кэша и экспортированных роликов.
+
+## Быстрый старт с Docker Compose
+
+<Steps>
+  <Step title="Клонируйте репозиторий и создайте .env">
+    ```bash
+    git clone https://github.com/zhouxiaoka/autoclip.git
+    cd autoclip
+    cp env.example .env
+    ```
+
+    Отредактируйте `.env`, чтобы задать ИИ-провайдера по умолчанию (либо оставьте это для веб-настроек после запуска):
+
+    ```dotenv
+    LLM_PROVIDER=dashscope
+    API_MODEL_NAME=qwen-plus
+    API_DASHSCOPE_API_KEY=your_api_key
+    ```
+  </Step>
+
+  <Step title="Подготовьте примонтированные каталоги (Bind Mounts)">
+    Создайте каталоги на хосте и назначьте владельцем пользователя `autoclip` внутри контейнера, чтобы запись в SQLite и загрузка медиафайлов на Linux проходили без ошибок:
+
+    ```bash
+    mkdir -p data logs uploads
+    docker compose build
+    docker compose run --rm --no-deps --user root --entrypoint sh autoclip \
+      -c 'chown -R autoclip:autoclip /app/data /app/logs /app/uploads'
+    ```
+  </Step>
+
+  <Step title="Запустите стек">
+    ```bash
+    docker compose up -d
+    docker compose ps
+    ```
+  </Step>
+</Steps>
+
+## Стандартные адреса сервисов
+
+| Сервис | URL по умолчанию | Примечания |
+| :--- | :--- | :--- |
+| **Веб-интерфейс** | `http://localhost:3000` | Основной интерфейс AutoClip Studio и панель управления |
+| **Документация API бэкенда** | `http://localhost:8000/docs` | Интерактивная документация OpenAPI |
+| **Проверка работоспособности (Health Check)** | `http://localhost:8000/api/v1/health/` | Возвращает HTTP 200, когда бэкенд готов к работе |
+| **Монитор Flower** | `http://localhost:5555` | Мониторинг воркеров и очередей Celery (только для доверенных сетей) |
+
+## Постоянные тома и резервное копирование
+
+Конфигурация `docker-compose.yml` по умолчанию сохраняет всё состояние с помощью примонтированных каталогов (bind mounts):
+
+| Путь на хосте | Путь в контейнере | Хранимые данные |
+| :--- | :--- | :--- |
+| `./data` | `/app/data` | База данных SQLite, метаданные проектов, готовые клипы и настройки приложения |
+| `./logs` | `/app/logs` | Журналы работы приложения и воркеров |
+| `./uploads` | `/app/uploads` | Загруженные исходные видео и транскрипты |
+
+Чтобы безопасно сделать резервную копию, дождитесь завершения активных задач, остановите стек и заархивируйте примонтированные каталоги вместе с `.env`:
+
+```bash
+docker compose stop
+tar -czf "../autoclip-backup-$(date +%Y%m%d-%H%M%S).tar.gz" data logs uploads .env
+docker compose start
+```
+
+<Warning>
+  Резервные копии содержат файл `.env` и сохранённые API-ключи провайдеров. Храните архивы в защищённом месте и никогда не добавляйте их в публичный репозиторий.
+</Warning>
+
+## Переменные окружения и Ollama на хосте
+
+Основные переменные окружения, поддерживаемые в `.env` (полный список смотрите в `env.example`):
+
+- `LLM_PROVIDER`: Ключ активного провайдера (`openai`, `gemini`, `deepseek`, `minimax`, `dashscope`, `ollama` и т. д.)
+- `API_MODEL_NAME`: Модель по умолчанию для анализа лучших моментов
+- `OPENAI_BASE_URL`: Пользовательский базовый URL для OpenAI-совместимых шлюзов или Ollama на хосте
+
+Чтобы подключить контейнеры к **Ollama, запущенной на хост-машине**:
+
+```dotenv
+LLM_PROVIDER=ollama
+OPENAI_BASE_URL=http://host.docker.internal:11434/v1
+API_MODEL_NAME=qwen2.5:7b
+```
+
+В Docker Engine на Linux добавьте `extra_hosts` в секции `autoclip` и `celery-worker` файла `docker-compose.yml`, чтобы `host.docker.internal` разрешался в шлюз хоста:
+
+```yaml
+extra_hosts:
+  - "host.docker.internal:host-gateway"
+```
+
+## Обратный прокси и советы по безопасности
+
+Стек по умолчанию рассчитан на локальное использование или доверенную локальную сеть. Если вы публикуете AutoClip за **Nginx**, **Caddy** или **Traefik**:
+
+- **Никогда не открывайте порты Redis (`6379`) и Flower (`5555`)** в публичный интернет. Привязывайте их к `127.0.0.1` или размещайте за VPN / Zero-Trust-аутентификацией.
+- **Увеличьте лимиты размера загрузок и таймауты**: Загрузка видео и длительный экспорт через FFmpeg требуют увеличенных лимитов прокси (например, `client_max_body_size 4G;` и увеличенного `proxy_read_timeout` в Nginx).
+- **Включите проброс WebSocket**: Проксируйте заголовки `Upgrade` и `Connection`, чтобы обновления прогресса в реальном времени плавно поступали в браузер.
+- **Обязательно настройте аутентификацию**: Размещайте AutoClip за Basic Auth, Authelia, Authentik или Cloudflare Access при публикации на публичном домене.
+
+## Обновление и обслуживание
+
+```bash
+git pull --ff-only
+docker compose up -d --build
+```
+
+Используйте `docker compose logs --tail=100 autoclip celery-worker` для просмотра логов работы в любой момент.

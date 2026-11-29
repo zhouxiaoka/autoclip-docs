@@ -1,19 +1,56 @@
 ---
 title: "Welcome to AutoClip"
-description: "Open-source, local-first AI video clipping desktop app and MCP server."
+description: "Open-source, local-first AI video clipping desktop app and MCP server for creators, streamers, and developers."
 ---
 
-AutoClip turns long-form videos (podcasts, interviews, lectures, livestreams) into publish-ready short clips with smart highlights, bilingual/multilingual captions, visual templates, covers, and platform copy — running locally on macOS and Windows with your own API keys or local Ollama models.
+AutoClip turns long-form videos — podcasts, interviews, lectures, and livestreams — into publish-ready short clips with AI highlight detection, bilingual/CJK captions, 34+ visual templates, auto-generated covers, and platform copy. Everything renders locally on your macOS or Windows machine using your own cloud API key or 100% free local Ollama models.
 
-## Key Capabilities
+<Frame caption="AutoClip Desktop Home Dashboard — import local footage, paste URLs, or capture live game replays">
+  <img src="/images/v1.6/en-01-home.jpg" alt="AutoClip Desktop Home Dashboard" />
+</Frame>
 
-- **Desktop App (macOS Apple Silicon & Windows x64)**: One-click installer with bundled Python, FFmpeg, and optional local Whisper / SenseVoice transcription.
-- **29+ Visual Templates & 3D Depth Engine**: Editorial, Street, Cinema, News, and 3D depth portrait templates plus AI Style Cloner.
-- **Zero-Lock-In AI Providers**: Use Alibaba Bailian (DashScope), DeepSeek, OpenAI, Gemini, MiniMax (standard & Token Plan), 88API, APIMart, or 100% local Ollama / LM Studio.
-- **CLI & MCP Server**: Drive AutoClip from Claude Code, Cursor, or any MCP-compatible agent via `uvx autoclip-mcp` or `pip install autoclip-mcp`.
+## See AutoClip in Action
 
-## Next Steps
+Here is a real vertical highlight clip generated end-to-end by AutoClip from a long-form podcast interview ("AI at the controls" — Sam Altman × Alex Heath), complete with multi-speaker framing, animated captions, and editorial styling:
 
-- [2-Minute Desktop Quickstart](/en/quickstart)
-- [AI Model & Provider Setup](/en/providers)
-- [CLI & MCP Integration](/en/mcp)
+<Frame caption="Real AutoClip output: Sam Altman × Alex Heath podcast highlight (9:16 portrait)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## Why Creators & Teams Choose AutoClip
+
+- **Local-First & Zero Subscriptions**: Free, open-source desktop app with bundled Python, FFmpeg, and optional local Whisper / SenseVoice speech recognition. Your raw footage never leaves your machine unless you choose to publish.
+- **34+ Visual Templates & AI Style Cloner**: Switch between Editorial, Street, Cinema, News, and 3D depth portrait layouts — or clone the typography, palette, and framing of any reference clip in seconds.
+- **Live Game Replays & Stream Import**: Connect directly to your OBS Replay Buffer or import Twitch and YouTube VODs to turn clutch gaming moments into vertical highlights.
+- **Bring Your Own AI Provider**: Mix and match OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian (DashScope / Qwen), APIMart, or 100% offline Ollama and LM Studio.
+- **CLI & MCP Server Built In**: Automate clipping workflows from Claude Code, Cursor, Windsurf, or Antigravity via `uvx autoclip-mcp` or `pip install autoclip-mcp`.
+
+## Explore the Documentation
+
+<CardGroup cols={2}>
+  <Card title="Desktop Installation" icon="download" href="/en/installation">
+    Download and install AutoClip on macOS (Apple Silicon & Intel) or Windows x64, including first-launch security walkthroughs.
+  </Card>
+  <Card title="First Clip in 5 Minutes" icon="rocket" href="/en/quickstart">
+    Connect an AI model, import your first video, and export ready-to-post vertical clips step by step.
+  </Card>
+  <Card title="Podcast & Interview Clipping" icon="microphone" href="/en/workflows/podcast">
+    Multi-speaker reframing, highlight scoring, bilingual & CJK caption wrapping, and Studio fine-tuning.
+  </Card>
+  <Card title="Game Streams & Live Replays" icon="gamepad" href="/en/workflows/game-streams">
+    Connect OBS Replay Buffer, import Twitch & YouTube VODs, and review highlight result cards.
+  </Card>
+  <Card title="AI Style Cloner & Templates" icon="wand-magic-sparkles" href="/en/workflows/style-cloner">
+    Extract visual styles from any reference clip and explore 34+ customizable templates.
+  </Card>
+  <Card title="AI Providers & Local Models" icon="microchip" href="/en/providers">
+    Configure cloud APIs (OpenAI, Gemini, DeepSeek, MiniMax, DashScope) or run 100% offline with Ollama.
+  </Card>
+</CardGroup>

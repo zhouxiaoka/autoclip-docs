@@ -1,71 +1,77 @@
 ---
-title: "2-Minute Desktop Quickstart"
-description: "Install AutoClip Desktop, connect your AI model, and export your first clips."
+title: "First Clip in 5 Minutes"
+description: "Go from a fresh AutoClip installation to your first publish-ready vertical clips in under 5 minutes."
 ---
 
-> AutoClip is a **free, open-source desktop app** for macOS and Windows. It runs locally on your computer (not a web clipper, no monthly subscription, no paid setup service needed). Follow these 3 steps to get your first ready-to-post clips in 2 minutes.
+AutoClip is a **free, local-first desktop app** for macOS and Windows. Follow these steps to connect an AI model, import a video, and export ready-to-post short clips.
 
----
+<Steps>
+  <Step title="Install & Launch AutoClip Desktop">
+    Download and install the latest build from [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest). If you hit a macOS Gatekeeper or Windows SmartScreen prompt on first launch, follow the [Desktop Installation guide](/en/installation).
+  </Step>
 
-## Step 1: Download & Install the Desktop App
+  <Step title="Configure Your AI Provider">
+    AutoClip itself is free and open-source. You only need an LLM to analyze transcripts, pick the best moments, and write titles/captions — either a low-cost cloud API (typically \$0.02–\$0.05 per 1-hour video) or **free local Ollama**.
 
-Go to **[GitHub Releases (Latest)](https://github.com/zhouxiaoka/autoclip/releases/latest)** (or the [AutoClip Website](https://zhouxiaoka.github.io/autoclip_intro/)) and download the installer for your OS:
+    1. Create an API key from any supported provider:
+       - **Google Gemini**: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (free tier available)
+       - **OpenAI / DeepSeek / MiniMax / DashScope (Qwen) / OpenRouter**: built-in presets ready to go
+    2. Copy your API key and switch back to AutoClip. AutoClip detects keys in your clipboard and offers a one-click **Fill into Provider** bar, or open **Settings → AI Models**, select your provider, paste the key, click **Test & Enable**, and save.
 
-| Your Computer | Installer File | How to Install |
-| --- | --- | --- |
-| **Windows 10 / 11 (64-bit)** | `AutoClip_*_x64-setup.exe` | Double-click to install |
-| **macOS (Apple Silicon M1–M4)** | `AutoClip_*_aarch64.dmg` | Open `.dmg` and drag to **Applications** |
+    <Frame caption="Step 2: Configure your AI Provider">
+      <img src="/images/quickstart/step2-api-setup-en.gif" alt="API setup" />
+    </Frame>
 
-### Seeing an OS security prompt on first launch?
-Because AutoClip is community-built open-source software, your OS may show a standard unsigned-app prompt on first launch:
-- **Windows (SmartScreen)**: Click **More info** → **Run anyway**.
-- **macOS (Gatekeeper)**: Click **Done**, then open **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**.
+    <Tip>
+      Want a 100% offline setup with zero API cost? Install [Ollama](https://ollama.com/), pull `qwen2.5:7b` or `qwen3.5:9b`, and select **Ollama** in **Settings → AI Models**. See [AI Providers & Local Models](/en/providers) for details.
+    </Tip>
+  </Step>
 
----
+  <Step title="Import a Video & Generate Clips">
+    1. **Add footage**: Drag a local video (`MP4`, `MOV`, `MKV`) onto the home screen, or paste a **YouTube, Bilibili, or Twitch VOD** link.
+    2. **Choose platforms & style**: Select target formats such as **TikTok / Instagram Reels / YouTube Shorts (9:16)** or **YouTube Landscape (16:9)**, pick a visual template, and toggle burned-in captions or covers.
+    3. **Click Generate**: AutoClip transcribes the audio, scores candidate highlights, reframes speakers, renders animated captions, and packages covers and post copy locally.
 
-## Step 2: Connect an AI Model in 30 Seconds
+    <Frame caption="Step 3: Import & Generate Clips">
+      <img src="/images/quickstart/step3-import-output-en.gif" alt="Import and output" />
+    </Frame>
+  </Step>
 
-AutoClip itself is 100% free. You only need an LLM to find highlights and write titles/captions — either a low-cost cloud API (~$0.02–$0.05 per 1-hour video) or **free local Ollama**.
+  <Step title="Review Result Cards & Export">
+    Inspect the generated highlight cards, preview playback, adjust trim points or caption text in Studio if needed, and export your finished clips and ready-to-post kits directly to your output folder.
 
-### Option A: Cloud API (Fastest, works on any laptop)
-1. Create an API key from any supported provider:
-   - **Google Gemini**: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (free tier available)
-   - **OpenRouter**: [openrouter.ai/keys](https://openrouter.ai/keys) (one key for many models)
-   - **OpenAI / DeepSeek / DashScope (Qwen)**: also built-in as presets
-2. **Copy your API key and switch back to AutoClip**:
-   - AutoClip detects the key in your clipboard and pops up a one-click **Fill into Provider** bar at the bottom. Confirm once and you're done.
-   - Or open **Settings → Providers & models**, choose your provider, paste the key, click **Test & enable**, and then **Save settings**.
+    <Frame caption="Generated highlight result card with score, title, and export actions">
+      <img src="/images/v1.6/en-05-result-card.jpg" alt="Generated highlight result card" />
+    </Frame>
+  </Step>
+</Steps>
 
-![AutoClip API key setup walkthrough](./https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/images/quickstart/step2-api-setup-en.gif)
+## Video Walkthrough & Sample Output
 
-### Option B: Local Ollama (100% Free & Offline)
-Install [Ollama](https://ollama.com/), pull a model (e.g. `qwen2.5:7b`), and select **Ollama** in **Settings → AI Model**.
+Watch a real vertical clip produced by AutoClip from a long-form discussion (*"Who gets to see your AI chats?"*) with automatic framing, animated captions, and editorial packaging:
 
----
+<Frame caption="Sample AutoClip output: 'Who gets to see your AI chats?' (9:16 vertical clip)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-11-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-11.mp4"
+  />
+</Frame>
 
-## Step 3: Import a Video & Export Clips
+<Note>
+  **Full YouTube Walkthrough:** Prefer a narrated video tour? You can embed or swap in the official full YouTube walkthrough video here once published, or follow the step-by-step GIFs above to complete your first run immediately.
+</Note>
 
-1. **Import**: Drag a local video (MP4 / MOV / MKV) into AutoClip, or paste a **YouTube / Bilibili / livestream VOD** link.
-2. **Pick target platforms & template**:
-   - **TikTok / Instagram Reels / YouTube Shorts**: Portrait 9:16 with automatic framing, animated captions, and cover/post copy. Toggle captions or brand outro on/off right from the import screen.
-   - **YouTube Landscape (16:9)**: Keeps widescreen framing with title, cover, and description ready to publish.
-3. **Click "Generate videos"**:
-   - AutoClip transcribes, selects the strongest moments, reframes, packages captions/covers, and renders clips locally.
-   - Preview each clip, tweak titles or trim points if needed, and export straight to your folder.
+## Where to Go Next
 
-![AutoClip import video and select platforms walkthrough](./https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/images/quickstart/step3-import-output-en.gif)
-
-![AutoClip generated clip cards preview](./images/v1.6/en-05-result-card.jpg)
-
----
-
-## Top 4 New-User Questions
-
-1. **Is AutoClip an online website?**
-   No — it is a local desktop app. Don't paste YouTube URLs into GitHub Discussions; download the installer from [Releases](https://github.com/zhouxiaoka/autoclip/releases/latest) instead.
-2. **Why do I need an API key? Does AutoClip charge me?**
-   AutoClip is free and open-source. You pay your chosen model provider directly (or run Ollama locally for $0). We never charge for setup or subscriptions.
-3. **What if a YouTube URL fails to download?**
-   Some videos require browser cookies or hit regional limits. Enable browser cookie import in the URL dialog, or download the MP4 locally and drag it into AutoClip.
-4. **Need more help?**
-   Check the [FAQ](./FAQ.en.md) or open an issue on [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues/new/choose) with your AutoClip version and screenshot.
+<CardGroup cols={2}>
+  <Card title="Podcast & Interview Workflow" icon="microphone" href="/en/workflows/podcast">
+    Fine-tune multi-speaker framing, bilingual captions, and Studio timelines.
+  </Card>
+  <Card title="AI Style Cloner & 34+ Templates" icon="wand-magic-sparkles" href="/en/workflows/style-cloner">
+    Match your channel's exact visual identity in one click.
+  </Card>
+</CardGroup>

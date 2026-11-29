@@ -1,0 +1,77 @@
+---
+title: "Primeiro Clipe em 5 Minutos"
+description: "Vá de uma instalação recém-feita do AutoClip aos seus primeiros clipes verticais prontos para publicar em menos de 5 minutos."
+---
+
+O AutoClip é um **aplicativo desktop gratuito e local-first** para macOS e Windows. Siga estes passos para conectar um modelo de IA, importar um vídeo e exportar clipes curtos prontos para postar.
+
+<Steps>
+  <Step title="Instalar e Iniciar o AutoClip Desktop">
+    Baixe e instale a versão mais recente em [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest). Se encontrar um aviso do Gatekeeper no macOS ou do SmartScreen no Windows na primeira execução, siga o [guia de Instalação no Desktop](/pt/installation).
+  </Step>
+
+  <Step title="Configurar Seu Provedor de IA">
+    O AutoClip em si é gratuito e de código aberto. Você só precisa de um LLM para analisar transcrições, escolher os melhores momentos e escrever títulos/legendas — seja uma API de nuvem de baixo custo (normalmente US\$ 0,02–US\$ 0,05 por vídeo de 1 hora) ou o **Ollama local gratuito**.
+
+    1. Crie uma chave de API em qualquer provedor compatível:
+       - **Google Gemini**: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (plano gratuito disponível)
+       - **OpenAI / DeepSeek / MiniMax / DashScope (Qwen) / OpenRouter**: predefinições integradas prontas para usar
+    2. Copie sua chave de API e volte para o AutoClip. O AutoClip detecta chaves na área de transferência e oferece uma barra **Preencher no Provedor** em um clique, ou abra **Configurações → Modelos de IA**, selecione seu provedor, cole a chave, clique em **Testar e Ativar** e salve.
+
+    <Frame caption="Passo 2: Configure seu Provedor de IA">
+      <img src="/images/quickstart/step2-api-setup-en.gif" alt="Configuração de API" />
+    </Frame>
+
+    <Tip>
+      Quer uma configuração 100% offline e sem custo de API? Instale o [Ollama](https://ollama.com/), baixe `qwen2.5:7b` ou `qwen3.5:9b` e selecione **Ollama** em **Configurações → Modelos de IA**. Veja [Provedores de IA e Modelos Locais](/pt/providers) para detalhes.
+    </Tip>
+  </Step>
+
+  <Step title="Importar um Vídeo e Gerar Clipes">
+    1. **Adicionar vídeo**: Arraste um vídeo local (`MP4`, `MOV`, `MKV`) para a tela inicial ou cole um link do **YouTube, Bilibili ou VOD da Twitch**.
+    2. **Escolher plataformas e estilo**: Selecione formatos de destino como **TikTok / Instagram Reels / YouTube Shorts (9:16)** ou **YouTube Paisagem (16:9)**, escolha um template visual e ative legendas embutidas ou capas.
+    3. **Clicar em Gerar**: O AutoClip transcreve o áudio, pontua os destaques candidatos, reenquadra os participantes, renderiza legendas animadas e gera o pacote de capas e textos de publicação localmente.
+
+    <Frame caption="Passo 3: Importar e Gerar Clipes">
+      <img src="/images/quickstart/step3-import-output-en.gif" alt="Importação e geração" />
+    </Frame>
+  </Step>
+
+  <Step title="Revisar Cards de Resultado e Exportar">
+    Inspecione os cards de destaque gerados, visualize a reprodução, ajuste pontos de corte ou texto da legenda no Studio se necessário e exporte seus clipes finalizados e kits prontos para postar diretamente para sua pasta de saída.
+
+    <Frame caption="Card de resultado de destaque gerado com pontuação, título e ações de exportação">
+      <img src="/images/v1.6/en-05-result-card.jpg" alt="Card de resultado de destaque gerado" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Vídeo Demonstrativo e Exemplo de Saída
+
+Assista a um clipe vertical real produzido pelo AutoClip a partir de uma discussão longa (*"Who gets to see your AI chats?"*) com enquadramento automático, legendas animadas e acabamento editorial:
+
+<Frame caption="Exemplo de saída do AutoClip: 'Who gets to see your AI chats?' (clipe vertical 9:16)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-11-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-11.mp4"
+  />
+</Frame>
+
+<Note>
+  **Passo a Passo Completo no YouTube:** Prefere um tour em vídeo narrado? Você pode incorporar ou substituir pelo vídeo completo oficial do YouTube aqui quando for publicado, ou seguir os GIFs passo a passo acima para concluir sua primeira execução imediatamente.
+</Note>
+
+## Para Onde Ir Agora
+
+<CardGroup cols={2}>
+  <Card title="Fluxo de Podcasts e Entrevistas" icon="microphone" href="/pt/workflows/podcast">
+    Ajuste o enquadramento multi-participantes, legendas bilíngues e linhas do tempo no Studio.
+  </Card>
+  <Card title="AI Style Cloner e 34+ Templates" icon="wand-magic-sparkles" href="/pt/workflows/style-cloner">
+    Replique a identidade visual exata do seu canal com um clique.
+  </Card>
+</CardGroup>

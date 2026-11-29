@@ -1,0 +1,59 @@
+---
+title: "패키징, 커버 및 게시"
+description: "애니메이션 자막, 자동 디자인 썸네일 및 커버, 플랫폼별 내보내기 프리셋 생성과 Upload-Post를 통한 다중 플랫폼 게시 방법을 안내합니다."
+---
+
+좋은 클립을 찾는 것은 절반의 성공일 뿐입니다. 가독성 높은 자막, 스크롤을 멈추게 하는 커버, 플랫폼에 최적화된 메타데이터로 패키징해야 비로소 클릭과 시청 시간을 이끌어낼 수 있습니다. AutoClip은 클리핑 이후의 전체 파이프라인을 로컬에서 자동화하고 주요 소셜 플랫폼으로 바로 게시할 수 있도록 지원합니다.
+
+## 1. 애니메이션 자막 및 안전 영역 (Safe Zones)
+
+AutoClip은 선택한 템플릿의 타이포그래피, 애니메이션 커브, 안전 영역 지오메트리를 사용해 선명한 번인(burned-in) 자막을 렌더링합니다:
+
+- **플랫폼 안전 영역**: TikTok, YouTube Shorts, Instagram Reels의 우측 액션 버튼과 하단 설명 오버레이에 자막이 가리지 않도록 보호합니다.
+- **다국어 및 CJK 완벽 지원**: 영어, 중국어, 일본어, 한국어 및 이중 언어 2줄 자막을 끊김 없는 줄바꿈과 글자 깨짐 없이 깔끔하게 표현합니다.
+- **클린 내보내기 옵션**: Premiere Pro, Final Cut, DaVinci Resolve에서 수동 후편집을 진행할 클린 마스터 영상이 필요할 때는 작업별로 자막이나 브랜드 아웃트로를 끌 수 있습니다.
+
+## 2. 자동 커버 및 썸네일 생성
+
+AutoClip은 각 클립에서 모션 블러나 눈 감김이 없는 선명하고 표현력 있는 키프레임을 선택하고, 훅 헤드라인, 대비 배경, 템플릿 스타일을 합성해 세로형(9:16)과 와이드스크린(16:9) 피드 모두에 바로 업로드할 수 있는 커버를 완성합니다.
+
+<Frame caption="자동 커버 생성 — 키프레임 선택, 헤드라인 오버레이 조정 및 썸네일 내보내기">
+  <img src="/images/feature-cover.png" alt="AutoClip 자동 커버 생성" />
+</Frame>
+
+## 3. 플랫폼 내보내기 프리셋 및 게시 준비 키트 (Ready-to-Post Kits)
+
+개별 클립을 내보내거나 에피소드 전체를 다음 구성 요소가 담긴 **Ready-to-Post Kits**로 일괄 내보내기 할 수 있습니다:
+
+- 목표 화면비와 비트레이트에 맞춰 인코딩된 `MP4` 영상
+- 매칭되는 커버 이미지 (`PNG` / `JPG`)
+- 플랫폼 맞춤형 제목, 훅 설명, 해시태그 문구
+- 기본 닫힌 자막(CC)을 지원하는 플랫폼용 자막 파일 (`.srt`)
+
+<Frame caption="내보내기 프리셋 — 목표 해상도, 화면비, 코덱 및 게시 준비 키트 출력 선택">
+  <img src="/images/feature-export.png" alt="AutoClip 내보내기 프리셋" />
+</Frame>
+
+| 프리셋 | 화면비 | 권장 길이 | 주요 플랫폼 |
+| :--- | :--- | :--- | :--- |
+| **Vertical Short** | `9:16` (1080×1920) | 15–90초 | YouTube Shorts, TikTok, Instagram Reels, Douyin, Xiaohongshu |
+| **Landscape Highlight** | `16:9` (1920×1080) | 3–15분 | YouTube Long, Bilibili, LinkedIn Video |
+| **Square / Feed** | `1:1` 또는 `4:5` | 30–120초 | LinkedIn, X (Twitter), Instagram Feed |
+
+## 4. 다중 플랫폼 게시 (Upload-Post)
+
+브라우저 탭 다섯 개를 열어 수동으로 드래그 앤 드롭 업로드할 필요가 없습니다. AutoClip의 Publish 패널에서 **Upload-Post**를 연결하면 완성된 클립, 커버, 제목을 다음 플랫폼으로 직접 배포할 수 있습니다:
+
+- **YouTube Shorts**
+- **TikTok**
+- **Instagram Reels**
+- **LinkedIn**
+- **X (Twitter)**
+
+<Frame caption="다중 플랫폼 게시 — Upload-Post를 통해 클립 예약 또는 직접 게시">
+  <img src="/images/feature-publish.png" alt="AutoClip 다중 플랫폼 게시" />
+</Frame>
+
+<Tip>
+  **게시 전 검토:** 생성된 모든 제목, 캡션, 커버는 Publish를 누르기 전 결과 카드에서 인라인으로 바로 수정할 수 있습니다. 먼저 로컬로 내보낸 뒤 나중에 게시를 예약하는 것도 가능합니다.
+</Tip>

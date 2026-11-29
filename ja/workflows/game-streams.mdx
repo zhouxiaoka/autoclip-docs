@@ -1,0 +1,55 @@
+---
+title: "ゲーム配信＆ライブリプレイ"
+description: "AutoClip v1.6 で OBS リプレイバッファから白熱のゲームハイライトを直接キャプチャしたり、Twitch や YouTube の VOD をインポートしたりする方法を紹介します。"
+---
+
+**v1.6** から、AutoClip にはストリーマーやゲームクリエイター向けの専用 **Game Live Replays** ワークフローが搭載されました。プレイ中に **OBS Studio** から即座にリプレイをキャプチャしたり、何時間もある巨大なファイルを事前に手動ダウンロードすることなく **Twitch や YouTube のライブ配信** からハイライトを抽出したりできます。
+
+## 1. OBS リプレイバッファの接続
+
+AutoClip が OBS リプレイバッファの出力フォルダを監視（または OBS へ直接接続）するため、クラッチプレイの直後にリプレイ保存のホットキーを押すだけで、クリップが AutoClip に取り込まれ、縦型フォーマット化とハイライトパッケージングの準備が整います。
+
+<Frame caption="Game Live Replays ダッシュボード — ライブの OBS リプレイキャプチャを監視">
+  <img src="/images/v1.6/en-02-replays-obs.jpg" alt="Game Live Replays OBS ダッシュボード" />
+</Frame>
+
+<Steps>
+  <Step title="OBS Studio でリプレイバッファを有効にする">
+    OBS Studio で **設定 → 出力 → リプレイバッファ** を開き、**リプレイバッファを有効にする** にチェックを入れて、バッファの長さ（通常 30〜120 秒）と押しやすい **リプレイを保存** ホットキーを設定します。
+  </Step>
+  <Step title="AutoClip で OBS 設定を構成する">
+    AutoClip で **Game Live Replays** を開き、OBS WebSocket／リプレイフォルダのパス、ターゲットアスペクト比（フェイスカム＋ゲーム画面を上下に配置する 9:16 など）、自動パッケージング用テンプレートを設定します。
+  </Step>
+  <Step title="配信中にキャプチャして自動パッケージ化">
+    配信中に OBS のホットキーを押します。AutoClip が保存されたリプレイを自動検知し、実況音声の文字起こしと盛り上がりピークのスコアリングを行い、そのまま投稿できる縦型カードを作成します。
+  </Step>
+</Steps>
+
+<Frame caption="OBS リプレイ設定 — キャプチャディレクトリ、WebSocket 接続、パッケージングのデフォルト設定">
+  <img src="/images/v1.6/en-03-replays-obs-settings.jpg" alt="AutoClip の OBS リプレイ設定" />
+</Frame>
+
+## 2. Twitch ＆ YouTube 配信 VOD のインポート
+
+4時間の配信を終えた後でも大丈夫です。**Twitch / Stream Import** タブに切り替えて Twitch VOD または YouTube Live の URL を貼り付けてください。AutoClip が配信セグメントを取得し、テンションの高いリアクションや実況の盛り上がりを特定してショート動画候補へと切り出します。
+
+<Frame caption="Twitch ＆ Stream VOD インポート — ライブ配信 URL から直接ハイライトを抽出">
+  <img src="/images/v1.6/en-04-replays-twitch.jpg" alt="Twitch VOD および配信インポート" />
+</Frame>
+
+<Tip>
+  **サブスクライバー限定または年齢制限付き VOD の場合:** Twitch や YouTube の VOD ダウンロードに失敗する場合は、URL インポートダイアログでブラウザ Cookie のインポートを有効にし、ローカルブラウザのログインセッションを使って AutoClip が認証できるようにしてください。
+</Tip>
+
+## 3. ハイライト結果カードの確認
+
+キャプチャしたリプレイや VOD から抽出した各シーンは、生成されたフックタイトル、再生時間、プラットフォーム別プレビュー、ワンクリックのエクスポート／公開ボタンを備えたインタラクティブな **結果カード（Result Card）** として表示されます。
+
+<Frame caption="生成されたハイライト結果カード — プレビュー、字幕編集、Shorts/TikTok/Reels への書き出し">
+  <img src="/images/v1.6/en-05-result-card.jpg" alt="生成されたハイライト結果カード" />
+</Frame>
+
+## 次のステップ
+
+- [AI Style Cloner ＆ 34種類以上のテンプレート](/ja/workflows/style-cloner) で、ゲームチャンネル独自のルックをカスタマイズしましょう。
+- [パッケージング＆公開](/ja/workflows/packaging-and-publish) で、クリック率を高めるカバーの自動生成と各プラットフォームへの一括公開を行いましょう。

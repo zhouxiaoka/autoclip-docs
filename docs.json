@@ -39,12 +39,27 @@
             "group": "Get Started",
             "pages": [
               "en/introduction",
-              "en/quickstart",
+              "en/installation",
+              "en/quickstart"
+            ]
+          },
+          {
+            "group": "Core Workflows",
+            "pages": [
+              "en/workflows/podcast",
+              "en/workflows/game-streams",
+              "en/workflows/style-cloner",
+              "en/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AI Models & Providers",
+            "pages": [
               "en/providers"
             ]
           },
           {
-            "group": "CLI, MCP & Self-Hosting",
+            "group": "Developers & Support",
             "pages": [
               "en/mcp",
               "en/docker",
@@ -60,16 +75,247 @@
             "group": "快速上手",
             "pages": [
               "cn/introduction",
-              "cn/quickstart",
+              "cn/installation",
+              "cn/quickstart"
+            ]
+          },
+          {
+            "group": "核心场景教程",
+            "pages": [
+              "cn/workflows/podcast",
+              "cn/workflows/game-streams",
+              "cn/workflows/style-cloner",
+              "cn/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "模型与算力",
+            "pages": [
               "cn/providers"
             ]
           },
           {
-            "group": "CLI、MCP 与自部署",
+            "group": "开发者与常见问题",
             "pages": [
               "cn/mcp",
               "cn/docker",
               "cn/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "ja",
+        "groups": [
+          {
+            "group": "はじめに",
+            "pages": [
+              "ja/introduction",
+              "ja/installation",
+              "ja/quickstart"
+            ]
+          },
+          {
+            "group": "主要ワークフロー",
+            "pages": [
+              "ja/workflows/podcast",
+              "ja/workflows/game-streams",
+              "ja/workflows/style-cloner",
+              "ja/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AIモデル・プロバイダー",
+            "pages": [
+              "ja/providers"
+            ]
+          },
+          {
+            "group": "開発者・FAQ",
+            "pages": [
+              "ja/mcp",
+              "ja/docker",
+              "ja/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "ko",
+        "groups": [
+          {
+            "group": "시작하기",
+            "pages": [
+              "ko/introduction",
+              "ko/installation",
+              "ko/quickstart"
+            ]
+          },
+          {
+            "group": "핵심 워크플로우",
+            "pages": [
+              "ko/workflows/podcast",
+              "ko/workflows/game-streams",
+              "ko/workflows/style-cloner",
+              "ko/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AI 모델 및 공급자",
+            "pages": [
+              "ko/providers"
+            ]
+          },
+          {
+            "group": "개발자 및 FAQ",
+            "pages": [
+              "ko/mcp",
+              "ko/docker",
+              "ko/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "groups": [
+          {
+            "group": "Primeros pasos",
+            "pages": [
+              "es/introduction",
+              "es/installation",
+              "es/quickstart"
+            ]
+          },
+          {
+            "group": "Flujos de trabajo",
+            "pages": [
+              "es/workflows/podcast",
+              "es/workflows/game-streams",
+              "es/workflows/style-cloner",
+              "es/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "Modelos y proveedores IA",
+            "pages": [
+              "es/providers"
+            ]
+          },
+          {
+            "group": "Desarrolladores y FAQ",
+            "pages": [
+              "es/mcp",
+              "es/docker",
+              "es/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "pt",
+        "groups": [
+          {
+            "group": "Primeiros passos",
+            "pages": [
+              "pt/introduction",
+              "pt/installation",
+              "pt/quickstart"
+            ]
+          },
+          {
+            "group": "Fluxos de trabalho",
+            "pages": [
+              "pt/workflows/podcast",
+              "pt/workflows/game-streams",
+              "pt/workflows/style-cloner",
+              "pt/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "Modelos e provedores IA",
+            "pages": [
+              "pt/providers"
+            ]
+          },
+          {
+            "group": "Desenvolvedores e FAQ",
+            "pages": [
+              "pt/mcp",
+              "pt/docker",
+              "pt/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "fr",
+        "groups": [
+          {
+            "group": "Démarrage",
+            "pages": [
+              "fr/introduction",
+              "fr/installation",
+              "fr/quickstart"
+            ]
+          },
+          {
+            "group": "Flux de travail",
+            "pages": [
+              "fr/workflows/podcast",
+              "fr/workflows/game-streams",
+              "fr/workflows/style-cloner",
+              "fr/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "Modèles et fournisseurs IA",
+            "pages": [
+              "fr/providers"
+            ]
+          },
+          {
+            "group": "Développeurs et FAQ",
+            "pages": [
+              "fr/mcp",
+              "fr/docker",
+              "fr/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "ru",
+        "groups": [
+          {
+            "group": "Начало работы",
+            "pages": [
+              "ru/introduction",
+              "ru/installation",
+              "ru/quickstart"
+            ]
+          },
+          {
+            "group": "Основные сценарии",
+            "pages": [
+              "ru/workflows/podcast",
+              "ru/workflows/game-streams",
+              "ru/workflows/style-cloner",
+              "ru/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "ИИ-модели и провайдеры",
+            "pages": [
+              "ru/providers"
+            ]
+          },
+          {
+            "group": "Разработчикам и FAQ",
+            "pages": [
+              "ru/mcp",
+              "ru/docker",
+              "ru/faq"
             ]
           }
         ]

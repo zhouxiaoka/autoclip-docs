@@ -1,26 +1,59 @@
 ---
-title: "大模型与服务商配置指南"
-description: "推荐云端服务商、本地 Ollama 与 MiniMax Token Plan 配置方法。"
+title: "模型与算力配置"
+description: "对比 OpenAI、Gemini、DeepSeek、MiniMax、阿里百炼 DashScope、APIMart 与本地 Ollama，选择最适合你的 AI 算力方案。"
 ---
 
-AutoClip 将**高光分析、画面理解、语音转写（ASR）、AI 封面**拆分为独立槽位，你可以自由混搭云端 API 和本地模型。
+AutoClip 将「视频剪辑渲染（本地 FFmpeg）」与「内容理解切片（大语言模型）」完全解耦。你可以在设置页自由切换主流云端大模型 API 或零成本的本地开源模型，随时点击 **测试连接** 验证可用性。
 
-## 推荐云端服务商
+<Frame caption="AI 模型与供应商配置界面：支持云端 API 供应商与本地 Ollama / LM Studio 一键切换">
+  <img src="/images/feature-models.png" alt="AutoClip 模型与算力配置" />
+</Frame>
 
-| 服务商 | 适用场景 | 推荐模型 |
+## 云端大模型供应商对比
+
+| 供应商 | 推荐模型示例 | 特点与优势 | 配置要点 |
+| --- | --- | --- | --- |
+| **OpenAI** | `gpt-4o` / `gpt-4o-mini` | 英文与跨语种理解稳定，结构化输出可靠 | 需配置 `OPENAI_API_KEY`，支持自定义兼容代理地址 |
+| **Google Gemini** | `gemini-2.5-flash` / `gemini-2.5-pro` | 超长上下文窗口，非常适合 1–3 小时超长播客与多段视频分析 | 填入 Gemini API Key 即可，性价比高 |
+| **DeepSeek** | `deepseek-chat` | 中文语义理解出色，高光提炼与标题文案自然，单次切片成本极低 | 国内直连稳定，推荐作为中文播客首选云端模型 |
+| **MiniMax** | `MiniMax-M3.1-Flash` 等 | 响应速度快、中文表达流畅，支持高性价比 Token Plan 套餐 | **务必确认接口地址带 `/v1` 后缀**（如 `https://api.minimax.chat/v1` 或对应 Token Plan 的 `/v1` 兼容端点） |
+| **阿里百炼（DashScope）** | `qwen-plus` / `qwen-max` | 国内访问极速稳定，中文/多语言综合表现均衡 | 在阿里云百炼控制台创建 API Key，默认内置预设无需手填 Base URL |
+| **APIMart** | 多模型聚合路由 | 一个 Key 聚合调用多家主流云端大模型，省去多平台充值烦恼 | 选择 APIMart 预设或 OpenAI 兼容模式，填入 APIMart 提供的 Base URL 与 API Key |
+
+<Warning>
+  使用 **MiniMax（含 Token Plan / M3.1-Flash）** 时，若遇到连接失败或 404 错误，请优先检查 Base URL 是否以 `/v1` 结尾，且所选模型名称与你当前套餐权限匹配。
+</Warning>
+
+## 本地模型：Ollama（含 Qwen3 自动适配）
+
+如果你希望**零 API 费用、完全离线运行、或处理高隐私敏感视频**，推荐使用 **Ollama** 在本机运行开源大模型：
+
+<Steps>
+  <Step title="安装 Ollama 并拉取模型">
+    从 [ollama.com](https://ollama.com) 安装 Ollama 后，在终端拉取推荐模型（建议 7B–14B 级别模型，例如 `qwen3:8b` 或 `qwen2.5:7b`）：
+
+    ```bash
+    ollama pull qwen3:8b
+    ```
+  </Step>
+  <Step title="在 AutoClip 中选择 Ollama 预设">
+    打开 AutoClip **设置 → AI 模型**，供应商选择 **Ollama**（默认地址为 `http://localhost:11434/v1`，**无需填写 API Key**），选择你已拉取的模型名称。
+  </Step>
+  <Step title="测试连接并保存">
+    点击 **测试连接**。AutoClip 已内置对 **Qwen3 `thinking` 思考模式的自动适配**——在测试连接与结构化 JSON 切片解析时会自动处理思考标签与输出格式，无需你手动修改 Modelfile 或额外关闭 thinking 开关。
+  </Step>
+</Steps>
+
+<Tip>
+  除了 Ollama，AutoClip 同样内置了 **LM Studio** 本地预设。若在 Docker 容器中访问宿主机上的 Ollama，请将地址改为 `http://host.docker.internal:11434/v1`（详见 [Docker 自托管指南](/cn/docker)）。
+</Tip>
+
+## 本地 vs 云端怎么选？
+
+| 评估维度 | 云端 API（DeepSeek / Gemini / 阿里百炼 / OpenAI 等） | 本地模型（Ollama / LM Studio） |
 | --- | --- | --- |
-| **阿里云百炼（DashScope）** | 国内直连稳定、性价比高 | `qwen-plus` / `qwen3.8-flash` |
-| **DeepSeek** | 超低成本文本高光分析 | `deepseek-flash` |
-| **Google Gemini** | 强多模态与视觉理解 | `gemini-2.5-flash` |
-| **MiniMax（标准 Key 与 Token Plan）** | OpenAI 兼容端点 `https://api.minimaxi.com/v1`（国内）或 `https://api.minimax.io/v1`（国际） | `MiniMax-M3.1-Flash` |
-| **88API / APIMart / OpenRouter / 自定义中转** | 多模型聚合与中转网关 | 任意 OpenAI 兼容对话模型 |
-
-## 100% 本地运行（Ollama）
-
-1. 在本机启动 Ollama（默认地址 `http://localhost:11434/v1`）。
-2. 拉取推荐模型（如 `qwen2.5:7b` 或 `qwen3.5:9b`）。
-3. 在 **设置 → 服务商与模型** 中选择 **Ollama** 并点击 **测试并启用**（AutoClip 会自动为 Qwen3/3.5 等混合思考模型关闭默认深度思考以加快结构化输出）。
-
-## 自定义请求头与 `reasoning_effort`
-
-如果使用自建网关或第三方中转站，可在服务商详情的 **高级请求参数** 中配置自定义 HTTP Headers、`reasoning_effort` 与额外 JSON 请求体参数。
+| **单条视频成本** | 极低（通常仅几分钱到几毛钱人民币） | 免费（仅消耗本机电费） |
+| **本机硬件要求** | **低**（8 GB 内存普通轻薄本即可流畅运行） | **较高**（建议 16 GB+ 统一内存或 8 GB+ 独立显存） |
+| **高光切分与文案质量** | **极高**，尤其是长访谈的逻辑概括与爆款标题拟定 | 良好（取决于本机可运行的模型参数量） |
+| **数据隐私** | 仅发送**字幕文本**至云端 API（视频本身永不上传） | **100% 离线**，连字幕文本也不离开本机 |
+| **推荐人群** | 绝大多数创作者、追求最高成片质量与低硬件门槛的用户 | 涉密/内网视频处理者、高配 Mac/RTX 显卡用户、零预算尝鲜者 |

@@ -1,0 +1,56 @@
+---
+title: "AutoClip에 오신 것을 환영합니다"
+description: "크리에이터, 스트리머, 개발자를 위한 오픈소스 로컬 우선(Local-First) AI 영상 클리핑 데스크톱 앱 및 MCP 서버"
+---
+
+AutoClip은 팟캐스트, 인터뷰, 강의, 라이브 스트리밍 같은 긴 영상을 AI 하이라이트 감지, 이중 언어/CJK 자막, 34개 이상의 비주얼 템플릿, 자동 생성 커버, 플랫폼별 홍보 문구까지 갖춘 게시용 숏폼 클립으로 변환합니다. 모든 렌더링은 macOS 또는 Windows 기기에서 사용자의 클라우드 API 키나 100% 무료 로컬 Ollama 모델을 사용해 로컬로 처리됩니다.
+
+<Frame caption="AutoClip 데스크톱 홈 대시보드 — 로컬 영상 가져오기, URL 붙여넣기, 라이브 게임 리플레이 캡처">
+  <img src="/images/v1.6/en-01-home.jpg" alt="AutoClip 데스크톱 홈 대시보드" />
+</Frame>
+
+## AutoClip 실제 결과물 보기
+
+긴 형식의 팟캐스트 인터뷰("AI at the controls" — Sam Altman × Alex Heath)에서 AutoClip이 처음부터 끝까지 자동으로 생성한 실제 세로형 하이라이트 클립입니다. 다중 화자 프레이밍, 애니메이션 자막, 에디토리얼 스타일링이 모두 적용되어 있습니다:
+
+<Frame caption="실제 AutoClip 결과물: Sam Altman × Alex Heath 팟캐스트 하이라이트 (9:16 세로형)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## 크리에이터와 팀이 AutoClip을 선택하는 이유
+
+- **로컬 우선 및 구독료 없음**: Python, FFmpeg, 선택형 로컬 Whisper / SenseVoice 음성 인식이 내장된 무료 오픈소스 데스크톱 앱입니다. 직접 게시하기 전까지 원본 영상은 절대 기기 밖으로 전송되지 않습니다.
+- **34+ 비주얼 템플릿 및 AI 스타일 클로너**: Editorial, Street, Cinema, News, 3D 심도 인물 레이아웃을 자유롭게 전환하거나, 원하는 레퍼런스 클립의 타이포그래피, 색상 팔레트, 프레이밍을 단 몇 초 만에 복제할 수 있습니다.
+- **라이브 게임 리플레이 및 스트림 가져오기**: OBS 리플레이 버퍼(Replay Buffer)에 직접 연결하거나 Twitch 및 YouTube VOD를 가져와 짜릿한 게임 명장면을 세로형 하이라이트로 만들 수 있습니다.
+- **원하는 AI 프로바이더 연결**: OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian(DashScope / Qwen), APIMart는 물론 100% 오프라인 Ollama 및 LM Studio까지 조합하여 사용할 수 있습니다.
+- **내장 CLI 및 MCP 서버**: `uvx autoclip-mcp` 또는 `pip install autoclip-mcp`를 통해 Claude Code, Cursor, Windsurf, Antigravity에서 클리핑 워크플로우를 자동화할 수 있습니다.
+
+## 문서 살펴보기
+
+<CardGroup cols={2}>
+  <Card title="데스크톱 설치" icon="download" href="/ko/installation">
+    macOS(Apple Silicon 및 Intel) 또는 Windows x64에 AutoClip을 다운로드하고 설치하는 방법과 첫 실행 시 보안 허용 절차를 안내합니다.
+  </Card>
+  <Card title="5분 만에 첫 클립 만들기" icon="rocket" href="/ko/quickstart">
+    AI 모델 연결부터 첫 영상 가져오기, 게시용 세로형 클립 내보내기까지 단계별로 따라 해 보세요.
+  </Card>
+  <Card title="팟캐스트 및 인터뷰 클리핑" icon="microphone" href="/ko/workflows/podcast">
+    다중 화자 리프레이밍, 하이라이트 점수화, 이중 언어 및 CJK 자막 줄바꿈, Studio 세밀 편집 기능을 알아봅니다.
+  </Card>
+  <Card title="게임 스트림 및 라이브 리플레이" icon="gamepad" href="/ko/workflows/game-streams">
+    OBS 리플레이 버퍼 연결, Twitch 및 YouTube VOD 가져오기, 하이라이트 결과 카드 검토 방법을 안내합니다.
+  </Card>
+  <Card title="AI 스타일 클로너 및 템플릿" icon="wand-magic-sparkles" href="/ko/workflows/style-cloner">
+    임의의 레퍼런스 클립에서 비주얼 스타일을 추출하고 34개 이상의 커스터마이징 가능한 템플릿을 살펴보세요.
+  </Card>
+  <Card title="AI 프로바이더 및 로컬 모델" icon="microchip" href="/ko/providers">
+    클라우드 API(OpenAI, Gemini, DeepSeek, MiniMax, DashScope) 설정 또는 Ollama를 활용한 100% 오프라인 실행 방법을 확인하세요.
+  </Card>
+</CardGroup>

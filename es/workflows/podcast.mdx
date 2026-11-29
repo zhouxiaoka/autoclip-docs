@@ -1,0 +1,71 @@
+---
+title: "Recorte de pódcasts y entrevistas"
+description: "Convierte pódcasts largos y entrevistas multilocutor en clips verticales destacados con encuadre inteligente, puntuación de momentos y subtítulos bilingües/CJK."
+---
+
+AutoClip está diseñado para procesar pódcasts de 1 a 3 horas, charlas informales y entrevistas en video sin tener que revisar manualmente la línea de tiempo. Identifica argumentos completos y ganchos contundentes, sigue a los interlocutores en encuadre vertical 9:16 y ajusta subtítulos multilingües respetando las zonas seguras.
+
+## Ejemplo real de resultado
+
+Aquí tienes un clip vertical sin edición manual generado por AutoClip a partir de una entrevista de pódcast entre dos personas (*"AI at the controls"* — Sam Altman × Alex Heath):
+
+<Frame caption="Resultado de momento destacado de pódcast con AutoClip — Sam Altman × Alex Heath">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## Flujo de trabajo completo para pódcasts
+
+<Steps>
+  <Step title="Importa el material o pega la URL de un pódcast">
+    Arrastra tu grabación original `MP4` / `MOV` / `MKV` a AutoClip, o pega un enlace de YouTube / Bilibili. Si ya cuentas con una transcripción `.srt` precisa, adjúntala junto al video para omitir el reconocimiento de voz y acelerar el análisis.
+  </Step>
+
+  <Step title="Puntuación de momentos destacados y selección de ganchos con IA">
+    AutoClip segmenta la transcripción en arcos temáticos coherentes en lugar de cortes arbitrarios por tiempo. Cada clip candidato recibe una **puntuación de momento destacado** basada en la fuerza del gancho, la completitud narrativa y la densidad emocional o informativa, mostrando primero los fragmentos más potentes de 30 a 90 segundos.
+  </Step>
+
+  <Step title="Encuadre multilocutor">
+    Elige un diseño vertical acorde con la disposición de cámaras de tu programa:
+    - **Locutor activo / Enfoque dinámico**: Sigue a quien está hablando y reencuadra suavemente entre planos generales y primeros planos.
+    - **Pantalla dividida / Doble locutor**: Apila a dos presentadores o invitados limpiamente en 9:16 cuando ambos reaccionan al mismo tiempo.
+    - **Editorial / Retrato con profundidad 3D**: Combina el video encuadrado con titulares superiores llamativos, faldones o folios de canal y tipografía con profundidad.
+  </Step>
+
+  <Step title="Ajuste de subtítulos bilingües, japoneses y CJK">
+    AutoClip conserva la fidelidad de escritura original para **inglés, chino, japonés, coreano y subtítulos bilingües**:
+    - Los saltos de línea naturales evitan signos de puntuación huérfanos y cortes a mitad de palabra en textos CJK y latinos.
+    - Los estilos de resaltado animado por palabra y por frase mantienen alta la retención sin superponerse con los botones de interfaz de TikTok, Reels o Shorts.
+  </Step>
+
+  <Step title="Ajuste fino en Studio y exportación por lotes">
+    Abre cualquier clip generado en **AutoClip Studio** para ajustar los tiradores de entrada/salida, corregir el nombre de un interlocutor en la transcripción, cambiar de plantilla visual o retocar la posición de los subtítulos antes de renderizar.
+  </Step>
+</Steps>
+
+## Revisa clips y edita en Studio
+
+Explora todos los candidatos puntuados en el espacio de trabajo **Clips**, compara puntuaciones y títulos gancho, y salta directamente a **Studio** para ajustes precisos fotograma a fotograma:
+
+<Frame caption="Espacio de trabajo Clips — compara puntuaciones de IA, títulos y tarjetas listas para exportar">
+  <img src="/images/clips-v1.4.0.png" alt="Espacio de trabajo Clips de AutoClip" />
+</Frame>
+
+<Frame caption="AutoClip Studio — ajusta límites de recorte, subtítulos, encuadre y capas de plantilla">
+  <img src="/images/studio-v1.4.0.png" alt="Editor AutoClip Studio" />
+</Frame>
+
+<Tip>
+  **Consejo profesional para programas multilingües:** Si tu pódcast alterna entre inglés y japonés o chino, selecciona un motor ASR multilingüe (como Whisper o SenseVoice) y desactiva la traducción automática agresiva en los ajustes de subtítulos para que ambos idiomas se muestren con precisión lado a lado.
+</Tip>
+
+## Próximos pasos
+
+- Dale a cada episodio una identidad visual propia con [AI Style Cloner y más de 34 plantillas](/es/workflows/style-cloner).
+- Genera portadas automáticas y publica directamente en Shorts, TikTok y Reels en [Empaquetado, portadas y publicación](/es/workflows/packaging-and-publish).

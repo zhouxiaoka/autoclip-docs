@@ -1,0 +1,59 @@
+---
+title: "AI Style Cloner y más de 34 plantillas"
+description: "Clona estilos visuales desde cualquier clip de referencia con AI Style Cloner (v1.6.4) y personaliza más de 34 plantillas de video integradas."
+---
+
+Cada canal tiene una firma visual reconocible: combinaciones tipográficas, ritmo de subtítulos, colores de acento, márgenes de encuadre y elementos editoriales. Con **AI Style Cloner (v1.6.4)** y **más de 34 plantillas integradas**, AutoClip te permite adoptar una estética probada en un clic o extraer un estilo personalizado directamente desde cualquier clip de referencia.
+
+## Clona cualquier estilo con AI Style Cloner
+
+En lugar de ajustar manualmente decenas de controles de fuentes, trazos, sombras y diseño, arrastra un video o fotograma de referencia al **AI Style Cloner**. AutoClip analiza su jerarquía tipográfica, paleta de colores, tratamiento de subtítulos y geometría de encuadre, y genera un ajuste preestablecido reutilizable que puedes aplicar en todos tus clips futuros.
+
+<Frame caption="Barra de AI Style Cloner — inicia la extracción de estilo directamente desde el selector de plantillas">
+  <img src="/images/v1.6/style-cloner-bar.png" alt="Barra de AI Style Cloner" />
+</Frame>
+
+<Steps>
+  <Step title="Abre AI Style Cloner">
+    Haz clic en el botón **AI Style Cloner** en la barra de plantillas de la pantalla de importación o dentro de Studio.
+  </Step>
+  <Step title="Proporciona un clip o captura de referencia">
+    Sube un clip corto de referencia o una captura de pantalla cuyo estilo de subtítulos, tratamiento de titulares y diseño quieras igualar.
+  </Step>
+  <Step title="Inspecciona y guarda tu ajuste preestablecido clonado">
+    Revisa los tokens de color extraídos, la tipografía y la vista previa de diseño en la ventana modal. Ajusta cualquier detalle si lo deseas y guárdalo como una plantilla personalizada reutilizable para tu canal.
+  </Step>
+</Steps>
+
+<Frame caption="Modal de AI Style Cloner — analiza referencias visuales y guarda una plantilla reutilizable">
+  <img src="/images/v1.6/style-cloner-modal.png" alt="Modal de AI Style Cloner" />
+</Frame>
+
+<Note>
+  AI Style Cloner utiliza un modelo con capacidad de visión (como Google Gemini `gemini-2.5-flash` u OpenAI GPT-4o / GPT-4.1) configurado en **Settings → AI Models**. Consulta [Proveedores de IA y modelos locales](/es/providers) para verificar la configuración de tu modelo de visión.
+</Note>
+
+## Explora más de 34 plantillas integradas
+
+AutoClip incluye **más de 34 plantillas listas para producción** que abarcan comentario editorial, entrevistas en pódcast, subtítulos cinéticos urbanos, cintillos de noticias, formato panorámico de cine y retratos con profundidad 3D.
+
+Explora vistas previas visuales en vivo en la [Galería de plantillas de AutoClip](https://autoclip.tv/templates/).
+
+| Familia de plantillas | Ideal para | Características visuales |
+| :--- | :--- | :--- |
+| **Editorial** | Pódcasts, entrevistas a fundadores, ensayos | Jerarquía limpia serif/sans, banda superior para titular, folio de canal opcional |
+| **Street** | Shorts dinámicos, TikTok, Reels | Subtítulos cinéticos llamativos palabra por palabra, trazos de alto contraste |
+| **News** | Actualidad tecnológica, comentarios, noticias de última hora | Barra inferior tipo rótulo informativo, encuadre limpio estilo teletipo |
+| **Cinema** | Narrativa, documentales, ensayos en YouTube | Encuadre letterbox, subtítulos cinematográficos sutiles, interfaz mínima |
+| **3D Depth** | Monólogos de creadores y planos a cámara | Capas de profundidad con separación del sujeto y tipografía detrás del locutor |
+
+## Interruptor de Editorial Channel Folio
+
+Las plantillas editoriales incluyen un interruptor de **Editorial Channel Folio** (metadatos en encabezado/pie como el nombre del canal, número de episodio o usuario).
+
+- **Actívalo** para series de pódcast con marca propia y columnas recurrentes donde un marco de episodio coherente refuerza el reconocimiento de la audiencia.
+- **Desactívalo** directamente desde las opciones de plantilla cuando busques un aspecto limpio a pantalla completa sin textos decorativos en el encabezado o pie.
+
+<Tip>
+  Todas las plantillas integradas y clonadas también son accesibles desde la CLI y el servidor MCP mediante las herramientas `list_styles` y `start_quick_output`. Consulta [CLI y servidor MCP](/es/mcp).
+</Tip>

@@ -1,0 +1,65 @@
+---
+title: "Provedores de IA e Modelos Locais"
+description: "Conecte provedores de LLM na nuvem (OpenAI, Gemini, DeepSeek, MiniMax, DashScope, APIMart) ou execute 100% offline com Ollama local."
+---
+
+O AutoClip separa **Análise de Destaques**, **Compreensão Visual (Style Cloner e Capas)**, **Reconhecimento de Fala (ASR)** e **Geração de Metadados**, permitindo combinar APIs na nuvem e modelos locais sem dependência de um único fornecedor.
+
+<Frame caption="Configurações → Modelos de IA — configure provedores na nuvem, gateways personalizados ou Ollama local">
+  <img src="/images/feature-models.png" alt="Configurações de provedores e modelos de IA do AutoClip" />
+</Frame>
+
+## Provedores na Nuvem Compatíveis
+
+| Provedor | URL Base / Compatibilidade | Modelos Recomendados | Melhor Para |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | API oficial da OpenAI (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | Pontuação equilibrada de destaques em inglês/multilíngue e tarefas de visão |
+| **Google Gemini** | Google AI Studio / Gemini API | `gemini-2.5-flash` | Compreensão multimodal de vídeo + visão (Style Cloner, capas), plano gratuito generoso |
+| **DeepSeek** | API oficial da DeepSeek | `deepseek-chat` / `deepseek-flash` | Análise de destaques em texto de baixo custo e alta precisão |
+| **MiniMax (Padrão e Token Plan)** | Compatível com OpenAI: `https://api.minimaxi.com/v1` (CN) ou `https://api.minimax.io/v1` (Global) | `MiniMax-M3.1-Flash` | Cortes rápidos e econômicos com endpoint `/v1` compatível com OpenAI |
+| **Alibaba Bailian (DashScope / Qwen)** | DashScope / modo compatível com OpenAI | `qwen-plus`, `qwen3.8-flash` | Cortes rápidos de podcasts em chinês, inglês e bilíngues |
+| **APIMart / OpenRouter / Relays Personalizados** | Qualquer gateway `/v1` compatível com OpenAI | Qualquer modelo de chat/visão compatível com OpenAI | Acesso com chave única a vários modelos upstream |
+
+<Note>
+  **Endpoint do MiniMax Token Plan:** Ao usar uma chave do MiniMax Token Plan ou da API Padrão, certifique-se de que a URL Base aponte para o endpoint `/v1` compatível com OpenAI (`https://api.minimaxi.com/v1` para a China Continental ou `https://api.minimax.io/v1` para Internacional) e selecione `MiniMax-M3.1-Flash` (ou o ID de modelo incluído na sua assinatura).
+</Note>
+
+## 100% Local com Ollama
+
+Execute o AutoClip totalmente offline e com custo zero por token usando o [Ollama](https://ollama.com/) (ou LM Studio):
+
+<Steps>
+  <Step title="Iniciar o Ollama e Baixar um Modelo">
+    Instale o Ollama e baixe um modelo recomendado adequado à sua RAM/VRAM:
+
+    ```bash
+    ollama pull qwen2.5:7b
+    # ou para raciocínio mais forte e qualidade multilíngue em máquinas com 16 GB+:
+    ollama pull qwen3.5:9b
+    ```
+  </Step>
+  <Step title="Selecionar o Ollama nas Configurações do AutoClip">
+    Abra **Configurações → Modelos de IA**, escolha **Ollama** (endpoint padrão `http://localhost:11434/v1`), selecione o modelo baixado e clique em **Testar e Ativar**.
+  </Step>
+  <Step title="Tratamento Automático de Raciocínio Híbrido do Qwen3">
+    Modelos de raciocínio híbrido como **Qwen3 / Qwen3.5** podem emitir longas cadeias `<think>` que deixam a extração de destaques em JSON mais lenta. O AutoClip envia automaticamente `think: false` durante a validação do Ollama e nas chamadas estruturadas de corte para manter as execuções locais rápidas e determinísticas.
+  </Step>
+</Steps>
+
+## Matriz de Decisão: Local vs. Nuvem
+
+| Critério | API na Nuvem (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 100% Local (Ollama + Whisper/SenseVoice Local) |
+| :--- | :--- | :--- |
+| **Hardware Necessário** | Qualquer notebook (8 GB de RAM) | 16 GB+ de RAM (Apple Silicon ou GPU NVIDIA recomendado) |
+| **Velocidade (vídeo de 1 hora)** | Rápida (normalmente 20–60s para análise do LLM) | Depende da GPU local ou memória unificada |
+| **Custo** | Pagamento por uso (frequentemente US\$ 0,02–US\$ 0,05 por hora de vídeo; planos gratuitos disponíveis) | Custo contínuo de US\$ 0 |
+| **Privacidade** | Apenas transcrições (e quadros opcionais para visão) são enviados ao provedor escolhido | 100% isolado — nada sai do seu computador |
+| **Melhor Caso de Uso** | Criadores diários, podcasts multilíngues, AI Style Cloner | Vídeos corporativos sensíveis, viagens offline, trabalhos em lote com custo zero |
+
+## Opções Avançadas de Requisição
+
+Se você se conecta através de um proxy corporativo ou gateway personalizado compatível com OpenAI, expanda **Opções Avançadas de Requisição** no card do provedor para configurar:
+
+- Cabeçalhos HTTP personalizados (para autenticação de gateway ou tags de roteamento)
+- Sobrescritas de `reasoning_effort` para modelos com capacidade de raciocínio
+- Parâmetros extras no corpo JSON enviados diretamente ao endpoint upstream

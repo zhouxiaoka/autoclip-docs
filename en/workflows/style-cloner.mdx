@@ -1,0 +1,59 @@
+---
+title: "AI Style Cloner & 34+ Templates"
+description: "Clone visual styles from any reference clip with AI Style Cloner (v1.6.4) and customize 34+ built-in video templates."
+---
+
+Every channel has a recognizable visual signature — font pairings, caption rhythm, accent colors, framing margins, and editorial chrome. With **AI Style Cloner (v1.6.4)** and **34+ built-in templates**, AutoClip lets you adopt a proven look in one click or extract a custom style directly from any reference clip.
+
+## Clone Any Style with AI Style Cloner
+
+Instead of manually tweaking dozens of font, stroke, shadow, and layout sliders, drop a reference video or frame into the **AI Style Cloner**. AutoClip analyzes its typography hierarchy, color palette, caption treatment, and framing geometry, then generates a reusable template preset you can apply across all future clips.
+
+<Frame caption="AI Style Cloner bar — launch style extraction directly from the template selector">
+  <img src="/images/v1.6/style-cloner-bar.png" alt="AI Style Cloner bar" />
+</Frame>
+
+<Steps>
+  <Step title="Open the AI Style Cloner">
+    Click the **AI Style Cloner** button in the template bar on the import screen or inside Studio.
+  </Step>
+  <Step title="Provide a Reference Clip or Screenshot">
+    Upload a short reference clip or screenshot whose caption style, headline treatment, and layout you want to match.
+  </Step>
+  <Step title="Inspect & Save Your Cloned Preset">
+    Review the extracted color tokens, typography, and layout preview in the modal. Fine-tune any detail if desired, then save it as a reusable custom template for your channel.
+  </Step>
+</Steps>
+
+<Frame caption="AI Style Cloner modal — analyze reference visuals and save a reusable template">
+  <img src="/images/v1.6/style-cloner-modal.png" alt="AI Style Cloner modal" />
+</Frame>
+
+<Note>
+  AI Style Cloner uses a vision-capable model (such as Google Gemini `gemini-2.5-flash` or OpenAI GPT-4o / GPT-4.1) configured in **Settings → AI Models**. See [AI Providers & Local Models](/en/providers) to verify your vision model setup.
+</Note>
+
+## Explore 34+ Built-In Templates
+
+AutoClip ships with **34+ production-ready templates** spanning editorial commentary, podcast interviews, street kinetic captions, news tickers, cinema letterbox, and 3D depth portraits.
+
+Browse live visual previews in the [AutoClip Template Gallery](https://autoclip.tv/templates/).
+
+| Template Family | Best For | Visual Characteristics |
+| :--- | :--- | :--- |
+| **Editorial** | Podcasts, founder interviews, essays | Clean serif/sans hierarchy, top headline band, optional channel folio |
+| **Street** | High-energy Shorts, TikTok, Reels | Bold word-by-word kinetic captions, high-contrast strokes |
+| **News** | Tech updates, commentary, breaking clips | Lower-third chyron bar, crisp ticker-style framing |
+| **Cinema** | Storytelling, documentaries, YouTube essays | Letterbox framing, subtle filmic subtitles, minimal chrome |
+| **3D Depth** | Talking-head & creator monologues | Subject-separated depth layers with typography behind the speaker |
+
+## Editorial Channel Folio Toggle
+
+Editorial templates include an **Editorial Channel Folio** toggle (header/footer metadata such as channel name, episode number, or handle).
+
+- **Turn it ON** for branded podcast series and recurring columns where consistent episode framing builds audience recognition.
+- **Turn it OFF** right from the template options when you want a clean, full-bleed look without header/footer text chrome.
+
+<Tip>
+  All built-in and cloned templates are also accessible from the CLI and MCP server via the `list_styles` and `start_quick_output` tools. See [CLI & MCP Server](/en/mcp).
+</Tip>

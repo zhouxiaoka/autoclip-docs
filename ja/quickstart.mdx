@@ -1,0 +1,77 @@
+---
+title: "5分で最初のクリップを作成"
+description: "AutoClip のインストール直後から 5 分以内に、公開可能な縦型クリップを初めて書き出すまでの手順を案内します。"
+---
+
+AutoClip は macOS・Windows 向けの**無料・ローカルファーストなデスクトップアプリ**です。以下の手順で AI モデルを接続し、動画を読み込んで、そのまま投稿できるショートクリップを書き出しましょう。
+
+<Steps>
+  <Step title="AutoClip Desktop のインストールと起動">
+    [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases/latest) から最新ビルドをダウンロードしてインストールします。初回起動時に macOS Gatekeeper や Windows SmartScreen の警告が表示された場合は、[デスクトップ版のインストールガイド](/ja/installation) を参照してください。
+  </Step>
+
+  <Step title="AI プロバイダーの設定">
+    AutoClip 本体は無料のオープンソースです。文字起こしの分析、見どころの選定、タイトルやキャプションの作成のためにのみ LLM が必要です。低コストなクラウド API（通常 1 時間の動画あたり \$0.02〜\$0.05 程度）または**無料のローカル Ollama** のどちらかを利用できます。
+
+    1. 対応プロバイダーから API キーを取得します:
+       - **Google Gemini**: [aistudio.google.com/apikey](https://aistudio.google.com/apikey)（無料枠あり）
+       - **OpenAI / DeepSeek / MiniMax / DashScope (Qwen) / OpenRouter**: すぐに使えるビルトインプリセットを用意
+    2. API キーをコピーして AutoClip の画面に戻ります。AutoClip がクリップボード内のキーを自動検出し、ワンクリックの **Fill into Provider** バーを表示します。または **Settings → AI Models** を開き、プロバイダーを選択してキーを貼り付け、**Test & Enable** をクリックして保存します。
+
+    <Frame caption="ステップ 2: AI プロバイダーの設定">
+      <img src="/images/quickstart/step2-api-setup-en.gif" alt="API 設定手順" />
+    </Frame>
+
+    <Tip>
+      API コストゼロの完全オフライン構成にしたい場合は、[Ollama](https://ollama.com/) をインストールして `qwen2.5:7b` または `qwen3.5:9b` をプルし、**Settings → AI Models** で **Ollama** を選択してください。詳しくは [AI プロバイダー＆ローカルモデル](/ja/providers) をご覧ください。
+    </Tip>
+  </Step>
+
+  <Step title="動画のインポートとクリップ生成">
+    1. **素材を追加**: ローカル動画（`MP4`、`MOV`、`MKV`）をホーム画面にドラッグ＆ドロップするか、**YouTube、Bilibili、Twitch VOD** のリンクを貼り付けます。
+    2. **プラットフォームとスタイルを選択**: **TikTok / Instagram Reels / YouTube Shorts (9:16)** や **YouTube 横長 (16:9)** などのターゲットフォーマットを選び、ビジュアルテンプレートを選択して、焼き込み字幕やカバーの生成をオン／オフします。
+    3. **Generate をクリック**: AutoClip がローカル環境で音声を文字起こしし、ハイライト候補をスコアリング、話者をリフレーミングし、アニメーション字幕をレンダリングしてカバーと投稿文まで一括パッケージ化します。
+
+    <Frame caption="ステップ 3: 動画の読み込みとクリップ生成">
+      <img src="/images/quickstart/step3-import-output-en.gif" alt="動画のインポートと出力" />
+    </Frame>
+  </Step>
+
+  <Step title="結果カードの確認と書き出し">
+    生成されたハイライトカードを確認し、プレビュー再生します。必要に応じて Studio でトリミング位置や字幕テキストを調整し、完成したクリップとそのまま投稿できるキット（Ready-to-Post Kit）を出力フォルダへ直接書き出します。
+
+    <Frame caption="スコア、タイトル、エクスポート操作を備えた生成済みハイライト結果カード">
+      <img src="/images/v1.6/en-05-result-card.jpg" alt="生成されたハイライト結果カード" />
+    </Frame>
+  </Step>
+</Steps>
+
+## 動画ウォークスルー＆サンプル出力
+
+長尺のディスカッション（*「Who gets to see your AI chats?」*）から AutoClip が自動フレーミング、アニメーション字幕、エディトリアルパッケージング付きで生成した実際の縦型クリップをご覧ください。
+
+<Frame caption="AutoClip サンプル出力: 'Who gets to see your AI chats?'（9:16 縦型クリップ）">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-11-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-11.mp4"
+  />
+</Frame>
+
+<Note>
+  **YouTube フル解説動画について:** 音声解説付きのツアー動画をご希望の場合は、公開後にこちらへ公式の YouTube ウォークスルー動画を埋め込む（または差し替える）ことができます。今すぐ初回実行を試したい場合は、上記のステップごとの GIF 手順に沿って進めてください。
+</Note>
+
+## 次のステップ
+
+<CardGroup cols={2}>
+  <Card title="ポッドキャスト＆インタビューワークフロー" icon="microphone" href="/ja/workflows/podcast">
+    マルチスピーカーのフレーミング、バイリンガル字幕、Studio タイムラインの微調整を学びます。
+  </Card>
+  <Card title="AI Style Cloner ＆ 34種類以上のテンプレート" icon="wand-magic-sparkles" href="/ja/workflows/style-cloner">
+    ワンクリックでチャンネル固有のビジュアルアイデンティティを再現します。
+  </Card>
+</CardGroup>

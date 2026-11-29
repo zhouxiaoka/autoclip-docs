@@ -1,0 +1,118 @@
+---
+title: "Docker 셀프 호스팅"
+description: "영속 볼륨과 리버스 프록시 가이드를 활용해 Linux, Intel Mac 또는 개인 서버에 Docker Compose로 AutoClip을 배포하세요."
+---
+
+Linux 서버, Intel Mac, NAS 장비 또는 브라우저로 접근 가능한 웹 인터페이스를 선호하는 환경에서는 Docker Compose를 사용해 AutoClip을 실행할 수 있습니다.
+
+**사전 요구 사항:** Docker Engine 및 Docker Compose v2(`docker compose`), 그리고 원본 영상, 로컬 모델, 캐시 및 렌더링된 결과물을 저장할 충분한 디스크 공간이 필요합니다.
+
+## Docker Compose로 빠르게 시작하기
+
+<Steps>
+  <Step title="저장소 복제 및 .env 생성">
+    ```bash
+    git clone https://github.com/zhouxiaoka/autoclip.git
+    cd autoclip
+    cp env.example .env
+    ```
+
+    `.env` 파일을 수정하여 기본 AI 프로바이더를 설정합니다(또는 시작 후 웹 설정 UI에서 입력할 수도 있습니다):
+
+    ```dotenv
+    LLM_PROVIDER=dashscope
+    API_MODEL_NAME=qwen-plus
+    API_DASHSCOPE_API_KEY=your_api_key
+    ```
+  </Step>
+
+  <Step title="바인드 마운트 디렉터리 준비">
+    호스트 디렉터리를 생성하고 Linux에서 SQLite 쓰기 및 미디어 업로드가 정상적으로 동작하도록 컨테이너의 `autoclip` 사용자에게 소유권을 부여합니다:
+
+    ```bash
+    mkdir -p data logs uploads
+    docker compose build
+    docker compose run --rm --no-deps --user root --entrypoint sh autoclip \
+      -c 'chown -R autoclip:autoclip /app/data /app/logs /app/uploads'
+    ```
+  </Step>
+
+  <Step title="스택 시작">
+    ```bash
+    docker compose up -d
+    docker compose ps
+    ```
+  </Step>
+</Steps>
+
+## 기본 서비스 엔드포인트
+
+| 서비스 | 기본 URL | 설명 |
+| :--- | :--- | :--- |
+| **웹 인터페이스** | `http://localhost:3000` | 메인 AutoClip Studio 및 대시보드 |
+| **백엔드 API 문서** | `http://localhost:8000/docs` | 대화형 OpenAPI 문서 |
+| **상태 확인 (Health Check)** | `http://localhost:8000/api/v1/health/` | 백엔드가 준비되면 HTTP 200 반환 |
+| **Flower 모니터** | `http://localhost:5555` | Celery 워커 및 큐 모니터 (신뢰할 수 있는 네트워크 전용) |
+
+## 영속 볼륨 및 백업
+
+기본 `docker-compose.yml`은 바인드 마운트를 사용하여 모든 상태를 영구 저장합니다:
+
+| 호스트 경로 | 컨테이너 경로 | 저장 데이터 |
+| :--- | :--- | :--- |
+| `./data` | `/app/data` | SQLite 데이터베이스, 프로젝트 메타데이터, 렌더링된 클립, 앱 설정 |
+| `./logs` | `/app/logs` | 애플리케이션 및 워커 로그 |
+| `./uploads` | `/app/uploads` | 업로드된 원본 영상 및 자막 파일 |
+
+인스턴스를 안전하게 백업하려면 진행 중인 작업이 완료될 때까지 기다린 후 스택을 중지하고 바인드 마운트 디렉터리와 `.env`를 함께 아카이브하세요:
+
+```bash
+docker compose stop
+tar -czf "../autoclip-backup-$(date +%Y%m%d-%H%M%S).tar.gz" data logs uploads .env
+docker compose start
+```
+
+<Warning>
+  백업 파일에는 `.env` 파일과 저장된 프로바이더 API 키가 포함됩니다. 아카이브를 안전한 곳에 보관하고 절대 공개 저장소에 커밋하지 마세요.
+</Warning>
+
+## 환경 변수 및 호스트 Ollama 연결
+
+`.env`에서 지원되는 주요 환경 변수입니다(전체 목록은 `env.example` 참고):
+
+- `LLM_PROVIDER`: 활성 프로바이더 키 (`openai`, `gemini`, `deepseek`, `minimax`, `dashscope`, `ollama` 등)
+- `API_MODEL_NAME`: 하이라이트 분석에 사용할 기본 모델명
+- `OPENAI_BASE_URL`: OpenAI 호환 게이트웨이 또는 호스트 Ollama용 커스텀 Base URL
+
+컨테이너를 **호스트 머신에서 실행 중인 Ollama**에 연결하려면 다음과 같이 설정하세요:
+
+```dotenv
+LLM_PROVIDER=ollama
+OPENAI_BASE_URL=http://host.docker.internal:11434/v1
+API_MODEL_NAME=qwen2.5:7b
+```
+
+Linux Docker Engine에서는 `host.docker.internal`이 호스트 게이트웨이로 해석되도록 `docker-compose.yml`의 `autoclip`과 `celery-worker` 양쪽에 `extra_hosts`를 추가하세요:
+
+```yaml
+extra_hosts:
+  - "host.docker.internal:host-gateway"
+```
+
+## 리버스 프록시 및 보안 팁
+
+기본 스택은 로컬 또는 신뢰할 수 있는 LAN 환경용으로 설계되었습니다. **Nginx**, **Caddy**, **Traefik** 뒤에서 AutoClip을 노출하는 경우 다음 사항을 준수하세요:
+
+- **Redis(`6379`)와 Flower(`5555`)는 절대 공용 인터넷에 노출하지 마세요.** `127.0.0.1`에 바인딩하거나 VPN / Zero-Trust 인증 뒤에 배치하세요.
+- **업로드 본문 크기 제한 및 타임아웃 상향:** 영상 업로드와 장시간 FFmpeg 내보내기에는 넉넉한 프록시 제한이 필요합니다(예: Nginx에서 `client_max_body_size 4G;` 및 충분히 긴 `proxy_read_timeout` 설정).
+- **WebSocket 패스스루 활성화:** 실시간 진행률 업데이트가 브라우저로 원활히 스트리밍되도록 `Upgrade` 및 `Connection` 헤더를 전달하세요.
+- **인증 적용:** 공용 도메인에서 호스팅할 때는 Basic Auth, Authelia, Authentik 또는 Cloudflare Access 뒤에 AutoClip을 배치하세요.
+
+## 업데이트 및 유지 관리
+
+```bash
+git pull --ff-only
+docker compose up -d --build
+```
+
+런타임 로그는 언제든지 `docker compose logs --tail=100 autoclip celery-worker` 명령으로 확인할 수 있습니다.

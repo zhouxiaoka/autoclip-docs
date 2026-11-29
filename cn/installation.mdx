@@ -1,0 +1,84 @@
+---
+title: "桌面端安装指南"
+description: "在 macOS（Apple Silicon / Intel）和 Windows x64 上安装并首次启动 AutoClip 桌面客户端。"
+---
+
+AutoClip 提供开箱即用的桌面安装包，内置便携版运行环境，无需手动配置 Python、Node.js 或复杂的依赖库。
+
+你可以从 [GitHub Releases 最新版本页面](https://github.com/zhouxiaoka/autoclip/releases/latest) 或 [AutoClip 官网](https://autoclip.tv) 下载对应操作系统的安装包。
+
+## 按系统安装与首次放行
+
+<Tabs>
+  <Tab title="macOS（Apple Silicon / Intel）">
+    ### 1. 选择安装包
+
+    - **Apple Silicon（M1 / M2 / M3 / M4 系列芯片，推荐）**：下载 `AutoClip-*-arm64.dmg`。
+    - **Intel Mac**：优先下载对应的 `x64` 安装包（如当前版本仅提供 `arm64` 桌面包，Intel Mac 推荐使用 [Docker 自托管方案](/cn/docker) 或源码运行）。
+
+    双击 `.dmg` 文件，将 **AutoClip.app** 拖入 `Applications`（应用程序）文件夹即可完成安装。
+
+    ### 2. 未公证应用 Gatekeeper 放行步骤
+
+    由于开源社区版本暂未经过 Apple 商业公证，首次打开时 macOS 可能会提示 **「已损坏，无法打开」** 或 **「无法验证开发者」**。请按以下任一方式放行：
+
+    **方式 A：通过系统设置放行（图形界面）**
+    1. 在「应用程序」中**右键**点击 `AutoClip.app`，选择 **打开**，点击弹窗中的取消或关闭。
+    2. 打开 **系统设置 → 隐私与安全性**，向下滚动找到关于 AutoClip 被阻止的提示。
+    3. 点击 **仍要打开**，输入开机密码或使用触控 ID 确认。
+
+    **方式 B：终端一键移除隔离属性（最快，推荐）**
+    打开「终端（Terminal）」，执行以下命令后重新双击打开 AutoClip：
+
+    ```bash
+    xattr -cr /Applications/AutoClip.app
+    ```
+
+    <Note>
+      仅需在首次安装或覆盖更新后执行一次放行，后续打开不会再弹窗拦截。
+    </Note>
+  </Tab>
+
+  <Tab title="Windows x64">
+    ### 1. 安装与免配置便携运行环境
+
+    1. 从 Release 页面下载 Windows 安装包（`.exe` 安装程序或免安装便携版压缩包）。
+    2. AutoClip Windows 版已内置**免配置便携运行环境（Portable Runtime）**，包含所需的核心运行时与音视频处理组件，安装过程中无需额外安装 Python 或手动配置系统环境变量。
+    3. 建议安装或解压到**纯英文路径**（例如 `D:\AutoClip`），避免路径过长导致 FFmpeg 或缓存读写异常。
+
+    ### 2. Windows Defender SmartScreen「仍要运行」
+
+    由于开源安装包尚无付费 EV 代码签名证书，首次运行 `.exe` 时 Windows 可能会弹出蓝色 **Windows 已保护你的电脑（SmartScreen）** 提示窗口：
+
+    1. 点击弹窗正文下方的 **更多信息（More info）**。
+    2. 点击右下角出现的 **仍要运行（Run anyway）** 按钮，即可正常进入安装或启动程序。
+
+    <Tip>
+      若杀毒软件误报便携运行环境中的本地后端可执行文件，请将 AutoClip 安装目录加入杀毒软件白名单。
+    </Tip>
+  </Tab>
+</Tabs>
+
+## 硬件与系统要求
+
+| 项目 | 最低配置 | 推荐配置 |
+| --- | --- | --- |
+| **操作系统** | macOS 13+ / Windows 10 (64-bit) | macOS 14+ (Apple Silicon) / Windows 11 (64-bit) |
+| **处理器（CPU）** | 4 核 64 位处理器 | Apple M 系列芯片 / Intel i7 或 AMD Ryzen 7 及以上 |
+| **内存（RAM）** | 8 GB（使用云端大模型） | 16 GB 及以上（本地语音识别或运行 Ollama 强烈推荐 16 GB+） |
+| **显卡（GPU）** | 核显即可（CPU 渲染） | Apple Silicon 统一内存 / NVIDIA RTX 系列（8 GB+ 显存加速） |
+| **磁盘空间** | 至少 5 GB 可用空间 | 20 GB+ SSD 空间（用于存放原始视频、语音模型与导出缓存） |
+| **网络环境** | 使用云端 API 或下载语音模型时需联网 | 稳定宽带；配置本地 Whisper + Ollama 后可完全离线 |
+
+## 隐私与本地数据说明
+
+AutoClip 遵循**本地优先（Local-First）**原则设计：
+
+- **视频与音频留在本地**：所有视频解码、剪切、画面追踪、字幕烧录与最终合成渲染均在你的电脑本地完成，原始视频文件不会上传至 AutoClip 服务器。
+- **API 密钥仅存本地**：你填写的 OpenAI、Gemini、DeepSeek、MiniMax 或阿里百炼 API Key 仅保存在本机数据目录中，调用时直接从你的设备发往对应的模型供应商接口。
+- **完全离线可用**：如果搭配本地 Whisper 语音识别与本地 [Ollama 模型](/cn/providers)，整条切片流水线可以在断网环境下运行。
+- **独立数据目录**：默认所有项目文件、SQLite 数据库与日志均保存在系统标准应用数据目录中（macOS 位于 `~/Library/Application Support/AutoClip`，Windows 位于 `%APPDATA%\AutoClip`），方便随时备份或迁移。
+
+<Card title="下一步：5 分钟快速上手" icon="arrow-right" href="/cn/quickstart">
+  安装完成后，前往快速上手指南配置模型并导出你的第一条成片。
+</Card>

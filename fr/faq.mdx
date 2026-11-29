@@ -1,0 +1,80 @@
+---
+title: "Dépannage et FAQ"
+description: "Solutions pour Gatekeeper sur macOS, Windows SmartScreen, les problèmes FFmpeg/ASR, l'attente de raisonnement Ollama Qwen3, les points de terminaison MiniMax et les sous-titres CJK."
+---
+
+Retrouvez ci-dessous des réponses rapides aux questions fréquentes sur l'installation, la configuration des modèles, le rendu des sous-titres et l'exportation.
+
+<AccordionGroup>
+  <Accordion title="macOS indique « AutoClip est endommagé » ou « Développeur non identifié »">
+    Comme AutoClip est un logiciel open source compilé par la communauté, Gatekeeper sous macOS peut bloquer le premier lancement tant que la notarisation Apple Developer ID n'est pas active sur toutes les versions.
+
+    1. Faites un clic droit (ou Ctrl + clic) sur **AutoClip.app** dans **Applications**, sélectionnez **Ouvrir**, puis confirmez en cliquant sur **Ouvrir**.
+    2. Vous pouvez également ouvrir **Réglages Système → Confidentialité et sécurité**, faire défiler tout en bas et cliquer sur **Ouvrir quand même**.
+    3. Si macOS signale explicitement l'application comme *« endommagée »* à cause des attributs de quarantaine, exécutez cette commande dans le Terminal :
+
+    ```bash
+    xattr -cr /Applications/AutoClip.app
+    open /Applications/AutoClip.app
+    ```
+  </Accordion>
+
+  <Accordion title="Windows Defender SmartScreen affiche « Windows a protégé votre ordinateur »">
+    Nous avons déposé une demande auprès du programme de signature de code open source **SignPath Foundation**. En attendant la diffusion des versions signées, Windows SmartScreen peut afficher un avertissement pour les installateurs nouvellement publiés.
+
+    Si vous avez téléchargé `AutoClip_*_x64-setup.exe` directement depuis la page officielle [GitHub Releases](https://github.com/zhouxiaoka/autoclip/releases), cliquez sur **Informations complémentaires** → **Exécuter quand même**.
+  </Accordion>
+
+  <Accordion title="FFmpeg ou la reconnaissance vocale (ASR) échoue pendant l'import ou l'export">
+    - **Application de bureau :** AutoClip embarque son propre environnement Python portable et FFmpeg. Si un export échoue immédiatement, vérifiez que vous disposez d'au moins 5 à 10 Go d'espace disque libre et que votre antivirus n'a pas mis `ffmpeg` en quarantaine dans le dossier d'installation d'AutoClip.
+    - **CLI / Serveur MCP :** assurez-vous que `ffmpeg` est installé et accessible dans le `PATH` de votre shell (`ffmpeg -version`).
+    - **ASR local (Whisper / SenseVoice) :** le premier lancement télécharge les poids du modèle vocal. Si votre connexion est interrompue pendant le téléchargement, réessayez ou testez d'abord le pipeline en important une vidéo locale accompagnée d'un fichier `.srt`.
+  </Accordion>
+
+  <Accordion title="Ollama Qwen3 / Qwen3.5 se fige ou expire pendant « Tester et activer »">
+    Les modèles à raisonnement hybride comme `qwen3` et `qwen3.5` consomment par défaut des jetons supplémentaires pour générer des blocs internes `<think>`, ce qui peut faire expirer les tests de connexion ou l'extraction JSON.
+
+    - Mettez à jour vers la dernière version d'AutoClip — AutoClip transmet automatiquement `think: false` lors des tests et des appels aux modèles Ollama Qwen3.
+    - Vérifiez qu'Ollama est bien démarré et joignable à l'adresse `http://localhost:11434/v1` (ou `http://host.docker.internal:11434/v1` dans Docker) et que le nom du modèle correspond exactement à la sortie de `ollama list`.
+  </Accordion>
+
+  <Accordion title="La validation de MiniMax Token Plan ou de l'API Standard échoue">
+    MiniMax requiert l'URL de base `/v1` compatible OpenAI plutôt qu'un ancien point de terminaison :
+
+    - **Chine continentale :** `https://api.minimaxi.com/v1`
+    - **International :** `https://api.minimax.io/v1`
+
+    Sélectionnez `MiniMax-M3.1-Flash` (ou l'identifiant exact du modèle inclus dans votre offre), collez votre clé API, cliquez sur **Tester et activer**, puis cliquez sur **Enregistrer**.
+  </Accordion>
+
+  <Accordion title="Les sous-titres japonais, chinois ou CJK se coupent mal ou affichent des caractères manquants">
+    - **Préserver le script d'origine :** vérifiez que la traduction automatique est désactivée si vous souhaitez conserver les sous-titres originaux en japonais, chinois ou coréen tels quels.
+    - **Couverture de la police :** AutoClip inclut des polices compatibles CJK pour les modèles intégrés. Si vous avez sélectionné dans Studio une police système personnalisée dépourvue des glyphes Kana/Kanji/Hanzi, revenez à une famille de polices intégrée compatible CJK et relancez le rendu.
+  </Accordion>
+
+  <Accordion title="pip install échoue avec l'erreur « Invalid wheel filename »">
+    Installez directement depuis PyPI autant que possible :
+
+    ```bash
+    pip install autoclip-mcp
+    # ou
+    uvx autoclip-mcp
+    ```
+
+    Si vous installez un fichier `.whl` hors ligne, ne le renommez pas — `pip` exige exactement le format de nommage PEP 427 (par exemple `autoclip_mcp-1.6.4-py3-none-any.whl`).
+  </Accordion>
+
+  <Accordion title="Comment exporter les diagnostics et ouvrir une issue sur GitHub ?">
+    Lorsque vous signalez un bogue, joindre les informations de diagnostic nous aide à le reproduire et à le corriger rapidement :
+
+    1. Notez votre **version d'AutoClip** (affichée dans les Paramètres ou via `autoclip --version`), votre **OS et architecture** (ex. macOS arm64 / Windows 11 x64), ainsi que votre **fournisseur d'IA / modèle**.
+    2. Exportez ou copiez les journaux d'erreur pertinents depuis **Paramètres → Diagnostics / Journaux** (ou `./logs/` sous Docker). **N'incluez jamais de clés API brutes ni de chemins personnels privés** dans les rapports publics.
+    3. Ouvrez une issue sur [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues/new/choose) avec les étapes pour reproduire le problème et une capture d'écran si possible.
+  </Accordion>
+</AccordionGroup>
+
+## Besoin d'aide supplémentaire ?
+
+- **Rapports de bogues :** [GitHub Issues](https://github.com/zhouxiaoka/autoclip/issues)
+- **Demandes de fonctionnalités et entraide communautaire :** [GitHub Discussions](https://github.com/zhouxiaoka/autoclip/discussions)
+- **E-mail :** `hi@autoclip.tv`

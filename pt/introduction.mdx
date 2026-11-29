@@ -1,0 +1,56 @@
+---
+title: "Bem-vindo ao AutoClip"
+description: "Aplicativo desktop de código aberto e local-first com IA para corte de vídeos e servidor MCP para criadores, streamers e desenvolvedores."
+---
+
+O AutoClip transforma vídeos longos — podcasts, entrevistas, palestras e transmissões ao vivo — em clipes curtos prontos para publicar, com detecção de destaques por IA, legendas bilíngues/CJK, mais de 34 templates visuais, capas geradas automaticamente e textos para cada plataforma. Tudo é renderizado localmente na sua máquina macOS ou Windows usando sua própria chave de API na nuvem ou modelos locais 100% gratuitos do Ollama.
+
+<Frame caption="Painel inicial do AutoClip Desktop — importe vídeos locais, cole URLs ou capture replays de jogos ao vivo">
+  <img src="/images/v1.6/en-01-home.jpg" alt="Painel inicial do AutoClip Desktop" />
+</Frame>
+
+## Veja o AutoClip em Ação
+
+Aqui está um clipe vertical real gerado de ponta a ponta pelo AutoClip a partir de uma entrevista longa em podcast (*"AI at the controls"* — Sam Altman × Alex Heath), completo com enquadramento multi-participantes, legendas animadas e estilo editorial:
+
+<Frame caption="Resultado real do AutoClip: destaque do podcast Sam Altman × Alex Heath (retrato 9:16)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
+
+## Por Que Criadores e Equipes Escolhem o AutoClip
+
+- **Local-First e Sem Assinaturas**: Aplicativo desktop gratuito e de código aberto com Python, FFmpeg e reconhecimento de fala local opcional (Whisper / SenseVoice) já integrados. Seus vídeos brutos nunca saem da sua máquina, a menos que você decida publicar.
+- **Mais de 34 Templates Visuais e AI Style Cloner**: Alterne entre layouts Editorial, Street, Cinema, News e retrato com profundidade 3D — ou clone a tipografia, a paleta e o enquadramento de qualquer clipe de referência em segundos.
+- **Replays de Jogos ao Vivo e Importação de Streams**: Conecte-se diretamente ao Replay Buffer do OBS ou importe VODs da Twitch e do YouTube para transformar jogadas decisivas em destaques verticais.
+- **Traga Seu Próprio Provedor de IA**: Combine OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian (DashScope / Qwen), APIMart ou Ollama e LM Studio 100% offline.
+- **CLI e Servidor MCP Integrados**: Automatize fluxos de corte a partir do Claude Code, Cursor, Windsurf ou Antigravity via `uvx autoclip-mcp` ou `pip install autoclip-mcp`.
+
+## Explore a Documentação
+
+<CardGroup cols={2}>
+  <Card title="Instalação no Desktop" icon="download" href="/pt/installation">
+    Baixe e instale o AutoClip no macOS (Apple Silicon e Intel) ou Windows x64, incluindo orientações de segurança na primeira execução.
+  </Card>
+  <Card title="Primeiro Clipe em 5 Minutos" icon="rocket" href="/pt/quickstart">
+    Conecte um modelo de IA, importe seu primeiro vídeo e exporte clipes verticais prontos para postar passo a passo.
+  </Card>
+  <Card title="Cortes de Podcasts e Entrevistas" icon="microphone" href="/pt/workflows/podcast">
+    Reenquadramento multi-participantes, pontuação de destaques, quebra de legendas bilíngues e CJK e ajustes finos no Studio.
+  </Card>
+  <Card title="Streams de Jogos e Replays ao Vivo" icon="gamepad" href="/pt/workflows/game-streams">
+    Conecte o Replay Buffer do OBS, importe VODs da Twitch e do YouTube e revise os cards de resultados dos destaques.
+  </Card>
+  <Card title="AI Style Cloner e Templates" icon="wand-magic-sparkles" href="/pt/workflows/style-cloner">
+    Extraia estilos visuais de qualquer clipe de referência e explore mais de 34 templates personalizáveis.
+  </Card>
+  <Card title="Provedores de IA e Modelos Locais" icon="microchip" href="/pt/providers">
+    Configure APIs na nuvem (OpenAI, Gemini, DeepSeek, MiniMax, DashScope) ou execute 100% offline com o Ollama.
+  </Card>
+</CardGroup>

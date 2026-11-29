@@ -1,0 +1,55 @@
+---
+title: "Streams de videojuegos y repeticiones en vivo"
+description: "Captura momentos destacados de partidas directamente desde el búfer de repetición de OBS o importa VODs de Twitch y YouTube en AutoClip v1.6."
+---
+
+A partir de la versión **v1.6**, AutoClip incluye un flujo dedicado de **Game Live Replays** pensado para streamers y creadores de videojuegos. Captura repeticiones instantáneas directamente desde **OBS Studio** mientras juegas, o extrae momentos destacados de **transmisiones en vivo de Twitch y YouTube** sin tener que descargar manualmente archivos gigantes de varias horas.
+
+## 1. Conecta el búfer de repetición de OBS
+
+AutoClip supervisa la carpeta de salida de tu búfer de repetición de OBS (o se conecta directamente a OBS) para que, cada vez que pulses tu atajo de repetición tras una jugada clave, el clip aparezca en AutoClip listo para el formato vertical y el empaquetado de momentos destacados.
+
+<Frame caption="Panel de Game Live Replays — supervisa capturas de repetición de OBS en vivo">
+  <img src="/images/v1.6/en-02-replays-obs.jpg" alt="Panel OBS de Game Live Replays" />
+</Frame>
+
+<Steps>
+  <Step title="Habilita el búfer de repetición en OBS Studio">
+    En OBS Studio, abre **Ajustes → Salida → Búfer de repetición**, activa **Habilitar búfer de repetición** y configura una duración de búfer (normalmente de 30 a 120 segundos) junto con un atajo cómodo para **Guardar repetición**.
+  </Step>
+  <Step title="Configura los ajustes de OBS en AutoClip">
+    Abre **Game Live Replays** en AutoClip y configura la conexión WebSocket de OBS / ruta de la carpeta de repeticiones, la relación de aspecto de destino (como cámara facial apilada + gameplay en 9:16) y la plantilla de empaquetado automático.
+  </Step>
+  <Step title="Captura y empaqueta automáticamente mientras transmites">
+    Pulsa tu atajo de OBS en mitad del stream. AutoClip recoge la repetición guardada automáticamente, transcribe tus comentarios, puntúa los picos de emoción y prepara una tarjeta vertical lista para publicar.
+  </Step>
+</Steps>
+
+<Frame caption="Ajustes de repetición de OBS — configura el directorio de captura, la conexión WebSocket y los valores predeterminados de empaquetado">
+  <img src="/images/v1.6/en-03-replays-obs-settings.jpg" alt="Ajustes de repetición de OBS en AutoClip" />
+</Frame>
+
+## 2. Importa VODs de streams de Twitch y YouTube
+
+¿Ya terminaste un directo de 4 horas? Cambia a la pestaña **Twitch / Stream Import** para pegar una URL de VOD de Twitch o de YouTube Live. AutoClip obtiene los segmentos de la transmisión, localiza reacciones intensas y picos de comentarios, y los divide en clips cortos candidatos.
+
+<Frame caption="Importación de VODs de Twitch y streams — extrae momentos destacados directamente desde URLs de directos">
+  <img src="/images/v1.6/en-04-replays-twitch.jpg" alt="Importación de VODs de Twitch y streams" />
+</Frame>
+
+<Tip>
+  **VODs solo para suscriptores o con restricción de edad:** Si falla la descarga de un VOD de Twitch o YouTube, activa la importación de cookies del navegador en el diálogo de importación por URL para que AutoClip pueda autenticarse usando tu sesión local del navegador.
+</Tip>
+
+## 3. Revisa las tarjetas de resultados de momentos destacados
+
+Cada repetición capturada o momento extraído de un VOD aparece como una **Tarjeta de resultado** interactiva que muestra el título gancho generado, la duración, la vista previa por plataforma y controles de exportación o publicación en un clic.
+
+<Frame caption="Tarjeta de resultado generada — previsualiza, edita subtítulos y exporta a Shorts/TikTok/Reels">
+  <img src="/images/v1.6/en-05-result-card.jpg" alt="Tarjeta de resultado de momento destacado generada" />
+</Frame>
+
+## Próximos pasos
+
+- Personaliza el estilo visual de tu canal de gaming con [AI Style Cloner y más de 34 plantillas](/es/workflows/style-cloner).
+- Genera portadas atractivas automáticamente y publica en múltiples plataformas en [Empaquetado, portadas y publicación](/es/workflows/packaging-and-publish).
