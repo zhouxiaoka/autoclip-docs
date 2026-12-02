@@ -55,8 +55,6 @@
               "en/workflows/podcast",
               "en/workflows/game-streams",
               "en/workflows/style-cloner",
-              "en/workflows/studio-workbench",
-              "en/workflows/nle-export",
               "en/workflows/packaging-and-publish"
             ]
           },
@@ -98,8 +96,6 @@
               "cn/workflows/podcast",
               "cn/workflows/game-streams",
               "cn/workflows/style-cloner",
-              "cn/workflows/studio-workbench",
-              "cn/workflows/nle-export",
               "cn/workflows/packaging-and-publish"
             ]
           },
@@ -141,8 +137,6 @@
               "ja/workflows/podcast",
               "ja/workflows/game-streams",
               "ja/workflows/style-cloner",
-              "ja/workflows/studio-workbench",
-              "ja/workflows/nle-export",
               "ja/workflows/packaging-and-publish"
             ]
           },
@@ -184,8 +178,6 @@
               "ko/workflows/podcast",
               "ko/workflows/game-streams",
               "ko/workflows/style-cloner",
-              "ko/workflows/studio-workbench",
-              "ko/workflows/nle-export",
               "ko/workflows/packaging-and-publish"
             ]
           },
@@ -227,8 +219,6 @@
               "es/workflows/podcast",
               "es/workflows/game-streams",
               "es/workflows/style-cloner",
-              "es/workflows/studio-workbench",
-              "es/workflows/nle-export",
               "es/workflows/packaging-and-publish"
             ]
           },
@@ -270,8 +260,6 @@
               "pt/workflows/podcast",
               "pt/workflows/game-streams",
               "pt/workflows/style-cloner",
-              "pt/workflows/studio-workbench",
-              "pt/workflows/nle-export",
               "pt/workflows/packaging-and-publish"
             ]
           },
@@ -313,8 +301,6 @@
               "fr/workflows/podcast",
               "fr/workflows/game-streams",
               "fr/workflows/style-cloner",
-              "fr/workflows/studio-workbench",
-              "fr/workflows/nle-export",
               "fr/workflows/packaging-and-publish"
             ]
           },
@@ -356,8 +342,6 @@
               "ru/workflows/podcast",
               "ru/workflows/game-streams",
               "ru/workflows/style-cloner",
-              "ru/workflows/studio-workbench",
-              "ru/workflows/nle-export",
               "ru/workflows/packaging-and-publish"
             ]
           },
@@ -410,6 +394,70 @@
     {
       "source": "/installation/windows",
       "destination": "/en/installation"
+    },
+    {
+      "source": "/en/workflows/studio-workbench",
+      "destination": "/en/introduction"
+    },
+    {
+      "source": "/en/workflows/nle-export",
+      "destination": "/en/introduction"
+    },
+    {
+      "source": "/cn/workflows/studio-workbench",
+      "destination": "/cn/introduction"
+    },
+    {
+      "source": "/cn/workflows/nle-export",
+      "destination": "/cn/introduction"
+    },
+    {
+      "source": "/ja/workflows/studio-workbench",
+      "destination": "/ja/introduction"
+    },
+    {
+      "source": "/ja/workflows/nle-export",
+      "destination": "/ja/introduction"
+    },
+    {
+      "source": "/ko/workflows/studio-workbench",
+      "destination": "/ko/introduction"
+    },
+    {
+      "source": "/ko/workflows/nle-export",
+      "destination": "/ko/introduction"
+    },
+    {
+      "source": "/es/workflows/studio-workbench",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/es/workflows/nle-export",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/pt/workflows/studio-workbench",
+      "destination": "/pt/introduction"
+    },
+    {
+      "source": "/pt/workflows/nle-export",
+      "destination": "/pt/introduction"
+    },
+    {
+      "source": "/fr/workflows/studio-workbench",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/fr/workflows/nle-export",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/ru/workflows/studio-workbench",
+      "destination": "/ru/introduction"
+    },
+    {
+      "source": "/ru/workflows/nle-export",
+      "destination": "/ru/introduction"
     }
   ]
 }

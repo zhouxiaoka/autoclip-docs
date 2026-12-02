@@ -1,55 +1,42 @@
 ---
 title: "Introduction"
-description: "AutoClip — Le studio vidéo IA local-first : transformez vos vidéos longues, podcasts et diffusions en direct en clips viraux ou en timelines NLE natives."
+description: "AutoClip — Outil open-source et local-first de découpe vidéo par IA : transformez vidéos longues, podcasts et replays de streams en clips prêts à publier."
 ---
 
 # Bienvenue sur AutoClip
 
-**AutoClip** est le **studio vidéo IA local-first** — l'alternative open source à OpusClip qui ne vous enferme jamais. Déposez un podcast, une interview, une conférence, un lien ou une rediffusion de stream de plusieurs heures : AutoClip gère automatiquement les 80 % les plus fastidieux (repérage des moments forts, suivi des intervenants, incrustation des sous-titres mot à mot et clonage de styles visuels viraux), puis vous laisse le plein contrôle créatif sur les 20 % finaux — affinez votre montage sur une timeline de bureau, créez des accroches percutantes dans les **3 premières secondes**, publiez directement ou exportez des timelines de projet sans perte directement vers **CapCut, Jianying, Premiere Pro, DaVinci Resolve ou Final Cut Pro**.
+**AutoClip** est un outil **local-first et open-source** de découpe vidéo par IA. Collez un lien, importez des vidéos locales par lot ou connectez vos replays de live pour générer des temps forts, des sous-titres mot à mot, des miniatures IA et des kits de publication directement sur votre machine.
 
-<Frame caption="AutoClip v1.6.6 — Studio 3 volets, Hook Studio (3 premières secondes), Export NLE natif et agents MCP prêts à l'emploi">
-  <video
-    controls
-    playsInline
-    poster="/images/v1.6/autoclip-v1.6-tour-poster.jpg"
-    src="https://autoclip.tv/assets/video/autoclip-v1.6-tour.mp4"
-    className="w-full rounded-xl"
-  />
-</Frame>
+## Comment ça fonctionne
 
-## Le parcours créateur en 4 actes
+1. **Importez n'importe quelle source** — Liens YouTube/Bilibili, file de vidéos locales ou **Replays de live** depuis **6 sources** (capture automatique WebSocket OBS Studio, Twitch, YouTube, Kick, Discord et enregistrements locaux).
+2. **L'IA découpe et clone votre style** — Détection des moments forts, sous-titres multilingues (20 langues + RTL), recadrage sur l'intervenant et la webcam, **36 modèles** (dont 5 effets 3D ONNX locaux et 2 animations GSAP) et **✦ AI Style Cloner + Brand Kit**.
+3. **Publiez partout, en local** — Exportez des MP4 prêts à poster avec miniature, titre et tags, sans abonnement mensuel.
 
-AutoClip unifie toute la chaîne de production de formats courts localement sur votre machine :
+## Accès IA sans friction et natif pour les Agents
 
-1. **Importez n'importe quelle source** — Collez des URL YouTube/Bilibili, placez des vidéos locales en file d'attente par lots, ou connectez **6 sources de replay en direct** (capture automatique via OBS Studio WebSocket, Twitch, YouTube, Kick, Discord et enregistrements locaux).
-2. **L'IA découpe et clone votre style** — Sélection à haut rappel des moments forts, sous-titres multilingues mot à mot (20 langues d'interface + RTL), cadrage actif sur l'intervenant et la webcam (ROI), **36 modèles phares** (dont 5 modèles à profondeur 3D ONNX en local et 2 modèles phares animés GSAP), ainsi que **✦ Cloneur de style IA + Kit de marque** (*Clonez une fois, découpez pour toujours*).
-3. **Dirigez les 20 % finaux (zéro boîte noire)** — Affinez les coupes dans le **Studio 3 volets** (timeline multi-scènes, rognage par glisser-déposer, scission avec `S`, recadrage direct à la souris), générez 3 angles d'ouverture + une **amorce audio des temps forts** à `0:00` dans **Hook Studio**, et vérifiez chaque coupe en contexte sur la **Timeline source**.
-4. **Publiez partout, sans enfermement** — Effectuez le rendu de MP4 prêts à publier avec couvertures IA et publication en un clic, ou **exportez des timelines NLE natives sans perte** directement vers **CapCut / Jianying Pro** (y compris l'écriture directe dans les brouillons locaux en 1 clic), **Premiere Pro / DaVinci Resolve (XML)**, **Final Cut Pro (FCPXML)** et **EDL**.
-
-## IA sans friction et natif pour les agents
-
-- **Démarrez sans clé API :** utilisez **Connexion avec ChatGPT (Bêta)** avec votre abonnement existant, travaillez **100 % hors ligne et gratuitement** avec **Ollama / LM Studio + Whisper / SenseVoice**, ou utilisez votre propre clé API parmi plus de 20 fournisseurs cloud.
-- **Conçu pour les agents IA (MCP et Skills) :** connectez **Claude Code, Cursor, Codex ou OpenCode** en une seule commande (`claude plugin marketplace add zhouxiaoka/autoclip` ou `uvx autoclip-mcp`) et découpez un enregistrement OBS de 3 heures avec un seul prompt en langage naturel — y compris via des **pipelines séparés sans clé API**.
+- **Démarrez sans clé API :** Utilisez **Sign in with ChatGPT (Beta)**, tournez **100 % hors ligne et gratuitement** avec **Ollama / LM Studio + Whisper / SenseVoice**, ou connectez vos clés sur 20+ fournisseurs.
+- **Conçu pour les Agents IA (MCP & Skills) :** Connectez **Claude Code, Cursor, Codex ou OpenCode** en une commande (`uvx autoclip-mcp`) pour découper des heures d'enregistrements OBS en un seul prompt.
 
 ## Explorer la documentation
 
 <CardGroup cols={2}>
   <Card title="Démarrage rapide (2 minutes)" icon="rocket" href="/fr/quickstart">
-    Téléchargez AutoClip, connectez-vous avec ChatGPT ou configurez Ollama/vos clés API, et exportez votre premier clip.
+    Téléchargez AutoClip, connectez ChatGPT ou Ollama/API et exportez votre premier clip.
   </Card>
-  <Card title="Connexion avec ChatGPT et modèles d'IA" icon="key" href="/fr/providers">
-    Connexion par abonnement ChatGPT sans clé API, configuration Ollama 100 % locale et plus de 20 fournisseurs cloud.
+  <Card title="Connexion ChatGPT et modèles IA" icon="key" href="/fr/providers">
+    Connexion sans clé API via ChatGPT, Ollama 100 % local et 20+ fournisseurs cloud.
   </Card>
-  <Card title="Studio Workbench et Hook Studio" icon="sliders" href="/fr/workflows/studio-workbench">
-    Maîtrisez la timeline de bureau à 3 volets, Hook Studio (3 premières secondes) et la vérification sur la Timeline source.
+  <Card title="✦ AI Style Cloner et 36 modèles" icon="wand-magic-sparkles" href="/fr/workflows/style-cloner">
+    Clonez la typographie, la palette et la profondeur 3D d'un Short viral en ~60 s et enregistrez votre Brand Kit.
   </Card>
-  <Card title="Export NLE natif (CapCut / PR / Resolve / FCP)" icon="film" href="/fr/workflows/nle-export">
-    Exportez des timelines sans perte avec sous-titres SRT synchronisés et marqueurs [HOOK] vers vos logiciels de montage pro.
-  </Card>
-  <Card title="✦ Cloneur de style IA et 36 modèles" icon="wand-magic-sparkles" href="/fr/workflows/style-cloner">
-    Clonez la typographie, la palette, l'animation et la profondeur 3D de n'importe quel Short viral en ~60 s et enregistrez votre Kit de marque.
+  <Card title="Replays de live et OBS automatique" icon="video" href="/fr/workflows/live-replays">
+    Connectez OBS Studio, Twitch, YouTube, Kick et Discord pour découper vos temps forts automatiquement.
   </Card>
   <Card title="Agents IA, MCP et Skills" icon="terminal" href="/fr/mcp">
-    Pilotez AutoClip depuis Claude Code, Cursor et Codex avec découpage OBS en 1 prompt et 5 recettes intégrées.
+    Pilotez AutoClip depuis Claude Code, Cursor et Codex avec 5 recettes intégrées.
+  </Card>
+  <Card title="Docker et auto-hébergement" icon="server" href="/fr/docker">
+    Déployez AutoClip sur un serveur Linux ou un NAS.
   </Card>
 </CardGroup>

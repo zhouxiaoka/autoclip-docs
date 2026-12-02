@@ -1,35 +1,22 @@
 ---
 title: "产品介绍"
-description: "AutoClip — 开源、本地优先的 AI 视频创作工作站：从数小时原片到爆款成片，或一键无损直通剪映 / PR / 达芬奇。"
+description: "AutoClip — 开源、本地优先的 AI 视频切片工具：一个链接或本地长视频，全自动产出带字幕、封面与发布文案的爆款成片。"
 ---
 
 # 欢迎使用 AutoClip
 
-**AutoClip** 是一款**开源、本地优先的 AI 视频创作工作站**——不只是免费开源的 OpusClip 替代品，更绝不把你锁死在黑盒模板里。丢入播客、访谈、网课、视频链接或数小时直播回放：AutoClip 先帮你自动干完最枯燥的 **80% 粗活**（挑高光、对字幕、追人像、克隆爆款风格），再把 **最后 20% 掌控权完全交还给你**——在三栏精剪台微调切点、用 **Hook Studio** 打磨黄金前 3 秒、一键出片发布，或者**无损导出工程文件直通剪映、CapCut、Premiere Pro、达芬奇与 Final Cut Pro**。
+**AutoClip** 是一款**开源、本地优先的 AI 视频切片工具**——粘贴视频链接、导入批量本地长视频，或直连直播回放，即可在本机自动完成高光挑片、词级多语字幕、智能构图、AI 封面与整套发布包制作，无月费、不锁死。
 
-<Frame caption="AutoClip v1.6.6 全景演示 — 三栏精剪工作台、Hook Studio 黄金前 3 秒、原生 NLE 工程导出与 MCP Agent 一句话出片">
-  <video
-    controls
-    playsInline
-    poster="/images/v1.6/autoclip-v1.6-tour-poster.jpg"
-    src="https://autoclip.tv/assets/video/autoclip-v1.6-tour.mp4"
-    className="w-full rounded-xl"
-  />
-</Frame>
-
-## 四幕创作闭环
-
-AutoClip 在你的本机完整打通短视频全链路：
+## 核心工作流
 
 1. **任何素材，零门槛进来** — 粘贴 B 站 / YouTube 链接、多视频独立批量队列，或接入 **6 大直播回放渠道**（OBS Studio WebSocket 下播自动剪、Twitch、YouTube、Kick、Discord 与本地录像）。
-2. **AI 替你干完 80% 粗活，且不千篇一律** — 高召回挑高光、词级精准多语字幕（20 语界面 + RTL）、说话人与主播摄像头智能追踪、**36 套旗舰模板**（含 5 套本地 ONNX 3D 穿人景深模板与 2 套 GSAP 动效标杆）以及 **✦ AI 克隆风格 + Brand Kit 品牌色记忆**（*克隆一次，永远复用*）。
-3. **拒绝黑盒，把最后 20% 掌控权还给创作者** — 在 **三栏 Studio 精剪工作台** 拖剪时间轴、`S` 键分割、画面直拖取景；在 **Hook Studio（开场 · 黄金前 3 秒）** 一键生成 3 角度开场大字并批量做 A/B 版本，独立开关把高能原声前置到 `0:00` 冷开场；在项目结果页展开 **原片时间线** 纵览上下文、避免重复选材。
-4. **随你交付，绝不锁死** — 追求效率可直接渲染成片、AI 生成封面并一键发布多平台；追求极致精修可直接 **无损导出原生剪辑工程**——一键直写本机 **剪映专业版 / CapCut 草稿目录**，或导出 **Premiere Pro / DaVinci Resolve（XML）**、**Final Cut Pro（FCPXML）** 与 **EDL**。
+2. **AI 挑片 & 克隆爆款风格** — 高召回挑高光、词级精准多语字幕（20 语界面 + RTL）、说话人与主播摄像头智能追踪、**36 套旗舰模板**（含 5 套本地 ONNX 3D 穿人景深模板与 2 套 GSAP 动效标杆）以及 **✦ AI 克隆风格 + Brand Kit 品牌色记忆**。
+3. **本机出片，一键发布** — 直接渲染成片、AI 生成封面与按平台规则写好的发布文案，支持多平台一键发布，大视频不上传云端。
 
 ## 两大差异化底座
 
 - **零门槛 AI 接入，本地隐私可控：** 支持 **Sign in with ChatGPT（Beta）** 免 API Key 一键登录；也支持 **Ollama / LM Studio + Whisper / SenseVoice 100% 离线免费跑**；同时自由兼容 20+ 云端模型商与自定义网关。
-- **为 AI Agent 时代原生打造（MCP & Skills）：** 一行命令接入 **Claude Code / Cursor / Codex / OpenCode**（官方插件市场一键装 + **零 API Key 拆步出片**），用一句话就能让 Agent 扫描昨晚 3 小时 OBS 录屏并导出 5 条竖屏爆款。
+- **为 AI Agent 时代原生打造（MCP & Skills）：** 一行命令接入 **Claude Code / Cursor / Codex / OpenCode**（官方插件市场一键装 + **零 API Key 拆步出片**），一句话即可让 Agent 扫描 3 小时 OBS 录屏并导出 5 条竖屏爆款。
 
 ## 快速导航
 
@@ -40,16 +27,16 @@ AutoClip 在你的本机完整打通短视频全链路：
   <Card title="AI 接入：ChatGPT 登录 / 本地 / 云端" icon="key" href="/cn/providers">
     免 API Key 的 ChatGPT 订阅登录、100% 离线 Ollama 配置与 20+ 云端模型指南。
   </Card>
-  <Card title="三栏精剪工作台 & 黄金前 3 秒" icon="sliders" href="/cn/workflows/studio-workbench">
-    玩转三栏时间轴、Hook Studio 3 角度开场大字 + 0:00 原声冷开场与原片时间线。
-  </Card>
-  <Card title="无损导出剪映 / PR / 达芬奇 / FCPX" icon="film" href="/cn/workflows/nle-export">
-    一键直写本机剪映/CapCut 草稿，或导出带同步字幕与 [HOOK] 标记的 XML/FCPXML/EDL。
-  </Card>
   <Card title="✦ AI 克隆风格 & 36 套旗舰模板" icon="wand-magic-sparkles" href="/cn/workflows/style-cloner">
     60 秒复刻任意爆款风格、3 秒自有素材实拍预览、保存 Brand Kit 与 .zip 模板包。
   </Card>
+  <Card title="直播回放 & OBS 下播自动剪" icon="video" href="/cn/workflows/live-replays">
+    直连 OBS Studio、Twitch、YouTube、Kick 与 Discord，下播自动切片高光。
+  </Card>
   <Card title="AI Agent、MCP 与 Skill 生态" icon="terminal" href="/cn/mcp">
     Claude Code / Cursor / Codex 一键接入、零 API Key 拆步出片与 5 套内置配方。
+  </Card>
+  <Card title="Docker 私有部署" icon="server" href="/cn/docker">
+    在 Linux 服务器、Intel Mac 或家用 NAS 上自托管 AutoClip Web 服务。
   </Card>
 </CardGroup>
