@@ -1,70 +1,65 @@
 ---
-title: "AI 연결: ChatGPT 로그인, 로컬 및 클라우드"
-description: "API 키 없이 Sign in with ChatGPT로 몇 초 만에 시작하거나, Ollama로 100% 오프라인 실행하거나, 20개 이상의 클라우드 프로바이더 키를 연결하세요."
+title: "AI 프로바이더 및 로컬 모델"
+description: "클라우드 LLM 프로바이더(OpenAI, Gemini, DeepSeek, MiniMax, DashScope, APIMart)를 연결하거나 로컬 Ollama로 100% 오프라인 실행하는 방법을 안내합니다."
 ---
 
-# AI 모델 및 프로바이더
+AutoClip은 **하이라이트 분석**, **시각 이해(스타일 클로너 및 커버)**, **음성 인식(ASR)**, **메타데이터 생성**을 분리하여 설계되어, 특정 벤더에 종속되지 않고 클라우드 API와 로컬 모델을 자유롭게 조합할 수 있습니다.
 
-AutoClip은 하이라이트 분석, 시각 이해(스타일 클로너, 게임플레이 하이라이트, 커버) 및 음성 인식을 벤더 종속 없이 구동할 수 있는 **세 가지 간편한 방법**을 제공합니다.
-
-## 옵션 1: Sign in with ChatGPT (Beta — API 키 불필요)
-
-기존 ChatGPT 구독이 있으신가요? OpenAI Developer API 계정을 만들거나 선불 크레딧을 충전할 필요 없이 **Settings → Providers & models → Popular → ChatGPT Subscription (Beta)**에서 바로 연결할 수 있습니다.
-
-<Frame caption="AutoClip 설정의 Sign in with ChatGPT (Beta) — API 키 설정 불필요">
-  <img src="/images/v1.6/siwc-chatgpt-en.jpg" alt="AutoClip 설정에서 Sign in with ChatGPT 사용 화면" />
+<Frame caption="Settings → AI Models — 클라우드 프로바이더, 커스텀 게이트웨이 또는 로컬 Ollama 설정">
+  <img src="/images/feature-models.png" alt="AutoClip AI 프로바이더 및 모델 설정" />
 </Frame>
 
-- **OS 암호화 토큰 저장:** OAuth 토큰은 평문 설정 파일이 아닌 **macOS Keychain** 또는 **Windows DPAPI**(`v1.6.6+`부터 Windows DPAPI를 직접 사용하여 2,560바이트 Credential Manager 크기 제한을 영구적으로 해결)에만 엄격하게 저장됩니다.
-- **자동 비전 기능 탐색:** 로그인된 세션이 비전 입력을 지원하는지 AutoClip이 자동으로 확인하며, 지원하지 않는 경우에도 안전하게 폴백 처리합니다.
-- **원클릭 연결 해제:** Settings에서 언제든지 로그아웃하면 로컬 자격 증명이 즉시 삭제됩니다.
+## 지원되는 클라우드 프로바이더
 
-## 옵션 2: Ollama / LM Studio로 100% 로컬 및 무료 실행
+| 프로바이더 | Base URL / 호환성 | 권장 모델 | 최적 용도 |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | 공식 OpenAI API (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | 균형 잡힌 영어/다국어 하이라이트 점수화 및 비전 작업 |
+| **Google Gemini** | Google AI Studio / Gemini API | `gemini-2.5-flash` | 멀티모달 영상 + 비전 이해(스타일 클로너, 커버), 넉넉한 무료 티어 |
+| **DeepSeek** | 공식 DeepSeek API | `deepseek-chat` / `deepseek-flash` | 저비용, 고정밀 텍스트 하이라이트 분석 |
+| **MiniMax (일반 및 Token Plan)** | OpenAI 호환: `https://api.minimaxi.com/v1` (중국) 또는 `https://api.minimax.io/v1` (글로벌) | `MiniMax-M3.1-Flash` | OpenAI 호환 `/v1` 엔드포인트를 통한 빠르고 경제적인 클리핑 |
+| **Alibaba Bailian (DashScope / Qwen)** | DashScope / OpenAI 호환 모드 | `qwen-plus`, `qwen3.8-flash` | 빠른 중국어, 영어 및 이중 언어 팟캐스트 클리핑 |
+| **APIMart / OpenRouter / 커스텀 릴레이** | 모든 OpenAI 호환 `/v1` 게이트웨이 | 모든 OpenAI 호환 채팅/비전 모델 | 단일 키로 다양한 업스트림 모델 접근 |
 
-모든 프레임, 스크립트, 프롬프트를 **API 비용 $0**으로 완전히 오프라인 상태에서 유지하세요:
+<Note>
+  **MiniMax Token Plan 엔드포인트:** MiniMax Token Plan 또는 일반 API 키를 사용할 때는 Base URL이 OpenAI 호환 `/v1` 엔드포인트(중국 본토는 `https://api.minimaxi.com/v1`, 해외는 `https://api.minimax.io/v1`)를 가리키는지 확인하고 `MiniMax-M3.1-Flash`(또는 구독한 모델 ID)를 선택하세요.
+</Note>
+
+## Ollama로 100% 로컬 실행하기
+
+[Ollama](https://ollama.com/)(또는 LM Studio)를 사용하면 토큰 비용 없이 완전히 오프라인 환경에서 AutoClip을 실행할 수 있습니다:
 
 <Steps>
-  <Step title="Ollama 설치 및 권장 모델 다운로드">
+  <Step title="Ollama 시작 및 모델 다운로드">
+    Ollama를 설치하고 보유한 RAM/VRAM 사양에 맞는 권장 모델을 다운로드합니다:
+
     ```bash
-    ollama pull qwen3:8b
-    # 또는 비전 / 게임플레이 하이라이트 분석용:
-    ollama pull qwen2.5vl:7b
+    ollama pull qwen2.5:7b
+    # 또는 16 GB+ 환경에서 더 뛰어난 추론/다국어 품질을 원할 경우:
+    ollama pull qwen3.5:9b
     ```
   </Step>
-  <Step title="AutoClip 설정에서 Ollama 활성화">
-    **Settings → Providers & models → Local**을 열고 **Ollama** (`http://127.0.0.1:11434`)를 선택한 뒤 모델을 고르고 **Test & Enable**을 클릭하세요.
+  <Step title="AutoClip 설정에서 Ollama 선택">
+    **Settings → AI Models**를 열고 **Ollama**(기본 엔드포인트 `http://localhost:11434/v1`)를 선택한 뒤, 다운로드한 모델을 고르고 **Test & Enable**을 클릭합니다.
+  </Step>
+  <Step title="Qwen3 하이브리드 추론 자동 처리">
+    **Qwen3 / Qwen3.5** 같은 하이브리드 추론 모델은 JSON 하이라이트 추출 속도를 늦추는 긴 `<think>` 체인을 출력할 수 있습니다. AutoClip은 Ollama 검증 및 구조화된 클리핑 호출 시 자동으로 `think: false`를 전송하여 로컬 실행을 빠르고 일관되게 유지합니다.
   </Step>
 </Steps>
 
-<Tip>
-**자동 `qwen3` / `qwen3.5` 추론(thinking) 처리:** AutoClip은 자동으로 `reasoning_effort: "none"`을 전달하고(구형 서버의 경우 HTTP 400 폴백을 우아하게 처리), 닫히지 않은 `<think>` 블록을 제거하여 구조화된 하이라이트 JSON이 멈추거나 깨지지 않도록 보장합니다.
-</Tip>
+## 로컬 vs 클라우드 선택 가이드
 
-## 옵션 3: 클라우드 API 키 직접 연결 (20개 이상 프로바이더)
-
-**하이라이트 분석**, **시각 이해(스타일 클로너 및 게임플레이)**, **음성 인식(ASR)**, **AI 커버** 슬롯을 각각 원하는 프로바이더로 자유롭게 조합할 수 있습니다:
-
-| 프로바이더 | 권장 모델 | 최적 용도 |
+| 기준 | 클라우드 API (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 100% 로컬 (Ollama + 로컬 Whisper/SenseVoice) |
 | :--- | :--- | :--- |
-| **Google Gemini** | `gemini-2.5-flash` | 네이티브 REST 연동, 멀티모달 비전 및 스타일 클로너, 넉넉한 무료 티어 |
-| **OpenAI** | `gpt-4.1-mini`, `gpt-4o`, `gpt-image-2.5-flare` | 균형 잡힌 다국어 하이라이트 점수화, 훅 및 AI 커버 생성 |
-| **DeepSeek** | `deepseek-chat`, `DeepSeek Flash` (vision) | 초저비용 장문 스크립트 분석 및 중국어/영어 팟캐스트 |
-| **Alibaba Cloud Bailian (DashScope)** | `qwen-plus`, `qwen-vl-max`, `qwen-image` | 고속 중국어/이중 언어 팟캐스트 + 클라우드 ASR 받아쓰기 |
-| **OpenRouter / SiliconFlow / CometAPI / Novita AI / PoYo AI** | 멀티 모델 라우팅 | 단일 키로 Claude, GPT, Gemini, Qwen, MiniMax, Zhipu GLM 모두 연결 |
+| **필요 하드웨어** | 일반 노트북 (8 GB RAM) | 16 GB+ RAM (Apple Silicon 또는 NVIDIA GPU 권장) |
+| **속도 (1시간 영상 기준)** | 빠름 (LLM 분석 보통 20–60초) | 로컬 GPU/통합 메모리 성능에 따라 다름 |
+| **비용** | 종량제 (영상 1시간당 보통 \$0.02–\$0.05 수준, 무료 티어 제공) | 추가 비용 \$0 |
+| **프라이버시** | 선택한 프로바이더로 자막 텍스트(및 비전용 선택 프레임)만 전송 | 100% 망 분리(Air-gapped) — 컴퓨터 밖으로 어떤 데이터도 나가지 않음 |
+| **추천 사용 사례** | 일상적인 크리에이터, 다국어 팟캐스트, AI 스타일 클로너 | 보안이 중요한 기업 영상, 오프라인 환경, 무비용 대량 작업 |
 
-### 커스텀 OpenAI 호환 게이트웨이 및 고급 제어
+## 고급 요청 옵션 (Advanced Request Options)
 
-자체 호스팅 vLLM, LiteLLM 또는 엔터프라이즈 게이트웨이의 경우 **Add Custom Provider**를 열어 다음을 구성할 수 있습니다:
-- **커스텀 Base URL 및 모델 ID**
-- **커스텀 HTTP 헤더** (안전하게 저장되며, 공개 설정 내보내기 시 헤더 값은 마스킹 처리됨)
-- **`reasoning_effort` 및 추가 프로바이더 JSON 파라미터** (모델 목록 조회, 연결 테스트, 텍스트 분석 및 비전 호출 전반에 일관되게 적용)
-- **클라우드 동적 프로바이더 카탈로그 (`v2`)**: 새로운 프로바이더 프리셋과 엔드포인트 변경 사항이 데스크톱 앱 업데이트를 기다리지 않고 동적으로 반영됩니다.
+사내 프록시나 커스텀 OpenAI 호환 게이트웨이를 통해 연결하는 경우, 프로바이더 카드의 **Advanced Request Options**를 펼쳐 다음 항목을 설정할 수 있습니다:
 
-## 로컬 vs. 클라우드 선택 가이드
-
-| 기준 | Sign in with ChatGPT / 클라우드 API | 100% 로컬 (Ollama + Whisper) |
-| :--- | :--- | :--- |
-| **설정 시간** | 30초 | 3–5분 (모델 다운로드) |
-| **긴 영상 속도 (1–3시간)** | 가장 빠름 (분석 10–30초) | 로컬 GPU/Apple Silicon 성능에 따라 다름 |
-| **프라이버시** | 선택한 프로바이더로 스크립트/프레임만 전송; 원본 영상은 로컬 유지 | 100% 망 분리(Air-gapped)로 내 컴퓨터에서만 실행 |
-| **비용** | 기존 구독 또는 영상당 약 $0.01–$0.05 | 영구 무료 ($0) |
+- 커스텀 HTTP 헤더 (게이트웨이 인증 또는 라우팅 태그용)
+- 추론 지원 모델용 `reasoning_effort` 재정의
+- 업스트림 엔드포인트로 직접 전달되는 추가 JSON 본문 파라미터

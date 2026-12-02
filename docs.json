@@ -44,12 +44,6 @@
             ]
           },
           {
-            "group": "AI Access & Models",
-            "pages": [
-              "en/providers"
-            ]
-          },
-          {
             "group": "Core Workflows",
             "pages": [
               "en/workflows/podcast",
@@ -59,14 +53,15 @@
             ]
           },
           {
-            "group": "AI Agents & Automation",
+            "group": "AI Models & Providers",
             "pages": [
-              "en/mcp"
+              "en/providers"
             ]
           },
           {
-            "group": "Self-Hosting & Support",
+            "group": "Developers & Support",
             "pages": [
+              "en/mcp",
               "en/docker",
               "en/faq"
             ]
@@ -85,12 +80,6 @@
             ]
           },
           {
-            "group": "AI 接入与模型",
-            "pages": [
-              "cn/providers"
-            ]
-          },
-          {
             "group": "核心场景教程",
             "pages": [
               "cn/workflows/podcast",
@@ -100,14 +89,15 @@
             ]
           },
           {
-            "group": "AI Agent 与自动化",
+            "group": "模型与算力",
             "pages": [
-              "cn/mcp"
+              "cn/providers"
             ]
           },
           {
-            "group": "私有部署与常见问题",
+            "group": "开发者与常见问题",
             "pages": [
+              "cn/mcp",
               "cn/docker",
               "cn/faq"
             ]
@@ -126,12 +116,6 @@
             ]
           },
           {
-            "group": "AIモデル・接続",
-            "pages": [
-              "ja/providers"
-            ]
-          },
-          {
             "group": "主要ワークフロー",
             "pages": [
               "ja/workflows/podcast",
@@ -141,14 +125,15 @@
             ]
           },
           {
-            "group": "AIエージェント・MCP",
+            "group": "AIモデル・プロバイダー",
             "pages": [
-              "ja/mcp"
+              "ja/providers"
             ]
           },
           {
-            "group": "セルフホスト・FAQ",
+            "group": "開発者・FAQ",
             "pages": [
+              "ja/mcp",
               "ja/docker",
               "ja/faq"
             ]
@@ -167,12 +152,6 @@
             ]
           },
           {
-            "group": "AI 연결 및 모델",
-            "pages": [
-              "ko/providers"
-            ]
-          },
-          {
             "group": "핵심 워크플로우",
             "pages": [
               "ko/workflows/podcast",
@@ -182,14 +161,15 @@
             ]
           },
           {
-            "group": "AI 에이전트 및 MCP",
+            "group": "AI 모델 및 공급자",
             "pages": [
-              "ko/mcp"
+              "ko/providers"
             ]
           },
           {
-            "group": "셀프 호스팅 및 FAQ",
+            "group": "개발자 및 FAQ",
             "pages": [
+              "ko/mcp",
               "ko/docker",
               "ko/faq"
             ]
@@ -208,12 +188,6 @@
             ]
           },
           {
-            "group": "Acceso y modelos IA",
-            "pages": [
-              "es/providers"
-            ]
-          },
-          {
             "group": "Flujos de trabajo",
             "pages": [
               "es/workflows/podcast",
@@ -223,14 +197,15 @@
             ]
           },
           {
-            "group": "Agentes IA y MCP",
+            "group": "Modelos y proveedores IA",
             "pages": [
-              "es/mcp"
+              "es/providers"
             ]
           },
           {
-            "group": "Autoalojamiento y FAQ",
+            "group": "Desarrolladores y FAQ",
             "pages": [
+              "es/mcp",
               "es/docker",
               "es/faq"
             ]
@@ -249,12 +224,6 @@
             ]
           },
           {
-            "group": "Acesso e modelos IA",
-            "pages": [
-              "pt/providers"
-            ]
-          },
-          {
             "group": "Fluxos de trabalho",
             "pages": [
               "pt/workflows/podcast",
@@ -264,14 +233,15 @@
             ]
           },
           {
-            "group": "Agentes IA e MCP",
+            "group": "Modelos e provedores IA",
             "pages": [
-              "pt/mcp"
+              "pt/providers"
             ]
           },
           {
-            "group": "Auto-hospedagem e FAQ",
+            "group": "Desenvolvedores e FAQ",
             "pages": [
+              "pt/mcp",
               "pt/docker",
               "pt/faq"
             ]
@@ -290,12 +260,6 @@
             ]
           },
           {
-            "group": "Accès et modèles IA",
-            "pages": [
-              "fr/providers"
-            ]
-          },
-          {
             "group": "Flux de travail",
             "pages": [
               "fr/workflows/podcast",
@@ -305,14 +269,15 @@
             ]
           },
           {
-            "group": "Agents IA et MCP",
+            "group": "Modèles et fournisseurs IA",
             "pages": [
-              "fr/mcp"
+              "fr/providers"
             ]
           },
           {
-            "group": "Auto-hébergement et FAQ",
+            "group": "Développeurs et FAQ",
             "pages": [
+              "fr/mcp",
               "fr/docker",
               "fr/faq"
             ]
@@ -331,12 +296,6 @@
             ]
           },
           {
-            "group": "Доступ и ИИ-модели",
-            "pages": [
-              "ru/providers"
-            ]
-          },
-          {
             "group": "Основные сценарии",
             "pages": [
               "ru/workflows/podcast",
@@ -346,14 +305,15 @@
             ]
           },
           {
-            "group": "ИИ-агенты и MCP",
+            "group": "ИИ-модели и провайдеры",
             "pages": [
-              "ru/mcp"
+              "ru/providers"
             ]
           },
           {
-            "group": "Развертывание и FAQ",
+            "group": "Разработчикам и FAQ",
             "pages": [
+              "ru/mcp",
               "ru/docker",
               "ru/faq"
             ]
@@ -394,70 +354,6 @@
     {
       "source": "/installation/windows",
       "destination": "/en/installation"
-    },
-    {
-      "source": "/en/workflows/studio-workbench",
-      "destination": "/en/introduction"
-    },
-    {
-      "source": "/en/workflows/nle-export",
-      "destination": "/en/introduction"
-    },
-    {
-      "source": "/cn/workflows/studio-workbench",
-      "destination": "/cn/introduction"
-    },
-    {
-      "source": "/cn/workflows/nle-export",
-      "destination": "/cn/introduction"
-    },
-    {
-      "source": "/ja/workflows/studio-workbench",
-      "destination": "/ja/introduction"
-    },
-    {
-      "source": "/ja/workflows/nle-export",
-      "destination": "/ja/introduction"
-    },
-    {
-      "source": "/ko/workflows/studio-workbench",
-      "destination": "/ko/introduction"
-    },
-    {
-      "source": "/ko/workflows/nle-export",
-      "destination": "/ko/introduction"
-    },
-    {
-      "source": "/es/workflows/studio-workbench",
-      "destination": "/es/introduction"
-    },
-    {
-      "source": "/es/workflows/nle-export",
-      "destination": "/es/introduction"
-    },
-    {
-      "source": "/pt/workflows/studio-workbench",
-      "destination": "/pt/introduction"
-    },
-    {
-      "source": "/pt/workflows/nle-export",
-      "destination": "/pt/introduction"
-    },
-    {
-      "source": "/fr/workflows/studio-workbench",
-      "destination": "/fr/introduction"
-    },
-    {
-      "source": "/fr/workflows/nle-export",
-      "destination": "/fr/introduction"
-    },
-    {
-      "source": "/ru/workflows/studio-workbench",
-      "destination": "/ru/introduction"
-    },
-    {
-      "source": "/ru/workflows/nle-export",
-      "destination": "/ru/introduction"
     }
   ]
 }

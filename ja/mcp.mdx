@@ -1,93 +1,108 @@
 ---
-title: "AI エージェント、MCP ＆ Skills"
-description: "コマンド 1つで Claude Code、Cursor、Codex、OpenCode を AutoClip に接続し、1回のプロンプトで OBS 録画をスキャンして 5本のバズるショート動画を書き出します。"
+title: "CLI ＆ MCP サーバー"
+description: "autoclip-mcp を通じて、ターミナルや AI エージェント（Claude Desktop、Claude Code、Cursor、Antigravity）から動画クリッピングを自動化します。"
 ---
 
-# AI エージェント、MCP ＆ Skills
+**Claude Desktop**、**Claude Code**、**Cursor**、**Windsurf**、**Antigravity** を自律型のショート動画エディターに変えましょう。AutoClip の CLI および MCP サーバーは、デスクトップアプリとまったく同じローカルファーストのレンダリングエンジン、テンプレート、AI プロバイダー設定を再利用します。サブスクリプション不要で、100% ローカルでレンダリングされます。
 
-AutoClip は単なるデスクトップ GUI ではありません。**エージェントネイティブなローカル動画エンジン**です。公式 MCP サーバー（`autoclip-mcp`）と Agent Skills を通じて **Claude Code、Cursor、Codex、OpenCode** を接続すれば、数時間に及ぶ複雑な動画編集ワークフローを自然言語の 1プロンプトで完結させることができます。
-
-<Frame caption="Claude Code で autoclip-mcp を使い 1プロンプトで OBS 配信を切り抜く様子（API キー不要）">
-  <img src="/images/v1.6/mcp-agent-terminal.jpg" alt="autoclip-mcp 経由で OBS 配信を切り抜く Claude Code" />
+<Frame caption="AutoClip CLI ＆ MCP サーバー — ターミナルや AI コーディングエージェントからクリッピングパイプラインを実行">
+  <img src="/images/feature-cli.png" alt="AutoClip CLI および MCP サーバー" />
 </Frame>
 
-## ワンコマンド設定（プラグインマーケットプレイス ＆ `uvx`）
+## インストール
+
+**動作要件:** Python 3.10 以上（3.11 推奨）および `PATH` 上で利用可能な `ffmpeg`。
 
 <Tabs>
-  <Tab title="Claude Code（推奨）">
-    公式リポジトリマーケットプレイス経由で、`autoclip` および `template-cloner` スキルと `autoclip-mcp` サーバーをまとめてインストールします。
+  <Tab title="pip（標準）">
     ```bash
-    /plugin marketplace add zhouxiaoka/autoclip
-    # 続けて "autoclip" プラグインをインストールしてください
+    pip install autoclip-mcp
+    autoclip --version
     ```
-    または MCP サーバーを単体で追加します：
+  </Tab>
+  <Tab title="uvx（インストール不要）">
+    ```bash
+    uvx autoclip-mcp --help
+    ```
+  </Tab>
+  <Tab title="Claude Code 1行コマンド">
     ```bash
     claude mcp add autoclip -- uvx autoclip-mcp
     ```
   </Tab>
-  <Tab title="OpenAI Codex">
-    ```bash
-    codex plugin marketplace add zhouxiaoka/autoclip
-    codex plugin add autoclip@autoclip
-    ```
-    <Note>同梱マニフェストで `startup_timeout_sec: 120` が設定されているため、初回の `uvx` インストール時にタイムアウトすることはありません。</Note>
-  </Tab>
-  <Tab title="Cursor">
-    1. `.cursor/mcp.json` に `autoclip` を追加します：
-    ```json
-    {
-      "mcpServers": {
-        "autoclip": {
-          "command": "uvx",
-          "args": ["autoclip-mcp"]
-        }
-      }
-    }
-    ```
-    2. リポジトリにある専用の Cursor ルール `.cursor/rules/autoclip.mdc` を含めておくと、Cursor が適切なレシピ、縦型レイアウト、API キー不要ワークフローを自動で選択するようになります。
-  </Tab>
-  <Tab title="スタンドアロン CLI / PyPI">
-    ```bash
-    # uvx で直接実行（グローバルインストール不要）
-    uvx autoclip-mcp
+  <Tab title="Agent Skill">
+    Claude Code、Cursor、Codex、OpenCode 向けの公式 AutoClip エージェントスキルをインストールします:
 
-    # または PyPI からインストール
-    pip install autoclip-mcp
+    ```bash
+    npx skills add zhouxiaoka/autoclip
     ```
   </Tab>
 </Tabs>
 
-## API キー不要の分割パイプライン（エージェントのサブスクリプションを活用！）
+<Warning>
+  **オフライン `.whl` インストールの注意点:** PyPI ではなくダウンロードした wheel ファイルを直接インストールする場合は、元の PEP 427 ファイル名（例: `autoclip_mcp-1.6.4-py3-none-any.whl`）をそのまま維持してください。`.whl` ファイル名をリネームまたは短縮すると、`pip` が `Invalid wheel filename` エラーでインストールを拒否します。
+</Warning>
 
-すでに Claude Code、Codex、Cursor をお使いですか？AutoClip 用に**別途 LLM の API キーを設定する必要はありません**。
+## クライアント設定（JSON）
 
-1. エージェントが **`prepare_media`**（CLI: `autoclip ingest`）を呼び出します — AutoClip がローカルで動画をダウンロード／読み込みし、字幕の抽出または文字起こしを行って、インデックス化された文字起こしデータをエージェントへ返します。
-2. **エージェント自身**があなたの既存サブスクリプションを使って文字起こしを読み取り、バズる正確なタイムスタンプ、タイトル、フックを選定します。
-3. エージェントが **`render_from_plan`**（CLI: `autoclip render`）を呼び出します — AutoClip があなたのマシン上でローカルに顔フレーミング、字幕焼き込み、FFmpeg／テンプレートレンダリングを実行します。
+**Claude Desktop** (`claude_desktop_config.json`)、**Cursor** (`.cursor/mcp.json`)、または **Antigravity** の MCP 設定に AutoClip を追加します:
 
-<Tip>
-AutoClip Desktop 内ですでに AI プロバイダーを設定している場合、`autoclip-mcp` はその設定を自動で再利用します。`AUTOCLIP_API_KEY` は未設定のままにしておけばよく、未展開のプレースホルダーも安全に無視されます。
-</Tip>
+```json
+{
+  "mcpServers": {
+    "autoclip": {
+      "command": "uvx",
+      "args": ["autoclip-mcp"]
+    }
+  }
+}
+```
 
-## 主な MCP ツール ＆ 5種類の内蔵プロンプトレシピ
+`uvx` ではなく `pip install autoclip-mcp` でグローバルインストールした場合は、`"command"` に直接 `autoclip-mcp` を指定してください:
 
-| ツール | 用途 |
+```json
+{
+  "mcpServers": {
+    "autoclip": {
+      "command": "autoclip-mcp"
+    }
+  }
+}
+```
+
+## 主な MCP ツール
+
+| ツール名 | 用途 |
 | :--- | :--- |
-| `list_recordings` | ローカルフォルダ（例：`~/Movies/OBS`）をスキャンし、最近の OBS／配信録画をファイルサイズ・再生時間・メタデータ付きで検出します |
-| `start_quick_output` | `goal`、`replay_source`、`max_clips`、`start_sec`/`end_sec`、`platform`、`portrait_layout`、`html_template` を指定したエンドツーエンドのクリッピングを実行します |
-| `prepare_media` + `render_from_plan` | ホスト側のコーディングエージェントに直接ハイライト選定を行わせる、API キー不要の分割ワークフローです |
-| `list_styles` | 36種類のビルトイン、ホットアップデート対応、およびカスタムクローンスタイルをすべて返します |
-| `get_job_status` / `get_project_outputs` | レンダリングの進捗をポーリングし、書き出された最終 MP4 パスを取得します |
+| `get_version` | インストールされている AutoClip パッケージのバージョンと実行環境の詳細を返します |
+| `list_styles` | ビルトインのパッケージングテンプレート（`editorial`、`street`、`news`、`cinema`、`classic`）および保存済みのカスタム／クローンスタイル一覧を返します |
+| `start_quick_output` | ローカル動画パスまたは対応 HTTPS URL（YouTube / Bilibili）から非同期のクリッピング＆パッケージングジョブを開始します |
+| `get_quick_output_status` | ジョブの `progress`、`stage`、`eta`、`poll_after_sec` を取得し、完了時には最終的な `video_path`、`cover_path`、`post`、`kit_path` を返します |
+| `cancel_job` | 完了済みのクリップを保持したまま、実行中の FFmpeg レンダリングプロセスを安全に終了します |
 
-### 5種類の内蔵 MCP プロンプトレシピ（`@server.prompt()`）
+### `start_quick_output` ペイロード例
 
-Claude Code や Cursor から直接呼び出すか、自然な日本語で指示するだけで実行できます。
-1. **`obs_gaming_highlights`** — *「昨夜の3時間の OBS 録画をスキャンして、チーム全滅シーンや絶叫リアクションをすべて見つけ、ハイテンション字幕を付けて縦型ショートを5本書き出して。」*
-2. **`podcast_viral_shorts`** — 2時間のインタビューやポッドキャスト URL から、キレのあるバイリンガル字幕付き縦型ショートを生成します。
-3. **`batch_clip_folder`** — ローカル録画が入ったディレクトリ全体を一括処理し、各プラットフォーム向けのクリップへ変換します。
-4. **`zero_key_agent_clip`** — 外部 API キーなしで `prepare_media` → エージェント推論 → `render_from_plan` の分割ワークフローを実行します。
-5. **`clone_and_apply_style`** — バズった参考動画からビジュアルスタイルを抽出し、新しい映像に適用します。
+```json
+{
+  "source": "/absolute/path/podcast.mp4",
+  "srt_path": "/absolute/path/podcast.srt",
+  "platforms": ["tiktok", "youtube_shorts"],
+  "portrait_style": "podcast",
+  "template": "editorial"
+}
+```
 
-## 分離された自動化実行（Isolated Automation Runs）
+対応プラットフォーム ID: `tiktok`, `youtube_shorts`, `instagram_reels`, `youtube_long`, `douyin`, `xiaohongshu`, `bilibili`。
 
-自動テストやバッチパイプラインを実行する際は、`AUTOCLIP_DATA_DIR=/path/to/isolated-data` を設定することで、エージェントの実験データがメインのデスクトップライブラリから完全に分離された状態を保てます。
+## エージェントへのプロンプト例
+
+接続が完了したら、AI エージェントに自然言語で指示を出せます:
+
+- *「`/Users/me/Videos/interview.mp4` を `editorial` テンプレートで TikTok と YouTube Shorts 向けの縦型動画に切り抜いて、出力フォルダを教えて。」*
+- *「利用可能な AutoClip スタイル一覧（`list_styles`）を確認して、クリップ #2 を `street` スタイルで再レンダリングして。」*
+- *「この YouTube インタビュー URL に対して英語焼き込み字幕付きでクリッピングジョブを開始し、`get_quick_output_status` が完了したら報告して。」*
+
+## セキュリティと分離実行
+
+- **ツール引数に API キーは不要:** AutoClip はデスクトップアプリに保存されたプロバイダー設定、または `AUTOCLIP_API_KEY` 環境変数を読み取ります。
+- **データディレクトリの分離:** 自動テストやバッチエージェント処理を実行する際は、`AUTOCLIP_DATA_DIR=/path/to/isolated-data` を設定することで、メインのデスクトップライブラリと分離して実行できます。

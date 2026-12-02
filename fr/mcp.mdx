@@ -1,93 +1,108 @@
 ---
-title: "Agents IA, MCP et Skills"
-description: "Connectez Claude Code, Cursor, Codex ou OpenCode à AutoClip en une seule commande — analysez vos enregistrements OBS et exportez 5 Shorts viraux en un seul prompt."
+title: "CLI et serveur MCP"
+description: "Automatisez le découpage vidéo depuis votre terminal ou vos agents d'IA (Claude Desktop, Claude Code, Cursor, Antigravity) via autoclip-mcp."
 ---
 
-# Agents IA, MCP et Skills
+Transformez **Claude Desktop**, **Claude Code**, **Cursor**, **Windsurf** ou **Antigravity** en un éditeur vidéo court autonome. Le CLI et le serveur MCP d'AutoClip réutilisent exactement le même moteur de rendu local-first, les mêmes modèles et les mêmes paramètres de fournisseurs d'IA que l'application de bureau — zéro abonnement, rendu 100 % local.
 
-AutoClip n'est pas qu'une simple interface de bureau — c'est un **moteur vidéo local natif pour les agents**. Connectez **Claude Code, Cursor, Codex ou OpenCode** via notre serveur MCP officiel (`autoclip-mcp`) et nos Agent Skills pour transformer des workflows vidéo complexes de plusieurs heures en un seul prompt en langage naturel.
-
-<Frame caption="Découpage d'un stream OBS en un seul prompt dans Claude Code grâce à autoclip-mcp (zéro clé API)">
-  <img src="/images/v1.6/mcp-agent-terminal.jpg" alt="Claude Code découpant un stream OBS via autoclip-mcp" />
+<Frame caption="CLI et serveur MCP AutoClip — déclenchez des pipelines de découpage depuis le terminal et les agents de code IA">
+  <img src="/images/feature-cli.png" alt="CLI et serveur MCP AutoClip" />
 </Frame>
 
-## Configuration en 1 commande (places de marché de plugins et `uvx`)
+## Installation
+
+**Prérequis :** Python 3.10+ (3.11 recommandé) et `ffmpeg` disponible dans votre `PATH`.
 
 <Tabs>
-  <Tab title="Claude Code (Recommandé)">
-    Installez à la fois les skills `autoclip` et `template-cloner` ainsi que le serveur `autoclip-mcp` via notre place de marché officielle :
+  <Tab title="pip (Standard)">
     ```bash
-    /plugin marketplace add zhouxiaoka/autoclip
-    # Puis installez le plugin "autoclip"
+    pip install autoclip-mcp
+    autoclip --version
     ```
-    Ou ajoutez le serveur MCP de manière autonome :
+  </Tab>
+  <Tab title="uvx (Sans installation)">
+    ```bash
+    uvx autoclip-mcp --help
+    ```
+  </Tab>
+  <Tab title="Commande en 1 ligne Claude Code">
     ```bash
     claude mcp add autoclip -- uvx autoclip-mcp
     ```
   </Tab>
-  <Tab title="OpenAI Codex">
-    ```bash
-    codex plugin marketplace add zhouxiaoka/autoclip
-    codex plugin add autoclip@autoclip
-    ```
-    <Note>Le manifeste fourni définit `startup_timeout_sec: 120` afin que la première installation via `uvx` n'expire jamais.</Note>
-  </Tab>
-  <Tab title="Cursor">
-    1. Ajoutez `autoclip` à `.cursor/mcp.json` :
-    ```json
-    {
-      "mcpServers": {
-        "autoclip": {
-          "command": "uvx",
-          "args": ["autoclip-mcp"]
-        }
-      }
-    }
-    ```
-    2. Incluez notre règle Cursor prête à l'emploi `.cursor/rules/autoclip.mdc` depuis le dépôt afin que Cursor choisisse automatiquement les bonnes recettes, les mises en page portrait et les workflows sans clé API.
-  </Tab>
-  <Tab title="CLI autonome / PyPI">
-    ```bash
-    # Exécuter directement via uvx (aucune installation globale requise)
-    uvx autoclip-mcp
+  <Tab title="Skill d'agent">
+    Installez le skill officiel AutoClip pour Claude Code, Cursor, Codex ou OpenCode :
 
-    # Ou installer depuis PyPI
-    pip install autoclip-mcp
+    ```bash
+    npx skills add zhouxiaoka/autoclip
     ```
   </Tab>
 </Tabs>
 
-## Pipeline séparé sans clé API (utilisez l'abonnement de votre agent !)
+<Warning>
+  **Remarque sur l'installation `.whl` hors ligne :** si vous installez manuellement un fichier wheel téléchargé au lieu de passer par PyPI, conservez exactement le nom de fichier PEP 427 d'origine (par exemple `autoclip_mcp-1.6.4-py3-none-any.whl`). Renommer ou raccourcir le nom du fichier `.whl` entraînera son rejet par `pip` avec l'erreur `Invalid wheel filename`.
+</Warning>
 
-Vous payez déjà pour Claude Code, Codex ou Cursor ? Vous **n'avez pas besoin de configurer une clé API LLM séparée** pour AutoClip :
+## Configuration client (JSON)
 
-1. Votre agent appelle **`prepare_media`** (CLI : `autoclip ingest`) — AutoClip télécharge ou lit la vidéo localement, extrait ou transcrit les sous-titres et renvoie la transcription indexée à votre agent.
-2. **Votre agent lui-même** lit la transcription à l'aide de votre abonnement existant et sélectionne les codes temporels viraux exacts, les titres et les accroches.
-3. Votre agent appelle **`render_from_plan`** (CLI : `autoclip render`) — AutoClip exécute le recadrage des visages, l'incrustation des sous-titres et le rendu FFmpeg/modèle directement sur votre machine.
+Ajoutez AutoClip à la configuration MCP de **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`.cursor/mcp.json`) ou **Antigravity** :
 
-<Tip>
-Si vous avez déjà configuré un fournisseur d'IA dans AutoClip Desktop, `autoclip-mcp` le réutilise automatiquement — laissez `AUTOCLIP_API_KEY` non définie et les espaces réservés non développés sont ignorés en toute sécurité.
-</Tip>
+```json
+{
+  "mcpServers": {
+    "autoclip": {
+      "command": "uvx",
+      "args": ["autoclip-mcp"]
+    }
+  }
+}
+```
 
-## Principaux outils MCP et 5 recettes de prompts intégrées
+Si vous avez installé globalement avec `pip install autoclip-mcp` au lieu de `uvx`, faites pointer `"command"` directement vers `autoclip-mcp` :
+
+```json
+{
+  "mcpServers": {
+    "autoclip": {
+      "command": "autoclip-mcp"
+    }
+  }
+}
+```
+
+## Principaux outils MCP
 
 | Outil | Rôle |
 | :--- | :--- |
-| `list_recordings` | Analyse les dossiers locaux (par ex. `~/Movies/OBS`) pour repérer les enregistrements OBS/de stream récents avec taille, durée et métadonnées |
-| `start_quick_output` | Découpage de bout en bout avec `goal`, `replay_source`, `max_clips`, `start_sec`/`end_sec`, `platform`, `portrait_layout` et `html_template` |
-| `prepare_media` + `render_from_plan` | Workflow séparé sans clé API laissant l'agent de code hôte sélectionner directement les moments forts |
-| `list_styles` | Renvoie les 36 styles intégrés, mis à jour à chaud et clonés personnalisés |
-| `get_job_status` / `get_project_outputs` | Interroge l'avancement du rendu et récupère les chemins des fichiers MP4 finaux exportés |
+| `get_version` | Renvoie la version du paquet AutoClip installée ainsi que les détails de l'environnement d'exécution |
+| `list_styles` | Liste tous les modèles d'habillage intégrés (`editorial`, `street`, `news`, `cinema`, `classic`) ainsi que les styles personnalisés ou clonés enregistrés |
+| `start_quick_output` | Lance une tâche asynchrone de découpage et d'habillage à partir d'un chemin vidéo local ou d'une URL HTTPS prise en charge (YouTube / Bilibili) |
+| `get_quick_output_status` | Interroge `progress`, `stage`, `eta` et `poll_after_sec` de la tâche, puis renvoie `video_path`, `cover_path`, `post` et `kit_path` une fois terminée |
+| `cancel_job` | Interrompt proprement les processus de rendu FFmpeg actifs tout en conservant les clips déjà terminés |
 
-### 5 recettes de prompts MCP intégrées (`@server.prompt()`)
+### Exemple de charge utile `start_quick_output`
 
-Invoquez-les directement dans Claude Code / Cursor ou décrivez votre besoin en français courant :
-1. **`obs_gaming_highlights`** — *« Analyse l'enregistrement OBS de 3 heures d'hier soir, trouve chaque élimination d'équipe et chaque cri de réaction, ajoute des sous-titres dynamiques et exporte 5 Shorts verticaux. »*
-2. **`podcast_viral_shorts`** — Transforme une URL d'interview ou de podcast de 2 heures en Shorts verticaux percutants avec sous-titres bilingues.
-3. **`batch_clip_folder`** — Traite tout un dossier d'enregistrements locaux en clips adaptés à chaque plateforme.
-4. **`zero_key_agent_clip`** — Exécute le workflow séparé `prepare_media` → raisonnement de l'agent → `render_from_plan` sans aucune clé API externe.
-5. **`clone_and_apply_style`** — Extrait le style visuel d'une vidéo de référence virale et l'applique à de nouveaux rushs.
+```json
+{
+  "source": "/absolute/path/podcast.mp4",
+  "srt_path": "/absolute/path/podcast.srt",
+  "platforms": ["tiktok", "youtube_shorts"],
+  "portrait_style": "podcast",
+  "template": "editorial"
+}
+```
 
-## Exécutions d'automatisation isolées
+Identifiants de plateformes pris en charge : `tiktok`, `youtube_shorts`, `instagram_reels`, `youtube_long`, `douyin`, `xiaohongshu`, `bilibili`.
 
-Définissez `AUTOCLIP_DATA_DIR=/path/to/isolated-data` lorsque vous lancez des tests automatisés ou des pipelines par lots afin que les expérimentations de l'agent restent totalement séparées de votre bibliothèque de bureau principale.
+## Exemples de prompts pour agent
+
+Une fois connecté, sollicitez votre agent d'IA en langage naturel :
+
+- *« Découpe `/Users/me/Videos/interview.mp4` en formats verticaux TikTok et YouTube Shorts avec le modèle `editorial` et donne-moi le dossier de sortie. »*
+- *« Liste tous les styles AutoClip disponibles (`list_styles`), puis relance le rendu du clip n° 2 avec le style `street`. »*
+- *« Démarre une tâche de découpage sur cette URL d'interview YouTube avec sous-titres anglais incrustés et préviens-moi quand `get_quick_output_status` a terminé. »*
+
+## Sécurité et exécutions isolées
+
+- **Aucune clé API dans les arguments d'outils :** AutoClip lit la configuration de fournisseur enregistrée dans l'application de bureau ou la variable d'environnement `AUTOCLIP_API_KEY`.
+- **Répertoire de données isolé :** définissez `AUTOCLIP_DATA_DIR=/path/to/isolated-data` lorsque vous exécutez des tests automatisés ou des workflows d'agent par lots afin de les séparer de votre bibliothèque de bureau principale.

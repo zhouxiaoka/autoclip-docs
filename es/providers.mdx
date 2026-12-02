@@ -1,70 +1,65 @@
 ---
-title: "Acceso a IA: inicio de sesión con ChatGPT, modelos locales y nube"
-description: "Empieza en segundos con Sign in with ChatGPT (sin clave de API), ejecuta 100 % sin conexión con Ollama o usa tu propia clave en más de 20 proveedores en la nube."
+title: "Proveedores de IA y modelos locales"
+description: "Conecta proveedores LLM en la nube (OpenAI, Gemini, DeepSeek, MiniMax, DashScope, APIMart) o ejecuta 100 % sin conexión con Ollama local."
 ---
 
-# Modelos y proveedores de IA
+AutoClip separa el **análisis de momentos destacados**, la **comprensión visual (Style Cloner y portadas)**, el **reconocimiento de voz (ASR)** y la **generación de metadatos** para que puedas combinar APIs en la nube y modelos locales sin atarte a ningún proveedor.
 
-AutoClip te ofrece **tres formas sin fricciones** de impulsar el análisis de momentos destacados, la comprensión visual (Style Cloner, momentos clave de videojuegos, portadas) y el reconocimiento de voz — sin atarte a ningún proveedor.
-
-## Opción 1: Sign in with ChatGPT (Beta — Sin clave de API)
-
-¿Ya tienes una suscripción de ChatGPT? Puedes conectarla directamente en **Settings → Providers & models → Popular → ChatGPT Subscription (Beta)** sin crear una cuenta de OpenAI Developer API ni gestionar saldo prepago.
-
-<Frame caption="Sign in with ChatGPT (Beta) en los ajustes de AutoClip — sin configurar claves de API">
-  <img src="/images/v1.6/siwc-chatgpt-en.jpg" alt="Sign in with ChatGPT en los ajustes de AutoClip" />
+<Frame caption="Settings → AI Models — configura proveedores en la nube, pasarelas personalizadas u Ollama local">
+  <img src="/images/feature-models.png" alt="Configuración de proveedores y modelos de IA de AutoClip" />
 </Frame>
 
-- **Almacenamiento de tokens cifrado por el sistema operativo:** Los tokens OAuth se guardan estrictamente en **macOS Keychain** o **Windows DPAPI** (`v1.6.6+` usa Windows DPAPI directamente, eliminando de forma definitiva el límite de tamaño de 2560 bytes del Administrador de credenciales) — nunca en archivos de configuración en texto plano.
-- **Detección automática de capacidades de visión:** AutoClip comprueba automáticamente si tu sesión iniciada admite entradas de visión y degrada de forma limpia cuando hace falta.
-- **Desconexión en un clic:** Cierra sesión cuando quieras desde Settings para eliminar al instante las credenciales locales.
+## Proveedores en la nube compatibles
 
-## Opción 2: 100 % local y gratis con Ollama / LM Studio
+| Proveedor | URL base / Compatibilidad | Modelos recomendados | Ideal para |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | API oficial de OpenAI (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | Puntuación equilibrada en inglés/multilingüe y tareas de visión |
+| **Google Gemini** | Google AI Studio / Gemini API | `gemini-2.5-flash` | Comprensión multimodal de video y visión (Style Cloner, portadas), nivel gratuito generoso |
+| **DeepSeek** | API oficial de DeepSeek | `deepseek-chat` / `deepseek-flash` | Análisis de texto de momentos destacados de bajo costo y alta precisión |
+| **MiniMax (Standard y Token Plan)** | Compatible con OpenAI: `https://api.minimaxi.com/v1` (CN) o `https://api.minimax.io/v1` (Global) | `MiniMax-M3.1-Flash` | Recorte rápido y rentable mediante endpoint `/v1` compatible con OpenAI |
+| **Alibaba Bailian (DashScope / Qwen)** | DashScope / modo compatible con OpenAI | `qwen-plus`, `qwen3.8-flash` | Recorte rápido de pódcasts en chino, inglés y bilingües |
+| **APIMart / OpenRouter / Relays personalizados** | Cualquier pasarela `/v1` compatible con OpenAI | Cualquier modelo de chat/visión compatible con OpenAI | Acceso con una sola clave a múltiples modelos ascendentes |
 
-Mantén cada fotograma, transcripción y prompt completamente sin conexión con **\$0 de costo en API**:
+<Note>
+  **Endpoint para MiniMax Token Plan:** Cuando uses una clave de MiniMax Token Plan o Standard API, asegúrate de que la URL base apunte al endpoint `/v1` compatible con OpenAI (`https://api.minimaxi.com/v1` para China continental o `https://api.minimax.io/v1` para Internacional) y selecciona `MiniMax-M3.1-Flash` (o el ID de modelo incluido en tu suscripción).
+</Note>
+
+## 100 % local con Ollama
+
+Ejecuta AutoClip completamente sin conexión y sin costo por token usando [Ollama](https://ollama.com/) (o LM Studio):
 
 <Steps>
-  <Step title="Instala Ollama y descarga un modelo recomendado">
+  <Step title="Inicia Ollama y descarga un modelo">
+    Instala Ollama y descarga un modelo recomendado acorde a tu memoria RAM/VRAM:
+
     ```bash
-    ollama pull qwen3:8b
-    # Or for vision / gameplay highlight analysis:
-    ollama pull qwen2.5vl:7b
+    ollama pull qwen2.5:7b
+    # or for stronger reasoning/multilingual quality on 16 GB+ machines:
+    ollama pull qwen3.5:9b
     ```
   </Step>
-  <Step title="Activa Ollama en los ajustes de AutoClip">
-    Abre **Settings → Providers & models → Local**, selecciona **Ollama** (`http://127.0.0.1:11434`), elige tu modelo y haz clic en **Test & Enable**.
+  <Step title="Selecciona Ollama en los ajustes de AutoClip">
+    Abre **Settings → AI Models**, elige **Ollama** (endpoint predeterminado `http://localhost:11434/v1`), selecciona el modelo que descargaste y haz clic en **Test & Enable**.
+  </Step>
+  <Step title="Gestión automática del razonamiento híbrido en Qwen3">
+    Los modelos de razonamiento híbrido como **Qwen3 / Qwen3.5** pueden emitir largas cadenas `<think>` que ralentizan la extracción de momentos destacados en JSON. AutoClip envía automáticamente `think: false` durante la validación de Ollama y las llamadas de recorte estructurado para que las ejecuciones locales sean rápidas y deterministas.
   </Step>
 </Steps>
 
-<Tip>
-**Gestión automática del razonamiento en `qwen3` / `qwen3.5`:** AutoClip pasa automáticamente `reasoning_effort: "none"` (con respaldo elegante ante errores HTTP 400 en servidores antiguos) y limpia bloques `<think>` sin cerrar para que el JSON estructurado de momentos destacados nunca se bloquee ni falle.
-</Tip>
-
-## Opción 3: Usa tu propia clave de API en la nube (más de 20 proveedores)
-
-Combina ranuras independientes para **Highlight Analysis** (análisis de momentos destacados), **Visual Understanding** (Style Cloner y gameplay), **Speech Recognition (ASR)** y **AI Covers**:
-
-| Proveedor | Modelos recomendados | Ideal para |
-| :--- | :--- | :--- |
-| **Google Gemini** | `gemini-2.5-flash` | Integración REST nativa, visión multimodal y Style Cloner, nivel gratuito generoso |
-| **OpenAI** | `gpt-4.1-mini`, `gpt-4o`, `gpt-image-2.5-flare` | Puntuación multilingüe equilibrada, ganchos y portadas con IA |
-| **DeepSeek** | `deepseek-chat`, `DeepSeek Flash` (visión) | Análisis de transcripciones largas a costo ultrabajo y pódcasts en chino/inglés |
-| **Alibaba Cloud Bailian (DashScope)** | `qwen-plus`, `qwen-vl-max`, `qwen-image` | Pódcasts en chino/bilingües a alta velocidad + transcripción ASR en la nube |
-| **OpenRouter / SiliconFlow / CometAPI / Novita AI / PoYo AI** | Enrutamiento multimodelo | Una sola clave para Claude, GPT, Gemini, Qwen, MiniMax y Zhipu GLM |
-
-### Pasarelas personalizadas compatibles con OpenAI y controles avanzados
-
-Para vLLM autoalojado, LiteLLM o pasarelas empresariales, abre **Add Custom Provider** para configurar:
-- **URL base e ID de modelo personalizados**
-- **Cabeceras HTTP personalizadas** (almacenadas de forma segura; los valores de cabecera se censuran en las exportaciones públicas de configuración)
-- **`reasoning_effort` y parámetros JSON adicionales del proveedor** aplicados de forma uniforme en listado de modelos, pruebas de conexión, análisis de texto y llamadas de visión
-- **Catálogo dinámico de proveedores en la nube (`v2`)**: Los nuevos ajustes preestablecidos de proveedores y migraciones de endpoints se actualizan dinámicamente sin esperar a una nueva versión de escritorio.
-
 ## Matriz de decisión: local vs. nube
 
-| Dimensión | Sign in with ChatGPT / API en la nube | 100 % local (Ollama + Whisper) |
+| Criterio | API en la nube (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 100 % local (Ollama + Whisper/SenseVoice local) |
 | :--- | :--- | :--- |
-| **Tiempo de configuración** | 30 segundos | 3–5 minutos (descarga del modelo) |
-| **Velocidad en videos largos (1–3 h)** | La más rápida (análisis en 10–30 s) | Depende de la GPU local o Apple Silicon |
-| **Privacidad** | La transcripción o fotogramas se envían al proveedor elegido; el video original permanece local | 100 % aislado de la red en tu equipo |
-| **Costo** | Suscripción actual o ~\$0.01–\$0.05/video | \$0 para siempre |
+| **Hardware necesario** | Cualquier portátil (8 GB de RAM) | 16 GB+ de RAM (se recomienda Apple Silicon o GPU NVIDIA) |
+| **Velocidad (video de 1 hora)** | Rápida (normalmente 20–60 s para el análisis con LLM) | Depende de la GPU local o la memoria unificada |
+| **Costo** | Pago por uso (a menudo \$0.02–\$0.05 por hora de video; niveles gratuitos disponibles) | \$0 de costo continuo |
+| **Privacidad** | Solo las transcripciones (y fotogramas opcionales para visión) se envían al proveedor elegido | 100 % aislado de la red — nada sale de tu ordenador |
+| **Mejor caso de uso** | Creadores diarios, pódcasts multilingües, AI Style Cloner | Material corporativo sensible, viajes sin conexión, trabajos por lotes sin costo |
+
+## Opciones avanzadas de solicitud
+
+Si te conectas a través de un proxy corporativo o una pasarela personalizada compatible con OpenAI, despliega **Advanced Request Options** en la tarjeta del proveedor para configurar:
+
+- Cabeceras HTTP personalizadas (para autenticación en pasarela o etiquetas de enrutamiento)
+- Anulaciones de `reasoning_effort` para modelos con capacidad de razonamiento
+- Parámetros JSON adicionales en el cuerpo enviados directamente al endpoint ascendente

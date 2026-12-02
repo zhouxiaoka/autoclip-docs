@@ -1,70 +1,59 @@
 ---
-title: "AI 接入：ChatGPT 登录、本地模型与云端 API"
-description: "支持 Sign in with ChatGPT 免 API Key 一键登录、Ollama 100% 离线免费运行，以及 20+ 主流云端模型与自定义网关。"
+title: "模型与算力配置"
+description: "对比 OpenAI、Gemini、DeepSeek、MiniMax、阿里百炼 DashScope、APIMart 与本地 Ollama，选择最适合你的 AI 算力方案。"
 ---
 
-# 模型与算力接入
+AutoClip 将「视频剪辑渲染（本地 FFmpeg）」与「内容理解切片（大语言模型）」完全解耦。你可以在设置页自由切换主流云端大模型 API 或零成本的本地开源模型，随时点击 **测试连接** 验证可用性。
 
-AutoClip 提供 **3 种零锁死接入方式**，驱动高光选片、画面理解（克隆风格 / 游戏高光 / 封面）与语音转写，按你的预算与隐私诉求自由组合。
-
-## 方式一：Sign in with ChatGPT（Beta · 免 API Key 一键登录）
-
-如果你已经有 ChatGPT 订阅账号，无需申请开发者 API Key 或额外充值，直接在 **设置 → 模型与供应商 → 常用供应商 → ChatGPT 订阅（Beta）** 点击登录即可开用。
-
-<Frame caption="在 AutoClip 设置页一键使用 ChatGPT 订阅登录，免去申请 API Key 的门槛">
-  <img src="/images/v1.6/siwc-chatgpt-zh.jpg" alt="AutoClip 设置页 Sign in with ChatGPT 登录入口" />
+<Frame caption="AI 模型与供应商配置界面：支持云端 API 供应商与本地 Ollama / LM Studio 一键切换">
+  <img src="/images/feature-models.png" alt="AutoClip 模型与算力配置" />
 </Frame>
 
-- **系统级加密存储**：OAuth 凭证仅保存在 **macOS 钥匙串（Keychain）** 或 **Windows DPAPI** 中（`v1.6.6+` 在 Windows 端直连 DPAPI，彻底消除 2560 字节凭据管理器超限问题），绝不以明文写入设置文件。
-- **视觉能力自动探活降级**：自动探测当前账号会话是否支持视觉输入，不可用时平滑回退文本分析。
-- **随时一键断开**：在设置页点击退出即可立即清除本机授权凭证。
+## 云端大模型供应商对比
 
-## 方式二：Ollama / LM Studio 100% 离线免费运行
+| 供应商 | 推荐模型示例 | 特点与优势 | 配置要点 |
+| --- | --- | --- | --- |
+| **OpenAI** | `gpt-4o` / `gpt-4o-mini` | 英文与跨语种理解稳定，结构化输出可靠 | 需配置 `OPENAI_API_KEY`，支持自定义兼容代理地址 |
+| **Google Gemini** | `gemini-2.5-flash` / `gemini-2.5-pro` | 超长上下文窗口，非常适合 1–3 小时超长播客与多段视频分析 | 填入 Gemini API Key 即可，性价比高 |
+| **DeepSeek** | `deepseek-chat` | 中文语义理解出色，高光提炼与标题文案自然，单次切片成本极低 | 国内直连稳定，推荐作为中文播客首选云端模型 |
+| **MiniMax** | `MiniMax-M3.1-Flash` 等 | 响应速度快、中文表达流畅，支持高性价比 Token Plan 套餐 | **务必确认接口地址带 `/v1` 后缀**（如 `https://api.minimax.chat/v1` 或对应 Token Plan 的 `/v1` 兼容端点） |
+| **阿里百炼（DashScope）** | `qwen-plus` / `qwen-max` | 国内访问极速稳定，中文/多语言综合表现均衡 | 在阿里云百炼控制台创建 API Key，默认内置预设无需手填 Base URL |
+| **APIMart** | 多模型聚合路由 | 一个 Key 聚合调用多家主流云端大模型，省去多平台充值烦恼 | 选择 APIMart 预设或 OpenAI 兼容模式，填入 APIMart 提供的 Base URL 与 API Key |
 
-素材、字幕与提示词全程不离本机，**零 API 费用**：
+<Warning>
+  使用 **MiniMax（含 Token Plan / M3.1-Flash）** 时，若遇到连接失败或 404 错误，请优先检查 Base URL 是否以 `/v1` 结尾，且所选模型名称与你当前套餐权限匹配。
+</Warning>
+
+## 本地模型：Ollama（含 Qwen3 自动适配）
+
+如果你希望**零 API 费用、完全离线运行、或处理高隐私敏感视频**，推荐使用 **Ollama** 在本机运行开源大模型：
 
 <Steps>
-  <Step title="安装 Ollama 并拉取推荐模型">
+  <Step title="安装 Ollama 并拉取模型">
+    从 [ollama.com](https://ollama.com) 安装 Ollama 后，在终端拉取推荐模型（建议 7B–14B 级别模型，例如 `qwen3:8b` 或 `qwen2.5:7b`）：
+
     ```bash
     ollama pull qwen3:8b
-    # 如需画面理解 / 游戏高光分析：
-    ollama pull qwen2.5vl:7b
     ```
   </Step>
-  <Step title="在 AutoClip 设置页启用 Ollama">
-    打开 **设置 → 模型与供应商 → 本地模型**，选择 **Ollama**（`http://127.0.0.1:11434`），选中模型并点击 **测试并启用**。
+  <Step title="在 AutoClip 中选择 Ollama 预设">
+    打开 AutoClip **设置 → AI 模型**，供应商选择 **Ollama**（默认地址为 `http://localhost:11434/v1`，**无需填写 API Key**），选择你已拉取的模型名称。
+  </Step>
+  <Step title="测试连接并保存">
+    点击 **测试连接**。AutoClip 已内置对 **Qwen3 `thinking` 思考模式的自动适配**——在测试连接与结构化 JSON 切片解析时会自动处理思考标签与输出格式，无需你手动修改 Modelfile 或额外关闭 thinking 开关。
   </Step>
 </Steps>
 
 <Tip>
-**自动适配 `qwen3` / `qwen3.5` 思考标签**：AutoClip 会自动附带 `reasoning_effort: "none"`（遇到不支持该参数的旧版服务自动回退重试），并自动剥离未闭合的 `<think>` 块，确保结构化选片 JSON 稳定不中断。
+  除了 Ollama，AutoClip 同样内置了 **LM Studio** 本地预设。若在 Docker 容器中访问宿主机上的 Ollama，请将地址改为 `http://host.docker.internal:11434/v1`（详见 [Docker 自托管指南](/cn/docker)）。
 </Tip>
 
-## 方式三：自带云端 API Key（20+ 主流服务商）
+## 本地 vs 云端怎么选？
 
-支持将 **高光分析**、**视觉理解（克隆风格与游戏画面）**、**语音转写（ASR）** 与 **AI 封面** 按槽位自由混搭：
-
-| 服务商 | 推荐模型 | 适用场景 |
-| :--- | :--- | :--- |
-| **阿里云百炼（DashScope）** | `qwen-plus`、`qwen-vl-max`、`qwen-image` | 中文/中英双语播客首选，速度快、自带云端语音转写 |
-| **DeepSeek** | `deepseek-chat`、`DeepSeek Flash`（视觉） | 极致性价比的长字幕分析与中英深度访谈 |
-| **Google Gemini** | `gemini-2.5-flash` | 原生 REST 直连、多模态视频/视觉理解（克隆风格/封面）与慷慨免费额度 |
-| **OpenAI** | `gpt-4.1-mini`、`gpt-4o`、`gpt-image-2.5-flare` | 均衡的多语种选片、开场 Hook 与封面生图 |
-| **硅基流动 / OpenRouter / CometAPI / Novita AI / PoYo AI** | 多模型聚合 | 单 Key 自由切换 Claude、GPT、Gemini、Qwen、MiniMax、智谱 GLM |
-
-### 自定义 OpenAI 兼容网关与高级参数
-
-如果你使用自建 vLLM、LiteLLM 或企业中转网关，可在 **添加自定义供应商** 中配置：
-- **自定义 Base URL 与 Model ID**
-- **自定义 HTTP Header 键值对**（密钥级保护，公开设置导出时自动脱敏隐藏）
-- **`reasoning_effort` 与附加 JSON 请求参数**（在模型列表、连接测试、文字与视觉调用中全局一致生效）
-- **云端动态服务商目录（`v2`）**：新增模型商与端点迁移支持签名热更新，无需等客户端发版。
-
-## 本地 vs 云端选型对照
-
-| 维度 | ChatGPT 订阅 / 云端 API | 100% 本地（Ollama + Whisper） |
-| :--- | :--- | :--- |
-| **上手耗时** | 30 秒 | 3–5 分钟（首次拉模型） |
-| **长视频分析速度（1–3 小时）** | 极快（10–30 秒） | 取决于显卡 / Apple Silicon 性能 |
-| **隐私边界** | 仅向所选模型发送字幕/抽帧，完整原片永不上传 | 100% 离线留在本地机器 |
-| **使用成本** | 已有订阅或每条约 ¥0.05–¥0.3 | 永久 ¥0 |
+| 评估维度 | 云端 API（DeepSeek / Gemini / 阿里百炼 / OpenAI 等） | 本地模型（Ollama / LM Studio） |
+| --- | --- | --- |
+| **单条视频成本** | 极低（通常仅几分钱到几毛钱人民币） | 免费（仅消耗本机电费） |
+| **本机硬件要求** | **低**（8 GB 内存普通轻薄本即可流畅运行） | **较高**（建议 16 GB+ 统一内存或 8 GB+ 独立显存） |
+| **高光切分与文案质量** | **极高**，尤其是长访谈的逻辑概括与爆款标题拟定 | 良好（取决于本机可运行的模型参数量） |
+| **数据隐私** | 仅发送**字幕文本**至云端 API（视频本身永不上传） | **100% 离线**，连字幕文本也不离开本机 |
+| **推荐人群** | 绝大多数创作者、追求最高成片质量与低硬件门槛的用户 | 涉密/内网视频处理者、高配 Mac/RTX 显卡用户、零预算尝鲜者 |

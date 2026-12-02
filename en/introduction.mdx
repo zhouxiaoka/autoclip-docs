@@ -1,42 +1,56 @@
 ---
-title: "Introduction"
-description: "AutoClip — Local-first, open-source AI video clipping: turn long videos, podcasts, and livestreams into viral-ready clips locally."
+title: "Welcome to AutoClip"
+description: "Open-source, local-first AI video clipping desktop app and MCP server for creators, streamers, and developers."
 ---
 
-# Welcome to AutoClip
+AutoClip turns long-form videos — podcasts, interviews, lectures, and livestreams — into publish-ready short clips with AI highlight detection, bilingual/CJK captions, 34+ visual templates, auto-generated covers, and platform copy. Everything renders locally on your macOS or Windows machine using your own cloud API key or 100% free local Ollama models.
 
-**AutoClip** is the local-first, open-source AI video clipping tool — paste a link, drop batch local videos, or connect live stream replays to get highlight clips, burned-in multilingual captions, AI covers, and ready-to-post kits locally on your machine.
+<Frame caption="AutoClip Desktop Home Dashboard — import local footage, paste URLs, or capture live game replays">
+  <img src="/images/v1.6/en-01-home.jpg" alt="AutoClip Desktop Home Dashboard" />
+</Frame>
 
-## How It Works
+## See AutoClip in Action
 
-1. **Ingest Anything** — Paste YouTube or Bilibili URLs, queue batch local videos, or use **Live Replays** across **6 sources** (OBS Studio WebSocket auto-capture, Twitch, YouTube, Kick, Discord, and local recordings).
-2. **AI Cuts & Clones Your Style** — High-recall highlight selection, word-level multilingual captions (20 UI languages + RTL), speaker & webcam ROI framing, **36 flagship templates** (including 5 local ONNX 3D depth templates and 2 GSAP motion flagships), and **✦ AI Style Cloner + Brand Kit**.
-3. **Publish Anywhere, Local-First** — Export finished MP4s with AI covers, platform-ready titles/tags, and one-click publishing — with zero monthly subscriptions or cloud video uploads.
+Here is a real vertical highlight clip generated end-to-end by AutoClip from a long-form podcast interview ("AI at the controls" — Sam Altman × Alex Heath), complete with multi-speaker framing, animated captions, and editorial styling:
 
-## Zero-Friction AI & Agent-Native
+<Frame caption="Real AutoClip output: Sam Altman × Alex Heath podcast highlight (9:16 portrait)">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    className="w-full rounded-xl"
+    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
+    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
+  />
+</Frame>
 
-- **Start without an API key:** Use **Sign in with ChatGPT (Beta)** with your existing subscription, run **100% offline & free** with **Ollama / LM Studio + Whisper / SenseVoice**, or bring your own API key across 20+ cloud providers.
-- **Built for AI Agents (MCP & Skills):** Connect **Claude Code, Cursor, Codex, or OpenCode** in one command (`claude plugin marketplace add zhouxiaoka/autoclip` or `uvx autoclip-mcp`) and clip a 3-hour OBS recording in a single prompt — including **zero-API-key split pipelines**.
+## Why Creators & Teams Choose AutoClip
+
+- **Local-First & Zero Subscriptions**: Free, open-source desktop app with bundled Python, FFmpeg, and optional local Whisper / SenseVoice speech recognition. Your raw footage never leaves your machine unless you choose to publish.
+- **34+ Visual Templates & AI Style Cloner**: Switch between Editorial, Street, Cinema, News, and 3D depth portrait layouts — or clone the typography, palette, and framing of any reference clip in seconds.
+- **Live Game Replays & Stream Import**: Connect directly to your OBS Replay Buffer or import Twitch and YouTube VODs to turn clutch gaming moments into vertical highlights.
+- **Bring Your Own AI Provider**: Mix and match OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian (DashScope / Qwen), APIMart, or 100% offline Ollama and LM Studio.
+- **CLI & MCP Server Built In**: Automate clipping workflows from Claude Code, Cursor, Windsurf, or Antigravity via `uvx autoclip-mcp` or `pip install autoclip-mcp`.
 
 ## Explore the Documentation
 
 <CardGroup cols={2}>
-  <Card title="Quickstart (2 Minutes)" icon="rocket" href="/en/quickstart">
-    Download AutoClip, sign in with ChatGPT or configure Ollama/API keys, and export your first clip.
+  <Card title="Desktop Installation" icon="download" href="/en/installation">
+    Download and install AutoClip on macOS (Apple Silicon & Intel) or Windows x64, including first-launch security walkthroughs.
   </Card>
-  <Card title="Sign in with ChatGPT & AI Models" icon="key" href="/en/providers">
-    Zero-key ChatGPT subscription sign-in, 100% local Ollama setup, and 20+ cloud providers.
+  <Card title="First Clip in 5 Minutes" icon="rocket" href="/en/quickstart">
+    Connect an AI model, import your first video, and export ready-to-post vertical clips step by step.
   </Card>
-  <Card title="✦ AI Style Cloner & 36 Templates" icon="wand-magic-sparkles" href="/en/workflows/style-cloner">
-    Clone any viral Short's typography, palette, motion, and 3D depth in ~60s and save your Brand Kit.
+  <Card title="Podcast & Interview Clipping" icon="microphone" href="/en/workflows/podcast">
+    Multi-speaker reframing, highlight scoring, bilingual & CJK caption wrapping, and Studio fine-tuning.
   </Card>
-  <Card title="Live Replays & OBS Auto-Capture" icon="video" href="/en/workflows/live-replays">
-    Connect OBS Studio, Twitch, YouTube, Kick, and Discord to auto-clip highlights right after streaming.
+  <Card title="Game Streams & Live Replays" icon="gamepad" href="/en/workflows/game-streams">
+    Connect OBS Replay Buffer, import Twitch & YouTube VODs, and review highlight result cards.
   </Card>
-  <Card title="AI Agents, MCP & Skills" icon="terminal" href="/en/mcp">
-    Drive AutoClip from Claude Code, Cursor, and Codex with 1-prompt OBS clipping & 5 built-in recipes.
+  <Card title="AI Style Cloner & Templates" icon="wand-magic-sparkles" href="/en/workflows/style-cloner">
+    Extract visual styles from any reference clip and explore 34+ customizable templates.
   </Card>
-  <Card title="Docker & Self-Hosting" icon="server" href="/en/docker">
-    Run AutoClip as a local web service on Linux, Intel Mac, or your home NAS.
+  <Card title="AI Providers & Local Models" icon="microchip" href="/en/providers">
+    Configure cloud APIs (OpenAI, Gemini, DeepSeek, MiniMax, DashScope) or run 100% offline with Ollama.
   </Card>
 </CardGroup>

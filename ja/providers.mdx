@@ -1,70 +1,65 @@
 ---
-title: "AI 連携：ChatGPT サインイン、ローカル＆クラウド"
-description: "API キー不要の Sign in with ChatGPT で数秒で開始し、Ollama で 100% オフライン実行、または 20以上のクラウドプロバイダーのキーを持ち込んで利用できます。"
+title: "AI プロバイダー＆ローカルモデル"
+description: "クラウド LLM プロバイダー（OpenAI、Gemini、DeepSeek、MiniMax、DashScope、APIMart）の接続方法と、ローカル Ollama を使った完全オフライン実行を解説します。"
 ---
 
-# AI モデル＆プロバイダー
+AutoClip は **ハイライト分析**、**視覚理解（Style Cloner・カバー生成）**、**音声認識（ASR）**、**メタデータ生成** の役割を分離しているため、特定のベンダーに縛られることなくクラウド API とローカルモデルを自由に組み合わせて利用できます。
 
-AutoClip では、ハイライト分析、視覚理解（Style Cloner、ゲームプレイのハイライト、カバー生成）、音声認識を動かすための **3つの手軽な方法** を用意しており、ベンダーロックインは一切ありません。
-
-## 方法 1：Sign in with ChatGPT（Beta — API キー不要）
-
-すでに ChatGPT のサブスクリプションをお持ちですか？OpenAI Developer API アカウントを作成したり事前チャージ残高を管理したりすることなく、**Settings → Providers & models → Popular → ChatGPT Subscription (Beta)** から直接接続できます。
-
-<Frame caption="AutoClip 設定画面の Sign in with ChatGPT（Beta）— API キー設定不要で開始可能">
-  <img src="/images/v1.6/siwc-chatgpt-en.jpg" alt="AutoClip 設定画面での Sign in with ChatGPT" />
+<Frame caption="Settings → AI Models — クラウドプロバイダー、カスタムゲートウェイ、またはローカル Ollama の設定">
+  <img src="/images/feature-models.png" alt="AutoClip AI プロバイダーおよびモデル設定画面" />
 </Frame>
 
-- **OS 暗号化によるトークン保存：** OAuth トークンは **macOS Keychain** または **Windows DPAPI**（`v1.6.6+` では Windows DPAPI を直接使用し、Credential Manager の 2,560 バイト上限問題を恒久的に解消）に厳重に保管され、平文の設定ファイルには一切保存されません。
-- **ビジョン機能の自動プローブ：** サインイン済みのセッションがビジョン入力に対応しているかを AutoClip が自動で判定し、必要に応じて安全にフォールバックします。
-- **ワンクリックで切断：** 設定画面からいつでもサインアウトでき、ローカルの認証情報は即座に消去されます。
+## 対応クラウドプロバイダー
 
-## 方法 2：Ollama / LM Studio で 100% ローカル＆無料実行
+| プロバイダー | ベース URL / 互換性 | 推奨モデル | 適した用途 |
+| :--- | :--- | :--- | :--- |
+| **OpenAI / ChatGPT** | 公式 OpenAI API (`https://api.openai.com/v1`) | `gpt-4.1-mini`, `gpt-4o` | バランスの取れた英語・多言語ハイライト評価とビジョン処理 |
+| **Google Gemini** | Google AI Studio / Gemini API | `gemini-2.5-flash` | マルチモーダルな動画・画像理解（Style Cloner、カバー）、充実した無料枠 |
+| **DeepSeek** | 公式 DeepSeek API | `deepseek-chat` / `deepseek-flash` | 低コストかつ高精度なテキストハイライト分析 |
+| **MiniMax (Standard & Token Plan)** | OpenAI 互換: `https://api.minimaxi.com/v1` (中国本土) または `https://api.minimax.io/v1` (グローバル) | `MiniMax-M3.1-Flash` | OpenAI 互換 `/v1` エンドポイントによる高速・高コスパなクリッピング |
+| **Alibaba Bailian (DashScope / Qwen)** | DashScope / OpenAI 互換モード | `qwen-plus`, `qwen3.8-flash` | 中国語・英語・バイリンガルポッドキャストの高速クリッピング |
+| **APIMart / OpenRouter / カスタムリレー** | 任意の OpenAI 互換 `/v1` ゲートウェイ | 任意の OpenAI 互換チャット／ビジョンモデル | 単一のキーで複数のアップストリームモデルを利用したい場合 |
 
-すべての映像フレーム、文字起こし、プロンプトを完全にオフラインで処理し、**API コスト $0** で運用できます。
+<Note>
+  **MiniMax Token Plan エンドポイント:** MiniMax Token Plan または Standard API キーを使用する場合は、Base URL が OpenAI 互換の `/v1` エンドポイント（中国本土は `https://api.minimaxi.com/v1`、国際版は `https://api.minimax.io/v1`）を指していることを確認し、`MiniMax-M3.1-Flash`（または契約プランのモデル ID）を選択してください。
+</Note>
+
+## Ollama で完全ローカル実行
+
+[Ollama](https://ollama.com/)（または LM Studio）を使えば、トークン課金ゼロ・完全オフラインで AutoClip を実行できます。
 
 <Steps>
-  <Step title="Ollama をインストールして推奨モデルをプルする">
+  <Step title="Ollama を起動してモデルをプル">
+    Ollama をインストールし、マシンの RAM / VRAM 容量に適した推奨モデルをプルします。
+
     ```bash
-    ollama pull qwen3:8b
-    # ビジョン分析／ゲームプレイのハイライト分析を行う場合:
-    ollama pull qwen2.5vl:7b
+    ollama pull qwen2.5:7b
+    # 16 GB 以上のマシンで、より高い推論力・多言語品質が必要な場合:
+    ollama pull qwen3.5:9b
     ```
   </Step>
-  <Step title="AutoClip の設定で Ollama を有効にする">
-    **Settings → Providers & models → Local** を開き、**Ollama**（`http://127.0.0.1:11434`）を選択してモデルを指定し、**Test & Enable** をクリックします。
+  <Step title="AutoClip の設定で Ollama を選択">
+    **Settings → AI Models** を開き、**Ollama**（デフォルトのエンドポイントは `http://localhost:11434/v1`）を選んで、プルしたモデルを指定し **Test & Enable** をクリックします。
+  </Step>
+  <Step title="Qwen3 ハイブリッド推論の自動制御">
+    **Qwen3 / Qwen3.5** などのハイブリッド推論モデルは、デフォルトで長い `<think>` 思考チェーンを出力し、JSON 形式のハイライト抽出を遅くすることがあります。AutoClip は Ollama の検証時や構造化クリッピング呼び出し時に自動で `think: false` を送信し、ローカル実行を高速かつ安定させます。
   </Step>
 </Steps>
 
-<Tip>
-**`qwen3` / `qwen3.5` の思考モード自動制御：** AutoClip は自動で `reasoning_effort: "none"` を渡し（古いサーバー向けには HTTP 400 時のグレースフルフォールバック付き）、閉じていない `<think>` ブロックを除去するため、構造化ハイライト JSON の生成が止まったり壊れたりしません。
-</Tip>
+## ローカル vs クラウド比較表
 
-## 方法 3：クラウド API キーの持ち込み（20以上のプロバイダー対応）
-
-**ハイライト分析（Highlight Analysis）**、**視覚理解（Style Cloner ＆ ゲームプレイ）**、**音声認識（ASR）**、**AI カバー** の各スロットごとに異なるプロバイダーを自由に組み合わせて設定できます。
-
-| プロバイダー | 推奨モデル | 適した用途 |
+| 比較項目 | クラウド API (Gemini / OpenAI / DeepSeek / MiniMax / Qwen) | 完全ローカル (Ollama + ローカル Whisper/SenseVoice) |
 | :--- | :--- | :--- |
-| **Google Gemini** | `gemini-2.5-flash` | ネイティブ REST 連携、マルチモーダルな視覚理解＆ Style Cloner、充実した無料枠 |
-| **OpenAI** | `gpt-4.1-mini`, `gpt-4o`, `gpt-image-2.5-flare` | バランスの取れた多言語ハイライト評価、フック生成、AI カバー作成 |
-| **DeepSeek** | `deepseek-chat`, `DeepSeek Flash` (vision) | 超低コストでの長尺文字起こし分析、中国語・英語ポッドキャスト |
-| **Alibaba Cloud Bailian (DashScope)** | `qwen-plus`, `qwen-vl-max`, `qwen-image` | 高速な中国語／バイリンガルポッドキャスト処理＋クラウド ASR 文字起こし |
-| **OpenRouter / SiliconFlow / CometAPI / Novita AI / PoYo AI** | マルチモデルルーティング | 1つのキーで Claude、GPT、Gemini、Qwen、MiniMax、Zhipu GLM を横断利用 |
+| **必要なハードウェア** | 一般的なノート PC（RAM 8 GB） | RAM 16 GB 以上（Apple Silicon または NVIDIA GPU 推奨） |
+| **処理速度（1時間の動画）** | 高速（LLM 分析は通常 20〜60 秒） | ローカルの GPU／ユニファイドメモリ性能に依存 |
+| **コスト** | 従量課金（動画 1 時間あたり \$0.02〜\$0.05 程度、無料枠あり） | ランニングコスト \$0 |
+| **プライバシー** | 文字起こしテキスト（およびビジョン機能用のフレーム画像）のみを選択したプロバイダーへ送信 | 完全エアギャップ — コンピュータ外部へ一切送信されない |
+| **最適なユースケース** | 日常的なクリエイター、多言語ポッドキャスト、AI Style Cloner | 機密性の高い企業映像、オフライン環境での移動中作業、コストゼロのバッチ処理 |
 
-### カスタム OpenAI 互換ゲートウェイ＆詳細制御
+## 詳細リクエストオプション（Advanced Request Options）
 
-セルフホストの vLLM、LiteLLM、または企業内ゲートウェイを利用する場合は、**Add Custom Provider** を開いて以下を設定できます。
-- **カスタム Base URL ＆ Model ID**
-- **カスタム HTTP ヘッダー**（安全に保存され、公開用の設定エクスポートからはヘッダー値がマスクされます）
-- **`reasoning_effort` および追加プロバイダー JSON パラメーター**（モデル一覧取得、接続テスト、テキスト分析、ビジョン呼び出しのすべてに一貫して適用されます）
-- **クラウド動的プロバイダーカタログ（`v2`）**：新しいプロバイダープリセットやエンドポイント移行が、デスクトップ版のリリースを待たずに動的に更新されます。
+社内プロキシやカスタム OpenAI 互換ゲートウェイを経由して接続する場合は、プロバイダーカードの **Advanced Request Options** を展開して以下を設定できます。
 
-## ローカル vs クラウド選定マトリクス
-
-| 比較軸 | Sign in with ChatGPT / クラウド API | 100% ローカル (Ollama + Whisper) |
-| :--- | :--- | :--- |
-| **セットアップ時間** | 30秒 | 3〜5分（モデルのダウンロードを含む） |
-| **長尺動画の速度（1〜3時間）** | 最速（分析 10〜30秒） | ローカルの GPU／Apple Silicon 性能に依存 |
-| **プライバシー** | 文字起こし／フレームのみを選択したプロバイダーへ送信（元動画はローカルに保持） | マシン上で 100% エアギャップ完結 |
-| **コスト** | 既存のサブスクリプション、または動画1本あたり約 $0.01〜$0.05 | ずっと $0 |
+- カスタム HTTP ヘッダー（ゲートウェイ認証やルーティングタグ用）
+- 推論対応モデル向けの `reasoning_effort` 上書き設定
+- アップストリームエンドポイントへ直接渡す追加 JSON ボディパラメーター
