@@ -1,0 +1,53 @@
+---
+title: "原生 NLE 工程导出（剪映 / CapCut / PR / 达芬奇 / FCPX）"
+description: "无损导出保留剪辑分段、画幅构图、同步 SRT 字幕与 [HOOK] 标记的工程文件，桌面端支持一键直写本机剪映/CapCut 草稿。"
+---
+
+# 原生剪辑工程无损导出（NLE Export）
+
+AutoClip 从不强迫你把成片锁死在单一软件里。让 AI 在几分钟内干完前 **80% 的粗剪找点、人像构图、双语字幕和开场 Hook**，再一键把非破坏性时间轴无损导出到你最顺手的专业剪辑软件里继续精修调色、加 B-roll 或配乐。
+
+<Frame caption="导出弹窗切换「渲染 MP4 | 导出剪辑工程」（Garry Tan YC 访谈）：支持剪映专业版、CapCut、Premiere Pro、达芬奇、Final Cut Pro 与 EDL">
+  <img src="/images/v1.6/nle-export-garry-en.gif" alt="AutoClip 原生 NLE 工程导出交互演示" />
+</Frame>
+
+## 支持的 5 大专业工程格式
+
+在三栏精剪台右上角点击 **导出视频**，将顶部开关切换为 **导出剪辑工程**：
+
+| 目标剪辑软件 | 导出格式 | 交付方式 | 完整保留的内容 |
+| :--- | :--- | :--- | :--- |
+| **剪映专业版（Jianying Pro）** | 原生 `draft_content.json` + XML 备选 | **桌面端一键直写本机草稿目录** 或 `.zip` | 多镜头分段、9:16/16:9 构图、同步字幕轨道、开场标题与 `[HOOK]` 标记 |
+| **CapCut Desktop** | 原生 `draft_content.json` + XML 备选 | **桌面端一键直写本机草稿目录** 或 `.zip` | 多镜头分段、构图偏移、同步字幕、开场标题与 `[HOOK]` 标记 |
+| **Premiere Pro / DaVinci Resolve** | FCP7 XML（`timeline.xml`）+ 重排 `subtitles.srt` | `.zip` 工程包 | 帧精确切点、水平裁剪位移、原片无损链接、`[HOOK]` 标记 |
+| **Final Cut Pro / DaVinci Resolve** | FCPXML 1.10 + `subtitles.srt` | `.zip` 工程包 | 原生 FCPXML 磁性时间轴、关联字幕标题、无损原片链接、`[HOOK]` 标记 |
+| **通用剪辑表（EDL）** | CMX 3600 EDL + `subtitles.srt` | `.zip` 工程包 | 兼容 Avid 与所有主流非编软件的行业标准纯文本时码表 |
+
+<Frame caption="中文界面下的 5 大剪辑工程导出选项一览">
+  <img src="/images/v1.6/nle-export-garry-zh.jpg" alt="剪辑工程导出中文弹窗" />
+</Frame>
+
+## 桌面端一键直写本机剪映 / CapCut 草稿
+
+在 macOS 或 Windows 运行 **AutoClip Desktop** 时：
+1. AutoClip 会自动探测本机 **剪映专业版** 或 **CapCut Desktop** 的草稿根目录；
+2. 选中 **剪映专业版** 或 **CapCut Desktop**，点击 **直写本机草稿**；
+3. 打开剪映 / CapCut，刚才的 AutoClip 时间轴就已经静静躺在草稿列表首位，零手动导入步骤，点开直接开剪。
+
+<Tip>
+**无损原片直链、秒级导出**：NLE 工程直接链接你本机的原始高清视频，无需二次重编码，画质 0 损失，整个工程包导出不到 1 秒即可完成。在 PR / 达芬奇 / FCPX 打开工程时请保留原片路径不变。
+</Tip>
+
+## 在 PR / 达芬奇 / FCPX 中导入步骤
+
+<AccordionGroup>
+  <Accordion title="Premiere Pro（FCP7 XML）">
+    解压 `.zip` 后，选择 **文件 → 导入** 选中 `timeline.xml`。如需可编辑文字轨道，将同目录的 `subtitles.srt` 拖入字幕轨即可，切点与 `[HOOK]` 标记自动对齐。
+  </Accordion>
+  <Accordion title="DaVinci Resolve 达芬奇（XML / FCPXML）">
+    选择 **文件 → 导入 → 时间线...** 选中 `timeline.xml` 或 `timeline.fcpxml`；若提示重链媒体指向本机原片文件夹即可，再将 `subtitles.srt` 拖入字幕轨。
+  </Accordion>
+  <Accordion title="Final Cut Pro（FCPXML 1.10）">
+    选择 **文件 → 导入 → XML...** 选中 `.fcpxml` 文件，关联字幕标题与 `[HOOK]` 标记会直接载入磁性时间轴。
+  </Accordion>
+</AccordionGroup>

@@ -1,56 +1,55 @@
 ---
-title: "AutoClip へようこそ"
-description: "クリエイター、配信者、開発者向けのオープンソース＆ローカルファーストな AI 動画クリッピングデスクトップアプリおよび MCP サーバー。"
+title: "はじめに"
+description: "AutoClip — ローカルファースト AI 動画スタジオ：長尺動画、ポッドキャスト、ライブ配信をバイラル向けショートクリップやネイティブ NLE タイムラインへ変換。"
 ---
 
-AutoClip は、ポッドキャスト、インタビュー、講義、ライブ配信などの長尺動画を、AI ハイライト検出、バイリンガル／CJK 字幕、34種類以上のビジュアルテンプレート、自動生成カバー、各プラットフォーム向け投稿文を備えた、そのまま公開できるショートクリップへ変換します。独自のクラウド API キーまたは完全無料のローカル Ollama モデルを使用して、macOS または Windows マシン上でオールローカルにレンダリングできます。
+# AutoClip へようこそ
 
-<Frame caption="AutoClip デスクトップ ホームダッシュボード — ローカル映像の読み込み、URL の貼り付け、ライブゲームリプレイのキャプチャに対応">
-  <img src="/images/v1.6/en-01-home.jpg" alt="AutoClip デスクトップ ホームダッシュボード" />
-</Frame>
+**AutoClip** は、特定サービスへのロックインが一切ないオープンソースの OpusClip 代替ツールであり、**ローカルファースト AI 動画スタジオ**です。ポッドキャスト、インタビュー、講義、URL リンク、あるいは数時間に及ぶライブ配信の録画をドロップするだけで、面倒な最初の 80%（ハイライト抽出、話者トラッキング、単語単位の字幕焼き込み、バズるビジュアルスタイルのクローン）を AI が自動で処理します。その後の仕上げとなる最終 20% のクリエイティブ工程はあなたの手に委ねられます。デスクトップのタイムライン上で細かく調整し、スクロールを止める **最初の 3 秒（First 3 Seconds）** のフックを作り込み、そのまま直接公開するか、**CapCut、剪映（Jianying）、Premiere Pro、DaVinci Resolve、Final Cut Pro** へロスレスなプロジェクトタイムラインとして書き出すことができます。
 
-## AutoClip の実際の出力例
-
-長尺のポッドキャスト対談（「AI at the controls」— Sam Altman × Alex Heath）から AutoClip がエンドツーエンドで生成した実際の縦型ハイライトクリップです。マルチスピーカーフレーミング、アニメーション字幕、エディトリアルスタイルの装飾まで自動で仕上がっています。
-
-<Frame caption="AutoClip の実際の出力例: Sam Altman × Alex Heath ポッドキャストハイライト（9:16 縦型）">
+<Frame caption="AutoClip v1.6.6 — Studio 3ペイン・ワークベンチ、Hook Studio（最初の 3 秒）、ネイティブ NLE エクスポート、すぐ使える MCP エージェント">
   <video
     controls
     playsInline
-    preload="metadata"
+    poster="/images/v1.6/autoclip-v1.6-tour-poster.jpg"
+    src="https://autoclip.tv/assets/video/autoclip-v1.6-tour.mp4"
     className="w-full rounded-xl"
-    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
-    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
   />
 </Frame>
 
-## クリエイターやチームが AutoClip を選ぶ理由
+## 4ステップのクリエイター・フロー
 
-- **ローカルファースト＆サブスクリプション不要**: Python、FFmpeg、およびオプションのローカル Whisper / SenseVoice 音声認識を同梱した無料のオープンソースデスクトップアプリです。公開操作を行わない限り、元の動画素材がマシン外部に送信されることはありません。
-- **34種類以上のビジュアルテンプレート＆ AI Style Cloner**: Editorial、Street、Cinema、News、3D デプスポートレートなどのレイアウトを自在に切り替えられるほか、任意の参考クリップからフォント、配色、フレーミングを数秒でクローンできます。
-- **ライブゲームリプレイ＆配信の取り込み**: OBS リプレイバッファに直接接続したり、Twitch や YouTube の VOD を取り込んだりして、ゲームの熱い瞬間を縦型ハイライトに変換できます。
-- **好きな AI プロバイダーを選択可能**: OpenAI、Google Gemini、DeepSeek、MiniMax、Alibaba Bailian（DashScope / Qwen）、APIMart、あるいは完全オフラインの Ollama や LM Studio を自由に組み合わせて利用できます。
-- **CLI ＆ MCP サーバー内蔵**: `uvx autoclip-mcp` または `pip install autoclip-mcp` を通じて、Claude Code、Cursor、Windsurf、Antigravity からクリッピングワークフローを自動化できます。
+AutoClip はショート動画制作の全工程をあなたのマシン上でローカルに統合します。
+
+1. **あらゆる素材を取り込む** — YouTube や Bilibili の URL を貼り付けたり、ローカル動画を一括でキューに追加したり、**6種類のライブリプレイソース**（OBS Studio WebSocket 自動キャプチャ、Twitch、YouTube、Kick、Discord、ローカル録画）に接続したりできます。
+2. **AI によるカット＆スタイル・クローン** — 高再現率のハイライト抽出、単語単位の多言語字幕（20言語 UI ＋ RTL 対応）、アクティブ話者＆ウェブカメラ ROI フレーミング、**36種類のフラッグシップテンプレート**（ローカル ONNX 3D デプス 5種、GSAP モーションフラッグシップ 2種を含む）、そして **✦ AI Style Cloner ＋ Brand Kit**（*一度クローンすれば、ずっとクリップに使える*）を活用できます。
+3. **最終 20% を思い通りに演出（ブラックボックスなし）** — **Studio 3ペイン・ワークベンチ**（マルチシーンタイムライン、ドラッグでのトリム調整、`S` キー分割、ステージ上での直接クロップドラッグ）でカットを磨き上げ、**Hook Studio** で 3つの切り口のオープニングと `0:00` **ハイライト音声リードイン**を生成し、**Source Timeline** 上で元動画の文脈に沿ってすべてのカットを確認できます。
+4. **ロックインなしでどこへでも書き出し** — AI カバー画像付きで完成 MP4 をレンダリングしてワンクリック公開することも、**ネイティブのロスレス NLE タイムライン**を **CapCut / 剪映専門版（Jianying Pro）**（ワンクリックのローカル下書き書き込み対応）、**Premiere Pro / DaVinci Resolve（XML）**、**Final Cut Pro（FCPXML）**、および **EDL** へ直接エクスポートすることも可能です。
+
+## 手間ゼロの AI 連携＆エージェントネイティブ
+
+- **API キーなしで始められる：** お持ちのサブスクリプションで **Sign in with ChatGPT（Beta）** を利用するか、**Ollama / LM Studio + Whisper / SenseVoice** で **100% オフライン＆無料**で動かすか、20以上のクラウドプロバイダーから独自の API キーを持ち込んで利用できます。
+- **AI エージェント向けに設計（MCP ＆ Skills）：** **Claude Code、Cursor、Codex、OpenCode** とコマンド 1つ（`claude plugin marketplace add zhouxiaoka/autoclip` または `uvx autoclip-mcp`）で接続し、3時間の OBS 録画を自然言語のプロンプト 1回で切り抜くことができます。**API キー不要の分割パイプライン**にも対応しています。
 
 ## ドキュメントを探す
 
 <CardGroup cols={2}>
-  <Card title="デスクトップ版のインストール" icon="download" href="/ja/installation">
-    macOS（Apple Silicon ＆ Intel）および Windows x64 へのダウンロード・インストール手順と、初回起動時のセキュリティ確認方法を解説します。
+  <Card title="クイックスタート（2分）" icon="rocket" href="/ja/quickstart">
+    AutoClip をダウンロードし、ChatGPT でサインインするか Ollama／API キーを設定して、最初のクリップを書き出します。
   </Card>
-  <Card title="5分で最初のクリップを作成" icon="rocket" href="/ja/quickstart">
-    AI モデルの接続から最初の動画の読み込み、投稿可能な縦型クリップの書き出しまでをステップバイステップで案内します。
+  <Card title="ChatGPT サインイン＆ AI モデル" icon="key" href="/ja/providers">
+    API キー不要の ChatGPT サブスクリプションサインイン、100% ローカルの Ollama 設定、20以上のクラウドプロバイダーを解説します。
   </Card>
-  <Card title="ポッドキャスト＆インタビューの切り抜き" icon="microphone" href="/ja/workflows/podcast">
-    マルチスピーカーのリフレーミング、ハイライトスコアリング、バイリンガル＆ CJK 字幕の改行処理、Studio での微調整を紹介します。
+  <Card title="Studio ワークベンチ＆ Hook Studio" icon="sliders" href="/ja/workflows/studio-workbench">
+    3ペインのデスクトップタイムライン、最初の 3 秒を作る Hook Studio、Source Timeline での確認を使いこなします。
   </Card>
-  <Card title="ゲーム配信＆ライブリプレイ" icon="gamepad" href="/ja/workflows/game-streams">
-    OBS リプレイバッファの接続、Twitch ＆ YouTube VOD の取り込み、ハイライト結果カードの確認方法を説明します。
+  <Card title="ネイティブ NLE エクスポート（CapCut / PR / Resolve / FCP）" icon="film" href="/ja/workflows/nle-export">
+    同期済み SRT 字幕と [HOOK] マーカー付きのロスレスタイムラインを各種プロ向け動画編集ソフトへ書き出します。
   </Card>
-  <Card title="AI Style Cloner ＆ テンプレート" icon="wand-magic-sparkles" href="/ja/workflows/style-cloner">
-    任意の参考クリップからビジュアルスタイルを抽出し、34種類以上のカスタマイズ可能なテンプレートを活用します。
+  <Card title="✦ AI Style Cloner ＆ 36テンプレート" icon="wand-magic-sparkles" href="/ja/workflows/style-cloner">
+    バズったショート動画のタイポグラフィ、配色、モーション、3D デプスを約60秒でクローンし、Brand Kit として保存します。
   </Card>
-  <Card title="AI プロバイダー＆ローカルモデル" icon="microchip" href="/ja/providers">
-    クラウド API（OpenAI、Gemini、DeepSeek、MiniMax、DashScope）の設定や、Ollama を使った完全オフライン実行の方法を解説します。
+  <Card title="AI エージェント、MCP ＆ Skills" icon="terminal" href="/ja/mcp">
+    Claude Code、Cursor、Codex から 1プロンプトの OBS クリッピングや 5種類の内蔵レシピで AutoClip を操作します。
   </Card>
 </CardGroup>

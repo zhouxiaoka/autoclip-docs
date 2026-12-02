@@ -1,0 +1,53 @@
+---
+title: "네이티브 NLE 내보내기 (CapCut, Jianying, Premiere, Resolve & FCP)"
+description: "컷 편집, 세로형 프레이밍, 동기화된 SRT 자막 및 [HOOK] 마커가 포함된 무손실 타임라인을 전문 영상 편집 프로그램으로 바로 내보내세요."
+---
+
+# 네이티브 NLE 프로젝트 내보내기
+
+AutoClip은 여러분의 편집본을 폐쇄적인 클라우드 렌더러에 가두지 않습니다. AI가 **가편집(러프 컷), 화자 프레이밍, 자막 타이밍, 훅 선별 등 초반 80%의 작업**을 마치면, 최종 색보정, B-roll 삽입 또는 사운드 디자인을 위해 선호하는 전문 편집기로 비파괴 네이티브 타임라인을 바로 내보낼 수 있습니다.
+
+<Frame caption="Garry Tan (YC) 영상의 내보내기 대화상자 전환기 (Render MP4 | Export NLE Project): Premiere Pro, DaVinci Resolve, Jianying Pro, CapCut Desktop, Final Cut Pro 또는 EDL로 내보내기">
+  <img src="/images/v1.6/nle-export-garry-en.gif" alt="네이티브 NLE 내보내기 대화상자 워크스루" />
+</Frame>
+
+## 지원되는 NLE 포맷
+
+Studio 워크벤치 우측 상단의 **Export video**를 클릭하고 **Render MP4**에서 **Export NLE Project**로 전환하세요:
+
+| 대상 편집기 | 포맷 | 전달 방식 | 보존되는 항목 |
+| :--- | :--- | :--- | :--- |
+| **CapCut Desktop** | 네이티브 `draft_content.json` + XML 폴백 | **원클릭 로컬 초안 쓰기** (데스크톱) 또는 `.zip` | 멀티 씬 컷, 9:16/16:9 프레이밍, 동기화 자막, 오프닝 타이틀 및 `[HOOK]` 마커 |
+| **Jianying Pro (剪映专业版)** | 네이티브 `draft_content.json` + XML 폴백 | **원클릭 로컬 초안 쓰기** (데스크톱) 또는 `.zip` | 멀티 씬 컷, 프레이밍, 동기화 자막, 타이틀 트랙 및 `[HOOK]` 마커 |
+| **Premiere Pro / DaVinci Resolve** | FCP7 XML (`timeline.xml`) + 시간 재조정 `subtitles.srt` | `.zip` 패키지 | 프레임 단위 정밀 컷, 가로 크롭 변형, 무손실 원본 미디어 링크, `[HOOK]` 마커 |
+| **Final Cut Pro / DaVinci Resolve** | FCPXML 1.10 + `subtitles.srt` | `.zip` 패키지 | 네이티브 FCPXML 타임라인, 연결된 자막 타이틀, 무손실 원본 미디어 링크, `[HOOK]` 마커 |
+| **범용 컷 리스트 (Universal Cut List)** | CMX 3600 EDL + `subtitles.srt` | `.zip` 패키지 | Avid 및 모든 주요 NLE와 호환되는 업계 표준 플레인 텍스트 타임코드 EDL |
+
+<Frame caption="Studio Export 내부에서 바로 사용할 수 있는 5가지 무손실 NLE 내보내기 대상">
+  <img src="/images/v1.6/nle-export-garry-en.jpg" alt="AutoClip의 NLE 내보내기 대상 목록" />
+</Frame>
+
+## 원클릭 로컬 초안 쓰기 (Jianying Pro & CapCut Desktop)
+
+macOS 또는 Windows에서 **AutoClip Desktop**을 실행 중인 경우:
+1. AutoClip이 로컬 **Jianying Pro** 또는 **CapCut Desktop** 초안(drafts) 폴더를 자동으로 감지합니다.
+2. **Jianying Pro** 또는 **CapCut Desktop**을 선택하고 **Write directly to local drafts**를 고릅니다.
+3. CapCut / Jianying을 열면 별도의 수동 가져오기 절차 없이 AutoClip 타임라인이 즉시 편집 가능한 프로젝트로 나타납니다.
+
+<Tip>
+**무손실 원본 링크:** NLE 내보내기는 로컬 원본 영상을 직접 참조합니다(재인코딩 화질 손실 제로, 1초 이내의 즉각적인 내보내기). Premiere, Resolve 또는 Final Cut Pro에서 프로젝트를 열 때 원본 영상 파일의 경로를 유지해 두세요.
+</Tip>
+
+## 편집기로 XML / FCPXML 가져오기
+
+<AccordionGroup>
+  <Accordion title="Premiere Pro (FCP7 XML)">
+    내보낸 패키지의 압축을 푼 뒤 **File → Import**를 선택하고 `timeline.xml`을 고릅니다. 컷과 `[HOOK]` 마커와 함께 편집 가능한 Premiere 텍스트 자막을 사용하려면 `subtitles.srt`를 자막 트랙으로 가져오세요.
+  </Accordion>
+  <Accordion title="DaVinci Resolve (XML 또는 FCPXML 1.10)">
+    **File → Import → Timeline...**으로 이동해 `timeline.xml` 또는 `timeline.fcpxml`을 선택합니다. 요청이 표시되면 Resolve에 로컬 원본 영상 폴더를 지정하고, `subtitles.srt`를 자막 트랙(Subtitle Track)으로 드래그하세요.
+  </Accordion>
+  <Accordion title="Final Cut Pro (FCPXML 1.10)">
+    **File → Import → XML...**을 선택하고 내보낸 `.fcpxml` 파일을 고릅니다. 연결된 자막 타이틀과 `[HOOK]` 마커가 마그네틱 타임라인(Magnetic Timeline)에 바로 로드됩니다.
+  </Accordion>
+</AccordionGroup>

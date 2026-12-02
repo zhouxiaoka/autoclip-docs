@@ -44,24 +44,31 @@
             ]
           },
           {
-            "group": "Core Workflows",
-            "pages": [
-              "en/workflows/podcast",
-              "en/workflows/game-streams",
-              "en/workflows/style-cloner",
-              "en/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "AI Models & Providers",
+            "group": "AI Access & Models",
             "pages": [
               "en/providers"
             ]
           },
           {
-            "group": "Developers & Support",
+            "group": "Core Workflows",
             "pages": [
-              "en/mcp",
+              "en/workflows/podcast",
+              "en/workflows/game-streams",
+              "en/workflows/style-cloner",
+              "en/workflows/studio-workbench",
+              "en/workflows/nle-export",
+              "en/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AI Agents & Automation",
+            "pages": [
+              "en/mcp"
+            ]
+          },
+          {
+            "group": "Self-Hosting & Support",
+            "pages": [
               "en/docker",
               "en/faq"
             ]
@@ -80,24 +87,31 @@
             ]
           },
           {
-            "group": "核心场景教程",
-            "pages": [
-              "cn/workflows/podcast",
-              "cn/workflows/game-streams",
-              "cn/workflows/style-cloner",
-              "cn/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "模型与算力",
+            "group": "AI 接入与模型",
             "pages": [
               "cn/providers"
             ]
           },
           {
-            "group": "开发者与常见问题",
+            "group": "核心场景教程",
             "pages": [
-              "cn/mcp",
+              "cn/workflows/podcast",
+              "cn/workflows/game-streams",
+              "cn/workflows/style-cloner",
+              "cn/workflows/studio-workbench",
+              "cn/workflows/nle-export",
+              "cn/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AI Agent 与自动化",
+            "pages": [
+              "cn/mcp"
+            ]
+          },
+          {
+            "group": "私有部署与常见问题",
+            "pages": [
               "cn/docker",
               "cn/faq"
             ]
@@ -116,24 +130,31 @@
             ]
           },
           {
-            "group": "主要ワークフロー",
-            "pages": [
-              "ja/workflows/podcast",
-              "ja/workflows/game-streams",
-              "ja/workflows/style-cloner",
-              "ja/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "AIモデル・プロバイダー",
+            "group": "AIモデル・接続",
             "pages": [
               "ja/providers"
             ]
           },
           {
-            "group": "開発者・FAQ",
+            "group": "主要ワークフロー",
             "pages": [
-              "ja/mcp",
+              "ja/workflows/podcast",
+              "ja/workflows/game-streams",
+              "ja/workflows/style-cloner",
+              "ja/workflows/studio-workbench",
+              "ja/workflows/nle-export",
+              "ja/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AIエージェント・MCP",
+            "pages": [
+              "ja/mcp"
+            ]
+          },
+          {
+            "group": "セルフホスト・FAQ",
+            "pages": [
               "ja/docker",
               "ja/faq"
             ]
@@ -152,24 +173,31 @@
             ]
           },
           {
-            "group": "핵심 워크플로우",
-            "pages": [
-              "ko/workflows/podcast",
-              "ko/workflows/game-streams",
-              "ko/workflows/style-cloner",
-              "ko/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "AI 모델 및 공급자",
+            "group": "AI 연결 및 모델",
             "pages": [
               "ko/providers"
             ]
           },
           {
-            "group": "개발자 및 FAQ",
+            "group": "핵심 워크플로우",
             "pages": [
-              "ko/mcp",
+              "ko/workflows/podcast",
+              "ko/workflows/game-streams",
+              "ko/workflows/style-cloner",
+              "ko/workflows/studio-workbench",
+              "ko/workflows/nle-export",
+              "ko/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "AI 에이전트 및 MCP",
+            "pages": [
+              "ko/mcp"
+            ]
+          },
+          {
+            "group": "셀프 호스팅 및 FAQ",
+            "pages": [
               "ko/docker",
               "ko/faq"
             ]
@@ -188,24 +216,31 @@
             ]
           },
           {
-            "group": "Flujos de trabajo",
-            "pages": [
-              "es/workflows/podcast",
-              "es/workflows/game-streams",
-              "es/workflows/style-cloner",
-              "es/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "Modelos y proveedores IA",
+            "group": "Acceso y modelos IA",
             "pages": [
               "es/providers"
             ]
           },
           {
-            "group": "Desarrolladores y FAQ",
+            "group": "Flujos de trabajo",
             "pages": [
-              "es/mcp",
+              "es/workflows/podcast",
+              "es/workflows/game-streams",
+              "es/workflows/style-cloner",
+              "es/workflows/studio-workbench",
+              "es/workflows/nle-export",
+              "es/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "Agentes IA y MCP",
+            "pages": [
+              "es/mcp"
+            ]
+          },
+          {
+            "group": "Autoalojamiento y FAQ",
+            "pages": [
               "es/docker",
               "es/faq"
             ]
@@ -224,24 +259,31 @@
             ]
           },
           {
-            "group": "Fluxos de trabalho",
-            "pages": [
-              "pt/workflows/podcast",
-              "pt/workflows/game-streams",
-              "pt/workflows/style-cloner",
-              "pt/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "Modelos e provedores IA",
+            "group": "Acesso e modelos IA",
             "pages": [
               "pt/providers"
             ]
           },
           {
-            "group": "Desenvolvedores e FAQ",
+            "group": "Fluxos de trabalho",
             "pages": [
-              "pt/mcp",
+              "pt/workflows/podcast",
+              "pt/workflows/game-streams",
+              "pt/workflows/style-cloner",
+              "pt/workflows/studio-workbench",
+              "pt/workflows/nle-export",
+              "pt/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "Agentes IA e MCP",
+            "pages": [
+              "pt/mcp"
+            ]
+          },
+          {
+            "group": "Auto-hospedagem e FAQ",
+            "pages": [
               "pt/docker",
               "pt/faq"
             ]
@@ -260,24 +302,31 @@
             ]
           },
           {
-            "group": "Flux de travail",
-            "pages": [
-              "fr/workflows/podcast",
-              "fr/workflows/game-streams",
-              "fr/workflows/style-cloner",
-              "fr/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "Modèles et fournisseurs IA",
+            "group": "Accès et modèles IA",
             "pages": [
               "fr/providers"
             ]
           },
           {
-            "group": "Développeurs et FAQ",
+            "group": "Flux de travail",
             "pages": [
-              "fr/mcp",
+              "fr/workflows/podcast",
+              "fr/workflows/game-streams",
+              "fr/workflows/style-cloner",
+              "fr/workflows/studio-workbench",
+              "fr/workflows/nle-export",
+              "fr/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "Agents IA et MCP",
+            "pages": [
+              "fr/mcp"
+            ]
+          },
+          {
+            "group": "Auto-hébergement et FAQ",
+            "pages": [
               "fr/docker",
               "fr/faq"
             ]
@@ -296,24 +345,31 @@
             ]
           },
           {
-            "group": "Основные сценарии",
-            "pages": [
-              "ru/workflows/podcast",
-              "ru/workflows/game-streams",
-              "ru/workflows/style-cloner",
-              "ru/workflows/packaging-and-publish"
-            ]
-          },
-          {
-            "group": "ИИ-модели и провайдеры",
+            "group": "Доступ и ИИ-модели",
             "pages": [
               "ru/providers"
             ]
           },
           {
-            "group": "Разработчикам и FAQ",
+            "group": "Основные сценарии",
             "pages": [
-              "ru/mcp",
+              "ru/workflows/podcast",
+              "ru/workflows/game-streams",
+              "ru/workflows/style-cloner",
+              "ru/workflows/studio-workbench",
+              "ru/workflows/nle-export",
+              "ru/workflows/packaging-and-publish"
+            ]
+          },
+          {
+            "group": "ИИ-агенты и MCP",
+            "pages": [
+              "ru/mcp"
+            ]
+          },
+          {
+            "group": "Развертывание и FAQ",
+            "pages": [
               "ru/docker",
               "ru/faq"
             ]

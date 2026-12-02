@@ -1,142 +1,93 @@
 ---
-title: "CLI 与 MCP Server"
-description: "通过命令行或标准 MCP Server，在终端、脚本以及 Claude Desktop、Cursor、Antigravity 等 AI Agent 中直接调用 AutoClip。"
+title: "AI Agent、MCP 与 Skill 生态"
+description: "一行命令把 AutoClip 接入 Claude Code、Cursor、Codex 或 OpenCode——一句话扫描昨晚 3 小时 OBS 录屏，自动导出 5 条爆款竖屏。"
 ---
 
-AutoClip 为开发者和自动化工作流提供 **CLI 命令行工具** 与 **标准 MCP Server**。它们与桌面端共用同一套核心剪辑流水线与本地数据目录——用 CLI 或 AI Agent 剪出来的成片，打开桌面应用首页即可直接看到并在 Studio 中继续精修。
+# AI Agent、MCP 与 Skill 生态
 
-<Frame caption="AutoClip CLI 与 MCP Server：在终端和 AI 编程助手中一句话完成视频切片与多平台出片">
-  <img src="/images/feature-cli.png" alt="AutoClip CLI 与 MCP Server" />
+AutoClip 不只是给人点鼠标的桌面软件，更是 **AI Agent 时代的本地视频引擎**。通过官方 MCP 服务（`autoclip-mcp`）与标准 Agent Skill，把 **Claude Code、Cursor、Codex、OpenCode** 变成你的全自动短视频剪辑团队。
+
+<Frame caption="在 Claude Code 中用一句话扫描 3 小时 OBS 录屏并导出 5 条竖屏 Shorts（零外部 API Key）">
+  <img src="/images/v1.6/mcp-agent-terminal.jpg" alt="Claude Code 通过 autoclip-mcp 一句话剪辑 OBS 录屏" />
 </Frame>
 
-## 安装方式
-
-### 方式一：通过 PyPI 直接安装（推荐）
-
-使用 `pip` 安装（获得 `autoclip` CLI 命令与 MCP Server）：
-
-```bash
-pip install autoclip-mcp
-```
-
-或者使用 `uvx` 零环境污染直接运行 MCP Server：
-
-```bash
-uvx autoclip-mcp
-```
-
-### 方式二：从本地 `.whl` 离线安装包安装
-
-如果你从 GitHub Releases 或内部分发压缩包获取了离线 wheel 文件（例如 `autoclip_mcp-<version>-py3-none-any.whl`），可以直接用 `pip` 安装：
-
-```bash
-pip install ./autoclip_mcp-<version>-py3-none-any.whl
-```
-
-<Warning>
-  **安装 `.whl` 时请务必保留原始文件名！**  
-  Python 的 `pip` 会严格解析 `.whl` 文件名中的包名、版本号与平台标签（如 `autoclip_mcp-1.6.4-py3-none-any.whl`）。如果将文件重命名为 `autoclip.whl` 或去掉版本/平台后缀，`pip install` 会直接报错并拒绝安装。
-</Warning>
-
-安装完成后，运行体检命令确认 `ffmpeg`、本地 Whisper 与模型配置状态：
-
-```bash
-autoclip --version
-autoclip doctor
-```
-
-## 常用 CLI 命令
-
-CLI 会默认读取桌面端已保存的 AI 模型配置（也可通过环境变量 `AUTOCLIP_API_KEY` 注入密钥）：
-
-```bash
-# 一键出片：生成抖音和 YouTube Shorts 成片并输出 JSON 结果
-autoclip produce talk.mp4 --srt talk.srt --platform douyin --platform youtube_shorts --json
-
-# 指定竖版版式（auto / interview / podcast）与包装模板（classic / editorial / street / news / cinema）
-autoclip produce talk.mp4 --platform douyin --portrait-style podcast --template editorial --json
-
-# 导出指定项目的发布素材包（ZIP，含视频、封面与文案）
-autoclip outputs PROJECT_ID --export-kits
-
-# 使用独立数据目录运行（适合隔离测试或自动化脚本）
-autoclip --data-dir /path/to/demo-data produce talk.mp4 --platform douyin
-```
-
-<Note>
-  CLI 与 MCP 在不传 `--template` 时默认使用 `classic` 经典风格，以保证自动化脚本在版本升级前后产出稳定一致；桌面端导入页则默认选中 `editorial` 杂志风。如需杂志风或街头快剪，请显式传入 `--template editorial` 或 `--template street`。
-</Note>
-
-## 接入 AI Agent（MCP Server 配置示例）
-
-AutoClip MCP Server 提供 `start_quick_output`（启动异步出片任务）、`get_quick_output_status`（按 `poll_after_sec` 轮询进度与获取成片路径）、`list_styles`（列出可用风格）、`cancel_job`（安全终止任务）与 `get_version` 等标准工具。
+## 一行命令开箱即用（官方插件市场 & `uvx`）
 
 <Tabs>
-  <Tab title="Claude Desktop">
-    编辑 Claude Desktop 配置文件（macOS 位于 `~/Library/Application Support/Claude/claude_desktop_config.json`，Windows 位于 `%APPDATA%\Claude\claude_desktop_config.json`）：
-
-    ```json
-    {
-      "mcpServers": {
-        "autoclip": {
-          "command": "uvx",
-          "args": ["autoclip-mcp"],
-          "env": {
-            "AUTOCLIP_API_KEY": "your_api_key_if_needed"
-          }
-        }
-      }
-    }
-    ```
-
-    保存后重启 Claude Desktop，即可直接对 Claude 说：「帮我把 `/path/to/interview.mp4` 切成抖音和 YouTube Shorts 两条竖屏短视频，用杂志风模板」。
-  </Tab>
-
-  <Tab title="Cursor">
-    在项目根目录的 `.cursor/mcp.json` 或全局 Cursor MCP 设置中添加：
-
-    ```json
-    {
-      "mcpServers": {
-        "autoclip": {
-          "command": "uvx",
-          "args": ["autoclip-mcp"],
-          "env": {
-            "AUTOCLIP_DATA_DIR": "/path/to/autoclip-data"
-          }
-        }
-      }
-    }
-    ```
-
-    如果已经通过 `pip install autoclip-mcp` 全局安装，也可将 `command` 设为 `autoclip-mcp`（或对应虚拟环境中的完整路径）并留空 `args`。
-  </Tab>
-
-  <Tab title="Antigravity">
-    在 Antigravity 的 MCP 配置文件（如 `~/.gemini/antigravity/mcp_config.json` 或工作区 MCP 配置）中添加 `autoclip` 服务：
-
-    ```json
-    {
-      "mcpServers": {
-        "autoclip": {
-          "command": "uvx",
-          "args": ["autoclip-mcp"],
-          "env": {
-            "AUTOCLIP_API_KEY": "your_api_key_if_needed"
-          }
-        }
-      }
-    }
-    ```
-
-    你也可以同步安装官方 Agent Skill，让 Agent 更准确地编排 AutoClip 流水线：
-
+  <Tab title="Claude Code（推荐）">
+    通过官方仓库插件市场一键装齐 `autoclip` + `template-cloner` 技能与 `autoclip-mcp` 服务：
     ```bash
-    npx skills add zhouxiaoka/autoclip
+    /plugin marketplace add zhouxiaoka/autoclip
+    # 然后安装 autoclip 插件即可
+    ```
+    或单独接入 MCP 服务：
+    ```bash
+    claude mcp add autoclip -- uvx autoclip-mcp
+    ```
+  </Tab>
+  <Tab title="OpenAI Codex">
+    ```bash
+    codex plugin marketplace add zhouxiaoka/autoclip
+    codex plugin add autoclip@autoclip
+    ```
+    <Note>内置清单已预设 `startup_timeout_sec: 120`，避免首次 `uvx` 拉取依赖超时。</Note>
+  </Tab>
+  <Tab title="Cursor">
+    1. 在 `.cursor/mcp.json` 中添加 `autoclip`：
+    ```json
+    {
+      "mcpServers": {
+        "autoclip": {
+          "command": "uvx",
+          "args": ["autoclip-mcp"]
+        }
+      }
+    }
+    ```
+    2. 搭配仓库内置的 `.cursor/rules/autoclip.mdc` 规则文件，Cursor 会自动选用最佳剪辑配方、竖屏画幅与零 Key 拆步流程。
+  </Tab>
+  <Tab title="独立 CLI / PyPI">
+    ```bash
+    # 通过 uvx 零安装直接运行
+    uvx autoclip-mcp
+
+    # 或从 PyPI 安装
+    pip install autoclip-mcp
     ```
   </Tab>
 </Tabs>
 
+## 零 API Key 拆步出片（直接复用你的 Agent 订阅额度！）
+
+如果你已经订阅了 Claude Code、Codex 或 Cursor，**完全不需要给 AutoClip 额外配任何外部大模型 API Key**：
+
+1. Agent 调用 **`prepare_media`**（CLI：`autoclip ingest`）—— AutoClip 在本机读取/下载视频、提取或转写字幕，并把带时间戳的完整文本交还给 Agent；
+2. **Agent 本身直接用你的现有订阅额度**阅读字幕、挑出最炸的高光起止点、拟定标题与 Hook；
+3. Agent 调用 **`render_from_plan`**（CLI：`autoclip render`）—— AutoClip 在本机完成人脸追踪构图、字幕烧录与模板渲染出片。
+
 <Tip>
-  出于安全考虑，MCP 工具不再接收明文 `api_key` 参数。请统一通过环境变量 `AUTOCLIP_API_KEY` 或桌面端设置页管理你的模型密钥。
+如果你已在 AutoClip 桌面端配好了模型，`autoclip-mcp` 会自动复用桌面端配置；无需手动填 `AUTOCLIP_API_KEY`，未展开的环境变量占位符也会被安全忽略。
 </Tip>
+
+## 核心 MCP 工具与 5 套内置 Prompt 配方
+
+| 工具名 | 作用 |
+| :--- | :--- |
+| `list_recordings` | 自动扫描本机目录（如 `~/Movies/OBS`）发现最近 OBS / 直播录像，返回时长、体积与分辨率 |
+| `start_quick_output` | 一站式出片，支持 `goal`、`replay_source`、`max_clips`、`start_sec`/`end_sec`、`platform`、`portrait_layout` 与 `html_template` |
+| `prepare_media` + `render_from_plan` | 零 API Key 拆步流水线，让宿主 Coding Agent 直接完成高光决策 |
+| `list_styles` | 返回全部 36 套内置、热更新与自定义克隆模板 |
+| `get_job_status` / `get_project_outputs` | 轮询渲染进度并获取最终本机 MP4 成片路径 |
+
+### 5 套开箱即用的内置配方（`@server.prompt()`）
+
+在 Claude Code / Cursor 中直接调用或用自然语言描述即可触发：
+1. **`obs_gaming_highlights`** — *「帮我扫描昨晚 3 小时的 OBS 录屏，找出所有团灭和尖叫的片段，加上高亮情绪字幕，导出 5 条竖屏 Shorts。」*
+2. **`podcast_viral_shorts`** — 粘贴 2 小时访谈/播客链接，自动提炼双语竖屏金句短视频。
+3. **`batch_clip_folder`** — 批量扫描整个文件夹内的录像并按平台规格无人值守出片。
+4. **`zero_key_agent_clip`** — 全程零外部 API Key，走 `prepare_media` → Agent 挑片 → `render_from_plan`。
+5. **`clone_and_apply_style`** — 克隆参考视频的爆款画风并立即套用到新素材上。
+
+## 隔离自动化运行
+
+进行批量无人值守脚本或自动化测试时，设置 `AUTOCLIP_DATA_DIR=/path/to/isolated-data` 即可将 Agent 产出与你的主桌面项目库彻底隔离。

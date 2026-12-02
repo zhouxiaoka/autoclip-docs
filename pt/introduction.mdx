@@ -1,56 +1,55 @@
 ---
-title: "Bem-vindo ao AutoClip"
-description: "Aplicativo desktop de código aberto e local-first com IA para corte de vídeos e servidor MCP para criadores, streamers e desenvolvedores."
+title: "Introdução"
+description: "AutoClip — O Estúdio de Vídeo com IA Local-First: transforme vídeos longos, podcasts e transmissões ao vivo em clipes prontos para viralizar ou linhas do tempo nativas de NLE."
 ---
 
-O AutoClip transforma vídeos longos — podcasts, entrevistas, palestras e transmissões ao vivo — em clipes curtos prontos para publicar, com detecção de destaques por IA, legendas bilíngues/CJK, mais de 34 templates visuais, capas geradas automaticamente e textos para cada plataforma. Tudo é renderizado localmente na sua máquina macOS ou Windows usando sua própria chave de API na nuvem ou modelos locais 100% gratuitos do Ollama.
+# Bem-vindo ao AutoClip
 
-<Frame caption="Painel inicial do AutoClip Desktop — importe vídeos locais, cole URLs ou capture replays de jogos ao vivo">
-  <img src="/images/v1.6/en-01-home.jpg" alt="Painel inicial do AutoClip Desktop" />
-</Frame>
+**AutoClip** é o **Estúdio de Vídeo com IA Local-First** — a alternativa de código aberto ao OpusClip que nunca prende você. Arraste um podcast, entrevista, palestra, link ou replay de transmissão ao vivo de várias horas: o AutoClip cuida automaticamente dos 80% mais trabalhosos (encontrando destaques, rastreando participantes, gravando legendas palavra por palavra e clonando estilos visuais virais) e entrega a você controle criativo total sobre os 20% finais — ajuste em uma linha do tempo no desktop, crie ganchos envolventes nos **Primeiros 3 Segundos**, publique diretamente ou exporte projetos de linha do tempo sem perdas direto para o **CapCut, Jianying, Premiere Pro, DaVinci Resolve ou Final Cut Pro**.
 
-## Veja o AutoClip em Ação
-
-Aqui está um clipe vertical real gerado de ponta a ponta pelo AutoClip a partir de uma entrevista longa em podcast (*"AI at the controls"* — Sam Altman × Alex Heath), completo com enquadramento multi-participantes, legendas animadas e estilo editorial:
-
-<Frame caption="Resultado real do AutoClip: destaque do podcast Sam Altman × Alex Heath (retrato 9:16)">
+<Frame caption="AutoClip v1.6.6 — Bancada de 3 Painéis do Studio, Hook Studio (Primeiros 3 Segundos), Exportação Nativa de NLE e Agentes MCP Prontos para Uso">
   <video
     controls
     playsInline
-    preload="metadata"
+    poster="/images/v1.6/autoclip-v1.6-tour-poster.jpg"
+    src="https://autoclip.tv/assets/video/autoclip-v1.6-tour.mp4"
     className="w-full rounded-xl"
-    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
-    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
   />
 </Frame>
 
-## Por Que Criadores e Equipes Escolhem o AutoClip
+## O Fluxo de 4 Atos para Criadores
 
-- **Local-First e Sem Assinaturas**: Aplicativo desktop gratuito e de código aberto com Python, FFmpeg e reconhecimento de fala local opcional (Whisper / SenseVoice) já integrados. Seus vídeos brutos nunca saem da sua máquina, a menos que você decida publicar.
-- **Mais de 34 Templates Visuais e AI Style Cloner**: Alterne entre layouts Editorial, Street, Cinema, News e retrato com profundidade 3D — ou clone a tipografia, a paleta e o enquadramento de qualquer clipe de referência em segundos.
-- **Replays de Jogos ao Vivo e Importação de Streams**: Conecte-se diretamente ao Replay Buffer do OBS ou importe VODs da Twitch e do YouTube para transformar jogadas decisivas em destaques verticais.
-- **Traga Seu Próprio Provedor de IA**: Combine OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian (DashScope / Qwen), APIMart ou Ollama e LM Studio 100% offline.
-- **CLI e Servidor MCP Integrados**: Automatize fluxos de corte a partir do Claude Code, Cursor, Windsurf ou Antigravity via `uvx autoclip-mcp` ou `pip install autoclip-mcp`.
+O AutoClip unifica todo o pipeline de produção de vídeos curtos localmente na sua máquina:
+
+1. **Importe Qualquer Coisa** — Cole URLs do YouTube/Bilibili, coloque vídeos locais em lote na fila ou conecte **6 fontes de Replay ao Vivo** (captura automática via OBS Studio WebSocket, Twitch, YouTube, Kick, Discord e gravações locais).
+2. **A IA Corta e Clona Seu Estilo** — Seleção de destaques de alta precisão, legendas multilíngues palavra por palavra (20 idiomas de interface + RTL), enquadramento ativo de participante e ROI de webcam, **36 templates principais** (incluindo 5 templates locais com profundidade 3D via ONNX e 2 principais com movimento GSAP) e **✦ AI Style Cloner + Brand Kit** (*Clone uma vez, corte para sempre*).
+3. **Dirija os 20% Finais (Sem Caixa-Preta)** — Refine cortes na **Bancada de 3 Painéis do Studio** (linha do tempo multicena, ajuste por arraste, corte com `S`, arraste direto de enquadramento), gere 3 ângulos de abertura + **Trecho de Destaque Inicial** em `0:00` no **Hook Studio** e revise cada corte em contexto na **Linha do Tempo de Origem**.
+4. **Publique em Qualquer Lugar, Sem Aprisionamento** — Renderize MP4s finalizados com capas geradas por IA e publicação em um clique, ou **exporte linhas do tempo nativas sem perdas** diretamente para **CapCut / Jianying Pro** (incluindo gravação de rascunho local em 1 clique), **Premiere Pro / DaVinci Resolve (XML)**, **Final Cut Pro (FCPXML)** e **EDL**.
+
+## IA Sem Atrito e Nativa para Agentes
+
+- **Comece sem chave de API:** Use **Entrar com ChatGPT (Beta)** com sua assinatura existente, execute **100% offline e grátis** com **Ollama / LM Studio + Whisper / SenseVoice**, ou traga sua própria chave de API entre mais de 20 provedores na nuvem.
+- **Feito para Agentes de IA (MCP e Skills):** Conecte **Claude Code, Cursor, Codex ou OpenCode** em um comando (`claude plugin marketplace add zhouxiaoka/autoclip` ou `uvx autoclip-mcp`) e corte uma gravação de 3 horas do OBS com um único prompt em linguagem natural — incluindo **pipelines divididos sem chave de API**.
 
 ## Explore a Documentação
 
 <CardGroup cols={2}>
-  <Card title="Instalação no Desktop" icon="download" href="/pt/installation">
-    Baixe e instale o AutoClip no macOS (Apple Silicon e Intel) ou Windows x64, incluindo orientações de segurança na primeira execução.
+  <Card title="Início Rápido (2 Minutos)" icon="rocket" href="/pt/quickstart">
+    Baixe o AutoClip, entre com o ChatGPT ou configure o Ollama/chaves de API e exporte seu primeiro clipe.
   </Card>
-  <Card title="Primeiro Clipe em 5 Minutos" icon="rocket" href="/pt/quickstart">
-    Conecte um modelo de IA, importe seu primeiro vídeo e exporte clipes verticais prontos para postar passo a passo.
+  <Card title="Entrar com ChatGPT e Modelos de IA" icon="key" href="/pt/providers">
+    Login sem chave via assinatura do ChatGPT, configuração 100% local com Ollama e mais de 20 provedores na nuvem.
   </Card>
-  <Card title="Cortes de Podcasts e Entrevistas" icon="microphone" href="/pt/workflows/podcast">
-    Reenquadramento multi-participantes, pontuação de destaques, quebra de legendas bilíngues e CJK e ajustes finos no Studio.
+  <Card title="Bancada do Studio e Hook Studio" icon="sliders" href="/pt/workflows/studio-workbench">
+    Domine a linha do tempo desktop de 3 painéis, o Hook Studio (Primeiros 3 Segundos) e a revisão na Linha do Tempo de Origem.
   </Card>
-  <Card title="Streams de Jogos e Replays ao Vivo" icon="gamepad" href="/pt/workflows/game-streams">
-    Conecte o Replay Buffer do OBS, importe VODs da Twitch e do YouTube e revise os cards de resultados dos destaques.
+  <Card title="Exportação Nativa de NLE (CapCut / PR / Resolve / FCP)" icon="film" href="/pt/workflows/nle-export">
+    Exporte linhas do tempo sem perdas com legendas SRT sincronizadas e marcadores [HOOK] para editores profissionais.
   </Card>
-  <Card title="AI Style Cloner e Templates" icon="wand-magic-sparkles" href="/pt/workflows/style-cloner">
-    Extraia estilos visuais de qualquer clipe de referência e explore mais de 34 templates personalizáveis.
+  <Card title="✦ AI Style Cloner e 36 Templates" icon="wand-magic-sparkles" href="/pt/workflows/style-cloner">
+    Clone a tipografia, a paleta, o movimento e a profundidade 3D de qualquer Short viral em ~60s e salve seu Brand Kit.
   </Card>
-  <Card title="Provedores de IA e Modelos Locais" icon="microchip" href="/pt/providers">
-    Configure APIs na nuvem (OpenAI, Gemini, DeepSeek, MiniMax, DashScope) ou execute 100% offline com o Ollama.
+  <Card title="Agentes de IA, MCP e Skills" icon="terminal" href="/pt/mcp">
+    Controle o AutoClip pelo Claude Code, Cursor e Codex com cortes do OBS em 1 prompt e 5 receitas integradas.
   </Card>
 </CardGroup>

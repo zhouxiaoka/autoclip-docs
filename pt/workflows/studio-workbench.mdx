@@ -1,0 +1,67 @@
+---
+title: "Bancada do Studio, Hook Studio e Linha do Tempo de Origem"
+description: "Ajuste cortes em uma linha do tempo desktop de 3 painéis, crie ganchos envolventes nos Primeiros 3 Segundos e verifique cada segmento na Linha do Tempo de Origem."
+---
+
+# Bancada do Studio, Hook Studio e Linha do Tempo de Origem
+
+O AutoClip nunca é uma caixa-preta fechada. Depois que a IA faz o trabalho pesado — encontrar segmentos de alta energia, alinhar legendas palavra por palavra e rastrear participantes — abra qualquer clipe na **Bancada de 3 Painéis do Studio** para dirigir os 20% finais com precisão de desktop.
+
+## 1. A Bancada de 3 Painéis do Studio
+
+Clique em **Studio** em qualquer card de projeto ou resultado de clipe para abrir o espaço de trabalho completo de edição no desktop:
+
+<Frame caption="Bancada de 3 Painéis do Studio editando Dario & Daniela Amodei (entrevista de 42 min): Trilho de Clipes recolhível, palco 9:16, linha do tempo contínua e 36 estilos principais">
+  <img src="/images/v1.6/workbench-dario-en.gif" alt="Passo a passo da Bancada de 3 Painéis do AutoClip Studio" />
+</Frame>
+
+- **Esquerda — Trilho de Clipes Recolhível:** Alterne facilmente entre todos os clipes gerados e rascunhos do projeto, crie novas versões ou compare variantes A/B de ganchos lado a lado.
+- **Centro — Palco Interativo:** Alterne entre **Edição ao Vivo** e **Prévia de Renderização**, e **arraste o vídeo horizontalmente direto no palco** para ajustar o enquadramento vertical de qualquer cena.
+- **Inferior — Linha do Tempo Virtual Contínua Multicena:**
+  - Arraste as alças da cena para ajustar os pontos de entrada e saída
+  - Pressione **`S`** (ou clique em **Dividir**) para cortar na posição do indicador de reprodução
+  - Clique em **Aparar pausas** (Corte Preciso em um clique) para remover silêncios mortos
+  - **Desfazer / Refazer** completo (`Cmd/Ctrl+Z`) e **salvamento automático a cada 1,5 segundo**
+- **Direita — Inspetor Contextual de 5 Abas:** **Quadro** (proporção, 36 estilos de edição, reenquadramento automático), **Legendas** (edição palavra por palavra), **Gancho** (Primeiros 3 Segundos), **Embalagem** (alternar card de título, gravação de legendas no vídeo, cores da marca) e **Assistente de IA**.
+
+<Frame caption="Arraste horizontal direto de enquadramento e estilização de legendas ao vivo em Theo (t3.gg) na Bancada do Studio">
+  <img src="/images/v1.6/workbench-theo-en.jpg" alt="Arraste de enquadramento na Bancada do Studio em Theo t3.gg" />
+</Frame>
+
+## 2. Hook Studio — Primeiros 3 Segundos
+
+Os primeiros 3 segundos decidem se o público continua assistindo ou passa para o próximo vídeo. Mude para a aba **Gancho** no inspetor à direita para transformar qualquer clipe em múltiplas variações que prendem a atenção:
+
+<Frame caption="Hook Studio em Elon Musk: 3 ângulos ortogonais de título de abertura, criação em lote de múltiplas versões selecionadas e Trecho de Destaque Inicial em 0:00">
+  <img src="/images/v1.6/hook-studio-musk-en.gif" alt="Demonstração do Hook Studio Primeiros 3 Segundos em Elon Musk" />
+</Frame>
+
+### Dois Superpoderes Independentes de Gancho
+
+1. **Títulos de Abertura em 3 Ângulos + Versões A/B em Lote**
+   - Clique em **Gerar 3 Ideias de Abertura** para sintetizar três ganchos distintos baseados na transcrição real:
+     - **Controverso** — Comece com uma afirmação inesperada que interrompe a rolagem
+     - **Dados e Resultado** — Coloque números concretos ou o impacto logo de início
+     - **Pergunta** — Abra com uma lacuna de curiosidade certeira para o espectador
+   - Marque 2 ou 3 caixas de seleção e clique em **Criar Versões** para gerar variantes de rascunho A/B prontas para exportar em um clique.
+2. **Trecho de Destaque Inicial (Abertura Fria em 0:00)**
+   - Ative a chave independente **Trecho de Destaque Inicial** para testar trechos de áudio de alta energia fundamentados e extraídos de momentos posteriores do clipe.
+   - O AutoClip insere o teaser escolhido de 2–5 segundos logo em **`0:00`** (visível como um bloco azul dedicado **`Hook`** na linha do tempo) e o marca com uma tag **`[HOOK]`** ao exportar para Premiere, Resolve, Final Cut Pro, CapCut ou Jianying.
+
+<Frame caption="Visualização estática detalhada: clipe de Elon Musk com Trecho Inicial em 0:00 (4,3s) ativo na linha do tempo e 2 ângulos de abertura na fila para versões em lote">
+  <img src="/images/v1.6/hook-studio-musk-en.jpg" alt="Visualização detalhada do Hook Studio em Elon Musk" />
+</Frame>
+
+## 3. Linha do Tempo de Origem (Página de Resultados do Projeto)
+
+Ao cortar um podcast de 40 minutos ou uma live de 3 horas em mais de 10 Shorts, você muitas vezes quer conferir onde cada corte se encaixa no vídeo original para validar o contexto e evitar seleções sobrepostas.
+
+Expanda **Linha do tempo de origem** na página de resultados do projeto:
+
+<Frame caption="Linha do Tempo de Origem em Dario & Daniela Amodei (42:05): cada cena de rascunho plotada proporcionalmente com precisão de milissegundos">
+  <img src="/images/v1.6/source-timeline-dario-en.jpg" alt="Linha do Tempo de Origem na Página de Resultados do Projeto" />
+</Frame>
+
+- **Escala proporcional da duração total:** Cada linha mapeia o intervalo exato do corte em relação à duração completa do vídeo de origem.
+- **Clique para pular no contexto:** Clicar em qualquer linha pausa e posiciona o player de origem direto naquele ponto de entrada em milissegundos para que você possa ouvir o contexto ao redor imediatamente.
+- **Rascunhos e Clipes Legados:** Alterne de forma limpa entre cenas de rascunho salvas (preservando a ordem `Scene n/total` para edições multicena) e listas completas paginadas de clipes (suporte fluido a mais de 100 clipes).

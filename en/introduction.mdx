@@ -1,56 +1,55 @@
 ---
-title: "Welcome to AutoClip"
-description: "Open-source, local-first AI video clipping desktop app and MCP server for creators, streamers, and developers."
+title: "Introduction"
+description: "AutoClip — The Local-First AI Video Studio: turn long videos, podcasts, and livestreams into viral-ready clips or native NLE timelines."
 ---
 
-AutoClip turns long-form videos — podcasts, interviews, lectures, and livestreams — into publish-ready short clips with AI highlight detection, bilingual/CJK captions, 34+ visual templates, auto-generated covers, and platform copy. Everything renders locally on your macOS or Windows machine using your own cloud API key or 100% free local Ollama models.
+# Welcome to AutoClip
 
-<Frame caption="AutoClip Desktop Home Dashboard — import local footage, paste URLs, or capture live game replays">
-  <img src="/images/v1.6/en-01-home.jpg" alt="AutoClip Desktop Home Dashboard" />
-</Frame>
+**AutoClip** is the **Local-First AI Video Studio** — the open-source OpusClip alternative that never locks you in. Drop in a podcast, interview, lecture, link, or multi-hour livestream replay: AutoClip handles the tedious 80% automatically (finding highlights, tracking speakers, burning word-level captions, and cloning viral visual styles), then hands you full creative control over the final 20% — fine-tune on a desktop timeline, craft scroll-stopping **First 3 Seconds** hooks, publish directly, or export lossless project timelines straight into **CapCut, Jianying, Premiere Pro, DaVinci Resolve, or Final Cut Pro**.
 
-## See AutoClip in Action
-
-Here is a real vertical highlight clip generated end-to-end by AutoClip from a long-form podcast interview ("AI at the controls" — Sam Altman × Alex Heath), complete with multi-speaker framing, animated captions, and editorial styling:
-
-<Frame caption="Real AutoClip output: Sam Altman × Alex Heath podcast highlight (9:16 portrait)">
+<Frame caption="AutoClip v1.6.6 — Studio 3-Pane Workbench, Hook Studio (First 3 Seconds), Native NLE Export & Turnkey MCP Agents">
   <video
     controls
     playsInline
-    preload="metadata"
+    poster="/images/v1.6/autoclip-v1.6-tour-poster.jpg"
+    src="https://autoclip.tv/assets/video/autoclip-v1.6-tour.mp4"
     className="w-full rounded-xl"
-    poster="https://autoclip.tv/assets/showcase/poster-9-en-v1.jpg"
-    src="https://autoclip.tv/assets/showcase/clip-9.mp4"
   />
 </Frame>
 
-## Why Creators & Teams Choose AutoClip
+## The 4-Act Creator Flow
 
-- **Local-First & Zero Subscriptions**: Free, open-source desktop app with bundled Python, FFmpeg, and optional local Whisper / SenseVoice speech recognition. Your raw footage never leaves your machine unless you choose to publish.
-- **34+ Visual Templates & AI Style Cloner**: Switch between Editorial, Street, Cinema, News, and 3D depth portrait layouts — or clone the typography, palette, and framing of any reference clip in seconds.
-- **Live Game Replays & Stream Import**: Connect directly to your OBS Replay Buffer or import Twitch and YouTube VODs to turn clutch gaming moments into vertical highlights.
-- **Bring Your Own AI Provider**: Mix and match OpenAI, Google Gemini, DeepSeek, MiniMax, Alibaba Bailian (DashScope / Qwen), APIMart, or 100% offline Ollama and LM Studio.
-- **CLI & MCP Server Built In**: Automate clipping workflows from Claude Code, Cursor, Windsurf, or Antigravity via `uvx autoclip-mcp` or `pip install autoclip-mcp`.
+AutoClip unifies the entire short-form production pipeline locally on your machine:
+
+1. **Ingest Anything** — Paste YouTube/Bilibili URLs, queue batch local videos, or connect **6 Live Replay sources** (OBS Studio WebSocket auto-capture, Twitch, YouTube, Kick, Discord, and local recordings).
+2. **AI Cuts & Clones Your Style** — High-recall highlight picking, word-level multilingual captions (20 UI languages + RTL), active speaker & webcam ROI framing, **36 flagship templates** (including 5 local ONNX 3D depth templates and 2 GSAP motion flagships), and **✦ AI Style Cloner + Brand Kit** (*Clone once, Clip forever*).
+3. **Direct the Final 20% (Zero Black-Box)** — Refine cuts inside the **Studio 3-Pane Workbench** (multi-scene timeline, drag-trim, `S` split, direct crop drag), generate 3 opening angles + `0:00` **Highlight Audio Lead-In** in **Hook Studio**, and review every cut in context on the **Source Timeline**.
+4. **Ship Anywhere, Zero Lock-In** — Render finished MP4s with AI covers and one-click publishing, or **export native lossless NLE timelines** directly to **CapCut / Jianying Pro** (including 1-click local draft writing), **Premiere Pro / DaVinci Resolve (XML)**, **Final Cut Pro (FCPXML)**, and **EDL**.
+
+## Zero-Friction AI & Agent-Native
+
+- **Start without an API key:** Use **Sign in with ChatGPT (Beta)** with your existing subscription, run **100% offline & free** with **Ollama / LM Studio + Whisper / SenseVoice**, or bring your own API key across 20+ cloud providers.
+- **Built for AI Agents (MCP & Skills):** Connect **Claude Code, Cursor, Codex, or OpenCode** in one command (`claude plugin marketplace add zhouxiaoka/autoclip` or `uvx autoclip-mcp`) and clip a 3-hour OBS recording in a single natural-language prompt — including **zero-API-key split pipelines**.
 
 ## Explore the Documentation
 
 <CardGroup cols={2}>
-  <Card title="Desktop Installation" icon="download" href="/en/installation">
-    Download and install AutoClip on macOS (Apple Silicon & Intel) or Windows x64, including first-launch security walkthroughs.
+  <Card title="Quickstart (2 Minutes)" icon="rocket" href="/en/quickstart">
+    Download AutoClip, sign in with ChatGPT or configure Ollama/API keys, and export your first clip.
   </Card>
-  <Card title="First Clip in 5 Minutes" icon="rocket" href="/en/quickstart">
-    Connect an AI model, import your first video, and export ready-to-post vertical clips step by step.
+  <Card title="Sign in with ChatGPT & AI Models" icon="key" href="/en/providers">
+    Zero-key ChatGPT subscription sign-in, 100% local Ollama setup, and 20+ cloud providers.
   </Card>
-  <Card title="Podcast & Interview Clipping" icon="microphone" href="/en/workflows/podcast">
-    Multi-speaker reframing, highlight scoring, bilingual & CJK caption wrapping, and Studio fine-tuning.
+  <Card title="Studio Workbench & Hook Studio" icon="sliders" href="/en/workflows/studio-workbench">
+    Master the 3-pane desktop timeline, First 3 Seconds Hook Studio, and Source Timeline review.
   </Card>
-  <Card title="Game Streams & Live Replays" icon="gamepad" href="/en/workflows/game-streams">
-    Connect OBS Replay Buffer, import Twitch & YouTube VODs, and review highlight result cards.
+  <Card title="Native NLE Export (CapCut / PR / Resolve / FCP)" icon="film" href="/en/workflows/nle-export">
+    Export lossless timelines with synced SRT captions and [HOOK] markers into pro editors.
   </Card>
-  <Card title="AI Style Cloner & Templates" icon="wand-magic-sparkles" href="/en/workflows/style-cloner">
-    Extract visual styles from any reference clip and explore 34+ customizable templates.
+  <Card title="✦ AI Style Cloner & 36 Templates" icon="wand-magic-sparkles" href="/en/workflows/style-cloner">
+    Clone any viral Short's typography, palette, motion, and 3D depth in ~60s and save your Brand Kit.
   </Card>
-  <Card title="AI Providers & Local Models" icon="microchip" href="/en/providers">
-    Configure cloud APIs (OpenAI, Gemini, DeepSeek, MiniMax, DashScope) or run 100% offline with Ollama.
+  <Card title="AI Agents, MCP & Skills" icon="terminal" href="/en/mcp">
+    Drive AutoClip from Claude Code, Cursor, and Codex with 1-prompt OBS clipping & 5 built-in recipes.
   </Card>
 </CardGroup>

@@ -1,0 +1,53 @@
+---
+title: "Exportación nativa a NLE (CapCut, Jianying, Premiere, Resolve y FCP)"
+description: "Exporta líneas de tiempo sin pérdida con cortes, encuadre vertical, subtítulos SRT sincronizados y marcadores [HOOK] directamente a editores de video profesionales."
+---
+
+# Exportación nativa de proyectos NLE
+
+AutoClip nunca encierra tus ediciones dentro de un renderizador propietario en la nube. Deja que la IA resuelva el primer **80 % del corte inicial, encuadre de locutores, sincronización de subtítulos y selección de ganchos** — y luego exporta una línea de tiempo nativa y no destructiva directamente a tu editor profesional favorito para el etalonaje final, B-roll o diseño sonoro.
+
+<Frame caption="Selector del cuadro de exportación (Render MP4 | Export NLE Project) con Garry Tan (YC): exporta a Premiere Pro, DaVinci Resolve, Jianying Pro, CapCut Desktop, Final Cut Pro o EDL">
+  <img src="/images/v1.6/nle-export-garry-en.gif" alt="Recorrido por el diálogo de exportación nativa a NLE" />
+</Frame>
+
+## Formatos NLE compatibles
+
+Haz clic en **Export video** en la esquina superior derecha de la mesa de trabajo Studio y cambia de **Render MP4** a **Export NLE Project**:
+
+| Editor de destino | Formato | Modos de entrega | Qué se conserva |
+| :--- | :--- | :--- | :--- |
+| **CapCut Desktop** | `draft_content.json` nativo + respaldo XML | **Escritura directa a borradores locales en 1 clic** (Desktop) o `.zip` | Cortes multiescena, encuadre 9:16/16:9, subtítulos sincronizados, título inicial y marcadores `[HOOK]` |
+| **Jianying Pro (剪映专业版)** | `draft_content.json` nativo + respaldo XML | **Escritura directa a borradores locales en 1 clic** (Desktop) o `.zip` | Cortes multiescena, encuadre, subtítulos sincronizados, pista de título y marcadores `[HOOK]` |
+| **Premiere Pro / DaVinci Resolve** | FCP7 XML (`timeline.xml`) + `subtitles.srt` resincronizado | Paquete `.zip` | Cortes exactos por fotograma, transformaciones de recorte horizontal, enlace sin pérdida al medio original, marcadores `[HOOK]` |
+| **Final Cut Pro / DaVinci Resolve** | FCPXML 1.10 + `subtitles.srt` | Paquete `.zip` | Línea de tiempo FCPXML nativa, títulos de subtítulos conectados, enlace sin pérdida al medio original, marcadores `[HOOK]` |
+| **Lista de corte universal** | CMX 3600 EDL + `subtitles.srt` | Paquete `.zip` | EDL estándar de la industria en texto plano compatible con Avid y los principales NLE |
+
+<Frame caption="Los 5 destinos NLE sin pérdida disponibles directamente dentro de Studio Export">
+  <img src="/images/v1.6/nle-export-garry-en.jpg" alt="Destinos de exportación NLE en AutoClip" />
+</Frame>
+
+## Escritura directa en borradores locales en 1 clic (Jianying Pro y CapCut Desktop)
+
+Al ejecutar **AutoClip Desktop** en macOS o Windows:
+1. AutoClip detecta automáticamente tu carpeta local de borradores de **Jianying Pro** o **CapCut Desktop**.
+2. Selecciona **Jianying Pro** o **CapCut Desktop** y elige **Write directly to local drafts**.
+3. Abre CapCut / Jianying — tu línea de tiempo de AutoClip aparece al instante como un proyecto listo para editar sin pasos manuales de importación.
+
+<Tip>
+**Enlace al origen sin pérdida:** Las exportaciones NLE referencian directamente tu video local original (cero pérdida de calidad por recodificación y exportación instantánea en menos de 1 segundo). Mantén el video original en su ubicación al abrir el proyecto en Premiere, Resolve o Final Cut Pro.
+</Tip>
+
+## Importación de XML / FCPXML en tu editor
+
+<AccordionGroup>
+  <Accordion title="Premiere Pro (FCP7 XML)">
+    Descomprime el paquete exportado, luego elige **File → Import** y selecciona `timeline.xml`. Importa `subtitles.srt` en la pista de subtítulos si quieres subtítulos de texto editables en Premiere junto a tus cortes y marcadores `[HOOK]`.
+  </Accordion>
+  <Accordion title="DaVinci Resolve (XML o FCPXML 1.10)">
+    Ve a **File → Import → Timeline...** y selecciona `timeline.xml` o `timeline.fcpxml`. Indica a Resolve la carpeta de tu video local de origen si lo solicita y arrastra `subtitles.srt` a una pista de subtítulos (Subtitle Track).
+  </Accordion>
+  <Accordion title="Final Cut Pro (FCPXML 1.10)">
+    Elige **File → Import → XML...** y selecciona el archivo `.fcpxml` exportado. Los títulos de subtítulos conectados y los marcadores `[HOOK]` se cargan directamente en la línea de tiempo magnética.
+  </Accordion>
+</AccordionGroup>

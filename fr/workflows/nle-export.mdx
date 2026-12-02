@@ -1,0 +1,53 @@
+---
+title: "Export NLE natif (CapCut, Jianying, Premiere, Resolve et FCP)"
+description: "Exportez des timelines sans perte avec coupes, cadrage portrait, sous-titres SRT synchronisés et marqueurs [HOOK] directement dans vos logiciels de montage vidéo professionnels."
+---
+
+# Export de projet NLE natif
+
+AutoClip ne piège jamais vos montages dans un moteur de rendu cloud propriétaire. Laissez l'IA accomplir les **80 % initiaux de dérushage, cadrage des intervenants, synchronisation des sous-titres et sélection d'accroche** — puis exportez une timeline native et non destructive directement vers votre logiciel de montage professionnel favori pour l'étalonnage final, les plans d'illustration (B-roll) ou le design sonore.
+
+<Frame caption="Sélecteur de la boîte de dialogue d'export (Rendu MP4 | Exporter projet NLE) sur Garry Tan (YC) : export vers Premiere Pro, DaVinci Resolve, Jianying Pro, CapCut Desktop, Final Cut Pro ou EDL">
+  <img src="/images/v1.6/nle-export-garry-en.gif" alt="Visite guidée de la boîte de dialogue Export NLE natif" />
+</Frame>
+
+## Formats NLE pris en charge
+
+Cliquez sur **Exporter la vidéo** en haut à droite de Studio Workbench et passez de **Rendu MP4** à **Exporter projet NLE** :
+
+| Logiciel cible | Format | Modes de livraison | Éléments préservés |
+| :--- | :--- | :--- | :--- |
+| **CapCut Desktop** | Natif `draft_content.json` + repli XML | **Écriture directe dans les brouillons locaux en 1 clic** (Desktop) ou `.zip` | Coupes multi-scènes, cadrage 9:16/16:9, sous-titres synchronisés, titre d'ouverture et marqueurs `[HOOK]` |
+| **Jianying Pro (剪映专业版)** | Natif `draft_content.json` + repli XML | **Écriture directe dans les brouillons locaux en 1 clic** (Desktop) ou `.zip` | Coupes multi-scènes, cadrage, sous-titres synchronisés, piste de titre et marqueurs `[HOOK]` |
+| **Premiere Pro / DaVinci Resolve** | XML FCP7 (`timeline.xml`) + `subtitles.srt` resynchronisé | Paquet `.zip` | Coupes exactes à l'image près, transformations de recadrage horizontal, lien média source sans perte, marqueurs `[HOOK]` |
+| **Final Cut Pro / DaVinci Resolve** | FCPXML 1.10 + `subtitles.srt` | Paquet `.zip` | Timeline FCPXML native, titres de sous-titres connectés, lien média source sans perte, marqueurs `[HOOK]` |
+| **Liste de montage universelle** | EDL CMX 3600 + `subtitles.srt` | Paquet `.zip` | EDL texte brut standard de l'industrie compatible avec Avid et tous les principaux NLE |
+
+<Frame caption="Les 5 cibles NLE sans perte disponibles directement dans l'export Studio">
+  <img src="/images/v1.6/nle-export-garry-en.jpg" alt="Cibles d'export NLE dans AutoClip" />
+</Frame>
+
+## Écriture dans les brouillons locaux en 1 clic (Jianying Pro et CapCut Desktop)
+
+Lorsque vous utilisez **AutoClip Desktop** sur macOS ou Windows :
+1. AutoClip détecte automatiquement votre dossier local de brouillons **Jianying Pro** ou **CapCut Desktop**.
+2. Sélectionnez **Jianying Pro** ou **CapCut Desktop** et choisissez **Écrire directement dans les brouillons locaux**.
+3. Ouvrez CapCut / Jianying — votre timeline AutoClip apparaît immédiatement sous forme de projet prêt à monter, sans aucune étape d'importation manuelle.
+
+<Tip>
+**Liaison source sans perte :** les exports NLE référencent directement votre fichier vidéo source local d'origine (zéro perte de qualité par ré-encodage et exportation instantanée en moins d'1 seconde). Conservez la vidéo source à son emplacement lors de l'ouverture du projet dans Premiere, Resolve ou Final Cut Pro.
+</Tip>
+
+## Importer un fichier XML / FCPXML dans votre logiciel de montage
+
+<AccordionGroup>
+  <Accordion title="Premiere Pro (XML FCP7)">
+    Décompressez le paquet exporté, puis choisissez **Fichier → Importer** et sélectionnez `timeline.xml`. Importez `subtitles.srt` sur la piste de sous-titres si vous souhaitez des légendes texte modifiables dans Premiere en plus de vos coupes et marqueurs `[HOOK]`.
+  </Accordion>
+  <Accordion title="DaVinci Resolve (XML ou FCPXML 1.10)">
+    Allez dans **Fichier → Importer → Timeline...** et sélectionnez `timeline.xml` ou `timeline.fcpxml`. Indiquez à Resolve votre dossier vidéo source local si demandé, puis faites glisser `subtitles.srt` sur une piste de sous-titres.
+  </Accordion>
+  <Accordion title="Final Cut Pro (FCPXML 1.10)">
+    Choisissez **Fichier → Importer → XML...** et sélectionnez le fichier `.fcpxml` exporté. Les titres de sous-titres connectés et les marqueurs `[HOOK]` se chargent directement sur la timeline magnétique.
+  </Accordion>
+</AccordionGroup>

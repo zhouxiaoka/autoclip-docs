@@ -1,0 +1,67 @@
+---
+title: "Studio Workbench, Hook Studio et Timeline source"
+description: "Affinez vos coupes sur une timeline de bureau à 3 volets, créez des accroches percutantes pour les 3 premières secondes et vérifiez chaque segment sur la Timeline source."
+---
+
+# Studio Workbench, Hook Studio et Timeline source
+
+AutoClip n'est jamais une boîte noire verrouillée. Une fois que l'IA a effectué le gros du travail — repérer les segments à forte énergie, aligner les sous-titres mot à mot et suivre les intervenants — ouvrez n'importe quel clip dans le **Studio 3 volets** pour diriger les 20 % finaux avec la précision d'un outil de bureau.
+
+## 1. Le Studio Workbench à 3 volets
+
+Cliquez sur **Studio** sur n'importe quelle carte de projet ou résultat de clip pour ouvrir l'espace de montage complet sur ordinateur :
+
+<Frame caption="Studio 3 volets en train d'éditer Dario & Daniela Amodei (interview de 42 min) : rail de clips repliable, scène 9:16, timeline continue et 36 styles phares">
+  <img src="/images/v1.6/workbench-dario-en.gif" alt="Visite guidée du Studio 3 volets d'AutoClip" />
+</Frame>
+
+- **À gauche — Rail de clips repliable :** passez instantanément d'un clip généré ou d'un brouillon à l'autre dans le projet, créez de nouvelles versions ou comparez des variantes d'accroche A/B côte à côte.
+- **Au centre — Scène interactive :** basculez entre **Édition en direct** et **Aperçu du rendu**, et **faites glisser la vidéo horizontalement directement sur la scène** pour ajuster avec précision le cadrage portrait de chaque plan.
+- **En bas — Timeline virtuelle continue multi-scènes :**
+  - Faites glisser les poignées de scène pour resserrer les points d'entrée/sortie
+  - Appuyez sur **`S`** (ou cliquez sur **Scinder**) pour couper à la position de la tête de lecture
+  - Cliquez sur **Supprimer les pauses** (coupe serrée en un clic) pour éliminer les temps morts
+  - **Annuler / Rétablir** complet (`Cmd/Ctrl+Z`) et **enregistrement automatique toutes les 1,5 seconde**
+- **À droite — Inspecteur contextuel à 5 onglets :** **Cadrage** (format d'image, 36 styles de montage, recadrage automatique), **Sous-titres** (édition mot à mot), **Accroche** (3 premières secondes), **Habillage** (activation de la carte de titre, incrustation des sous-titres, couleurs de marque) et **Assistant IA**.
+
+<Frame caption="Glissement horizontal direct du cadrage et stylisation des sous-titres en direct sur Theo (t3.gg) dans Studio Workbench">
+  <img src="/images/v1.6/workbench-theo-en.jpg" alt="Glissement du cadrage dans Studio Workbench sur Theo t3.gg" />
+</Frame>
+
+## 2. Hook Studio — Les 3 premières secondes
+
+Les 3 premières secondes déterminent si le spectateur reste ou balaie l'écran. Passez à l'onglet **Accroche (Hook)** dans l'inspecteur de droite pour transformer n'importe quel clip en plusieurs variantes captivantes :
+
+<Frame caption="Hook Studio sur Elon Musk : 3 angles de titres d'ouverture orthogonaux, création par lots de versions multiples et amorce audio Highlight Lead-In à 0:00">
+  <img src="/images/v1.6/hook-studio-musk-en.gif" alt="Démo Hook Studio 3 premières secondes sur Elon Musk" />
+</Frame>
+
+### Deux super-pouvoirs d'accroche indépendants
+
+1. **Titres d'ouverture sous 3 angles + versions A/B par lots**
+   - Cliquez sur **Générer 3 idées d'ouverture** pour synthétiser trois accroches distinctes ancrées dans la transcription réelle :
+     - **Contre-intuitif (Contrarian)** — Démarrez par une affirmation inattendue qui stoppe le défilement
+     - **Données et résultats (Data & Result)** — Placez d'emblée les chiffres concrets ou les enjeux
+     - **Question** — Ouvrez sur un écart de curiosité incisif pour le spectateur
+   - Cochez 2 ou 3 cases et cliquez sur **Créer les versions** pour générer des variantes de brouillons A/B prêtes à exporter en un clic.
+2. **Highlight Lead-In (Pré-générique à 0:00)**
+   - Activez l'interrupteur indépendant **Highlight Lead-In** pour écouter des extraits sonores authentiques et percutants tirés de la suite du clip.
+   - AutoClip place votre teaser de 2 à 5 secondes tout au début à **`0:00`** (visible sous forme d'un bloc bleu dédié **`Hook`** sur la timeline) et l'étiquette avec un marqueur **`[HOOK]`** lors de l'exportation vers Premiere, Resolve, Final Cut Pro, CapCut ou Jianying.
+
+<Frame caption="Vue statique détaillée : clip d'Elon Musk avec amorce 0:00 (4,3 s) active sur la timeline et 2 angles d'ouverture en file d'attente pour les versions par lots">
+  <img src="/images/v1.6/hook-studio-musk-en.jpg" alt="Vue détaillée de Hook Studio sur Elon Musk" />
+</Frame>
+
+## 3. Timeline source (Page de résultats du projet)
+
+Lorsque vous découpez un podcast de 40 minutes ou un stream de 3 heures en plus de 10 Shorts, vous voulez souvent vérifier où se situe chaque coupe dans la vidéo d'origine afin de contrôler le contexte et d'éviter les chevauchements.
+
+Dépliez **Timeline source** sur la page de résultats du projet :
+
+<Frame caption="Timeline source sur Dario & Daniela Amodei (42:05) : chaque scène de brouillon positionnée proportionnellement avec une précision à la milliseconde">
+  <img src="/images/v1.6/source-timeline-dario-en.jpg" alt="Timeline source sur la page de résultats du projet" />
+</Frame>
+
+- **Échelle proportionnelle sur toute la durée :** chaque ligne situe exactement la plage de coupe par rapport à la durée totale de la vidéo source.
+- **Cliquer pour sauter en contexte :** cliquer sur une ligne met en pause et positionne le lecteur source directement à ce point d'entrée à la milliseconde près pour écouter immédiatement le contexte environnant.
+- **Brouillons et clips hérités :** passez proprement des scènes de brouillons enregistrées (en conservant l'ordre `Scene n/total` pour les montages multi-scènes) aux listes complètes paginées de clips (plus de 100 clips pris en charge sans ralentissement).

@@ -1,0 +1,53 @@
+---
+title: "Native NLE Export (CapCut, Jianying, Premiere, Resolve & FCP)"
+description: "Export lossless timelines with cuts, portrait framing, synced SRT captions, and [HOOK] markers directly into professional video editors."
+---
+
+# Native NLE Project Export
+
+AutoClip never traps your edits inside a proprietary cloud renderer. Let AI finish the first **80% of rough cutting, speaker framing, caption timing, and hook selection** — then export a native, non-destructive timeline straight into your favorite professional editor for final color grading, B-roll, or sound design.
+
+<Frame caption="Export dialog switcher (Render MP4 | Export NLE Project) on Garry Tan (YC): export to Premiere Pro, DaVinci Resolve, Jianying Pro, CapCut Desktop, Final Cut Pro, or EDL">
+  <img src="/images/v1.6/nle-export-garry-en.gif" alt="Native NLE Export dialog walkthrough" />
+</Frame>
+
+## Supported NLE Formats
+
+Click **Export video** in the top-right of the Studio Workbench and switch from **Render MP4** to **Export NLE Project**:
+
+| Target Editor | Format | Delivery Modes | What Is Preserved |
+| :--- | :--- | :--- | :--- |
+| **CapCut Desktop** | Native `draft_content.json` + XML fallback | **1-Click Local Draft Write** (Desktop) or `.zip` | Multi-scene cuts, 9:16/16:9 framing, synced captions, opening title & `[HOOK]` markers |
+| **Jianying Pro (剪映专业版)** | Native `draft_content.json` + XML fallback | **1-Click Local Draft Write** (Desktop) or `.zip` | Multi-scene cuts, framing, synced captions, title track & `[HOOK]` markers |
+| **Premiere Pro / DaVinci Resolve** | FCP7 XML (`timeline.xml`) + re-timed `subtitles.srt` | `.zip` package | Exact frame-accurate cuts, horizontal crop transforms, lossless source media link, `[HOOK]` markers |
+| **Final Cut Pro / DaVinci Resolve** | FCPXML 1.10 + `subtitles.srt` | `.zip` package | Native FCPXML timeline, connected caption titles, lossless source media link, `[HOOK]` markers |
+| **Universal Cut List** | CMX 3600 EDL + `subtitles.srt` | `.zip` package | Industry-standard plain-text timecode EDL compatible with Avid & all major NLEs |
+
+<Frame caption="All 5 lossless NLE targets available directly inside Studio Export">
+  <img src="/images/v1.6/nle-export-garry-en.jpg" alt="NLE Export targets in AutoClip" />
+</Frame>
+
+## 1-Click Local Draft Writing (Jianying Pro & CapCut Desktop)
+
+When running **AutoClip Desktop** on macOS or Windows:
+1. AutoClip automatically detects your local **Jianying Pro** or **CapCut Desktop** drafts directory.
+2. Select **Jianying Pro** or **CapCut Desktop** and choose **Write directly to local drafts**.
+3. Open CapCut / Jianying — your AutoClip timeline appears immediately as a ready-to-edit project with zero manual import steps.
+
+<Tip>
+**Lossless Source Linking:** NLE exports reference your original local source video directly (zero re-encoding quality loss and instantaneous export in under 1 second). Keep the source video in place when opening the project in Premiere, Resolve, or Final Cut Pro.
+</Tip>
+
+## Importing XML / FCPXML into Your Editor
+
+<AccordionGroup>
+  <Accordion title="Premiere Pro (FCP7 XML)">
+    Unzip the exported package, then choose **File → Import** and select `timeline.xml`. Import `subtitles.srt` onto the caption track if you want editable Premiere text captions alongside your cuts and `[HOOK]` markers.
+  </Accordion>
+  <Accordion title="DaVinci Resolve (XML or FCPXML 1.10)">
+    Go to **File → Import → Timeline...** and select `timeline.xml` or `timeline.fcpxml`. Point Resolve to your local source video folder if prompted, and drag `subtitles.srt` onto a Subtitle Track.
+  </Accordion>
+  <Accordion title="Final Cut Pro (FCPXML 1.10)">
+    Choose **File → Import → XML...** and pick the exported `.fcpxml` file. Connected caption titles and `[HOOK]` markers load directly onto the magnetic timeline.
+  </Accordion>
+</AccordionGroup>
