@@ -29,6 +29,7 @@ Find quick answers to common installation, model configuration, subtitle renderi
     - **Desktop App:** AutoClip bundles its own portable Python and FFmpeg runtime. If an export fails immediately, check that you have at least 5–10 GB of free disk space and that your antivirus did not quarantine `ffmpeg` inside the AutoClip install folder.
     - **CLI / MCP Server:** Ensure `ffmpeg` is installed and accessible in your shell `PATH` (`ffmpeg -version`).
     - **Local ASR (Whisper / SenseVoice):** The first run downloads speech model weights. If your network drops mid-download, retry or test the pipeline first by importing a local video paired with an `.srt` file.
+    - **Whisper download stuck at 0% (mainland China):** Upgrade to v1.6.5 or later. When `huggingface.co` is unreachable, AutoClip downloads Whisper models from ModelScope first, then falls back to `hf-mirror.com`. Stalled downloads now time out instead of hanging.
   </Accordion>
 
   <Accordion title="Ollama Qwen3 / Qwen3.5 hangs or times out during Test & Enable">
