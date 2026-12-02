@@ -79,6 +79,9 @@ If you installed globally with `pip install autoclip-mcp` instead of `uvx`, poin
 | `start_quick_output` | Launches an asynchronous clipping and packaging job from a local video path or supported HTTPS URL (YouTube / Bilibili) |
 | `get_quick_output_status` | Polls job `progress`, `stage`, `eta`, and `poll_after_sec`, returning final `video_path`, `cover_path`, `post`, and `kit_path` when complete |
 | `cancel_job` | Safely terminates active FFmpeg render processes while preserving any clips already completed |
+| `list_recordings` | Read-only scan of a folder (or your OBS recording folder, then `~/Movies` / `~/Videos`) that returns the newest video files with absolute paths, sizes and age. Accepts `directory`, `limit` (up to 50) and `since_hours` |
+| `prepare_media` | Zero-API-key step 1: imports a local video or YouTube / Bilibili URL, transcribes it locally and returns `project_id`, `srt_path` and transcript segments without calling any LLM |
+| `render_from_plan` | Zero-API-key step 2: renders the clip plan your agent wrote (`start`, `end`, `title`, optional `hook`, `cover_title`, `caption`, `tags`) into videos, covers and ZIP kits locally |
 
 ### Example `start_quick_output` Payload
 
@@ -94,9 +97,23 @@ If you installed globally with `pip install autoclip-mcp` instead of `uvx`, poin
 
 Supported platform IDs: `tiktok`, `youtube_shorts`, `instagram_reels`, `youtube_long`, `douyin`, `xiaohongshu`, `bilibili`.
 
+## MCP prompts
+
+AutoClip also ships ready-made MCP prompts that chain these tools for common jobs. Pick them from your client's prompt menu:
+
+| Prompt | What it does |
+| :--- | :--- |
+| `clip_obs_gaming_highlights` | Finds your latest OBS recordings with `list_recordings` and turns the best gaming moments into vertical highlights |
+| `clip_podcast_to_shorts` | Cuts a YouTube / Bilibili or local podcast into multi-platform vertical clips, covers and publish kits |
+| `clip_zero_api_key` | Runs `prepare_media`, lets your agent pick the highlights from the transcript, then calls `render_from_plan`, with no extra model API key |
+| `clone_viral_style` | Clones the caption layout and colors of a reference video into a new template and renders your video with it |
+| `batch_repurpose_folder` | Processes every video in a folder one at a time and returns a summary table |
+
 ## Example Agent Prompts
 
 Once connected, prompt your AI agent in natural language:
+
+- *"Find last night's OBS recordings (`list_recordings`) and clip the best moments into YouTube Shorts."*
 
 - *"Clip `/Users/me/Videos/interview.mp4` into vertical TikTok and YouTube Shorts using the `editorial` template and give me the output folder."*
 - *"List all available AutoClip styles (`list_styles`), then re-render clip #2 in `street` style."*
