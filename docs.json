@@ -321,5 +321,39 @@
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/cn/models",
+      "destination": "/cn/providers"
+    },
+    {
+      "source": "/cn/model-config",
+      "destination": "/cn/providers"
+    },
+    {
+      "source": "/cn/llm",
+      "destination": "/cn/providers"
+    },
+    {
+      "source": "/cn/local-models",
+      "destination": "/cn/providers"
+    },
+    {
+      "source": "/en/cli-mcp",
+      "destination": "/en/mcp"
+    },
+    {
+      "source": "/en/cli",
+      "destination": "/en/mcp"
+    },
+    {
+      "source": "/docs/installation",
+      "destination": "/en/installation"
+    },
+    {
+      "source": "/installation/windows",
+      "destination": "/en/installation"
+    }
+  ]
 }
