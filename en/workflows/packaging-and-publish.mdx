@@ -1,6 +1,6 @@
 ---
 title: "Packaging, Covers & Publishing"
-description: "Generate animated captions, auto-designed thumbnails and covers, platform export presets, and multi-platform publishing via Upload-Post."
+description: "Generate animated captions, auto-designed thumbnails and covers, platform export presets, and and publishing to 13 platforms through Platform Connectors."
 ---
 
 Finding the right clip is only half the job — packaging it with readable captions, a scroll-stopping cover, and platform-tailored metadata is what drives clicks and watch time. AutoClip automates the entire post-clipping pipeline locally and lets you publish straight to major social platforms.
@@ -40,17 +40,21 @@ Export individual clips or batch-export an entire episode as **Ready-to-Post Kit
 | **Landscape Highlight** | `16:9` (1920×1080) | 3–15 minutes | YouTube Long, Bilibili, LinkedIn Video |
 | **Square / Feed** | `1:1` or `4:5` | 30–120 seconds | LinkedIn, X (Twitter), Instagram Feed |
 
-## 4. Multi-Platform Publishing (Upload-Post)
+## 4. Multi-Platform Publishing
 
-Skip manual drag-and-drop uploads across five browser tabs. Connect **Upload-Post** in AutoClip's Publish panel to distribute finished clips, covers, and titles directly to:
+Skip manual drag-and-drop uploads across a dozen browser tabs. Open **Settings → Publish → Platform Connectors** to connect your accounts once. AutoClip groups the 13 supported platforms by how they connect:
 
-- **YouTube Shorts**
-- **TikTok**
-- **Instagram Reels**
-- **LinkedIn**
-- **X (Twitter)**
+| Group | Platforms | How it connects |
+| :--- | :--- | :--- |
+| **Direct Connect** | Bilibili, Bluesky | Connects from your device with no third-party relay. Scan a QR code with the Bilibili mobile app (or paste your cookies manually), and sign in to Bluesky with your handle and an App Password. |
+| **Global Gateway Publishing** | YouTube (Shorts and landscape), TikTok, Instagram, X, LinkedIn, Threads | Add a **Zernio** or **Upload-Post** API key. Every account linked in that gateway becomes available for instant publishing and scheduling. |
+| **Zero-Risk Local Launcher** | Douyin, Xiaohongshu, WeChat Channels, Kuaishou | No login required. One click copies the caption and hashtags, reveals the video file, and opens the official creator upload page. |
 
-<Frame caption="Multi-Platform Publishing — schedule or publish clips directly via Upload-Post">
+Credentials for direct connectors and gateway keys are stored locally on your machine. Direct Bluesky publishing does not support scheduling yet. To schedule Bluesky posts, publish through Upload-Post instead.
+
+From the command line, run `autoclip publish --bilibili-login` to connect Bilibili by scanning a QR code in your terminal.
+
+<Frame caption="Multi-Platform Publishing — schedule or publish clips directly from AutoClip">
   <img src="/images/feature-publish.png" alt="AutoClip multi-platform publishing" />
 </Frame>
 
