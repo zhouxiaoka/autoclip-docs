@@ -7,7 +7,7 @@ Find quick answers to common installation, model configuration, subtitle renderi
 
 <AccordionGroup>
   <Accordion title="macOS says 'AutoClip is damaged' or 'Unidentified developer'">
-    Because AutoClip is community-built open-source software, macOS Gatekeeper may block the first launch until Apple Developer ID notarization is active on all releases.
+    Starting in v1.7.3, the macOS Apple Silicon build is signed with an Apple Developer ID and notarized, so it opens without this warning. The steps below are for older or unsigned builds that macOS Gatekeeper blocks on first launch.
 
     1. Right-click (or Control-click) **AutoClip.app** in **Applications** and choose **Open**, then confirm **Open**.
     2. Alternatively, open **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**.

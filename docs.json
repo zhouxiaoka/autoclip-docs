@@ -354,6 +354,14 @@
     {
       "source": "/installation/windows",
       "destination": "/en/installation"
+    },
+    {
+      "source": "/en/workflows/nle-export",
+      "destination": "/en/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/en/workflows/studio-workbench",
+      "destination": "/en/workflows/style-cloner"
     }
   ]
 }
