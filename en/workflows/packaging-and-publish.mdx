@@ -1,6 +1,6 @@
 ---
 title: "Packaging, Covers & Publishing"
-description: "Generate animated captions, auto-designed thumbnails and covers, platform export presets, and and publishing to 13 platforms through Platform Connectors."
+description: "Generate animated captions, auto-designed thumbnails and covers, platform export presets, and publishing to 13 platforms through Platform Connectors."
 ---
 
 Finding the right clip is only half the job â€” packaging it with readable captions, a scroll-stopping cover, and platform-tailored metadata is what drives clicks and watch time. AutoClip automates the entire post-clipping pipeline locally and lets you publish straight to major social platforms.
@@ -50,7 +50,11 @@ Skip manual drag-and-drop uploads across a dozen browser tabs. Open **Settings â
 | **Global Gateway Publishing** | YouTube (Shorts and landscape), TikTok, Instagram, X, LinkedIn, Threads | Add a **Zernio** or **Upload-Post** API key. Every account linked in that gateway becomes available for instant publishing and scheduling. |
 | **Zero-Risk Local Launcher** | Douyin, Xiaohongshu, WeChat Channels, Kuaishou | No login required. One click copies the caption and hashtags, reveals the video file, and opens the official creator upload page. |
 
-Credentials for direct connectors and gateway keys are stored locally on your machine. Direct Bluesky publishing does not support scheduling yet. To schedule Bluesky posts, publish through Upload-Post instead.
+Credentials for direct connectors and gateway keys are stored locally on your machine.
+
+<Note>
+  **Privacy and scheduling limits:** Only YouTube, TikTok, and Bilibili honor private visibility. If you choose private for any other platform, AutoClip blocks the submission instead of publishing it publicly. Scheduled posts must be at least 5 minutes ahead through Zernio or Upload-Post, and Zernio schedules up to 7 days ahead. Bilibili schedules from 2 hours to 15 days ahead. Direct Bluesky and the local launcher platforms (Douyin, Xiaohongshu, WeChat Channels, Kuaishou) publish immediately and cannot be scheduled.
+</Note>
 
 From the command line, run `autoclip publish --bilibili-login` to connect Bilibili by scanning a QR code in your terminal.
 
@@ -61,3 +65,7 @@ From the command line, run `autoclip publish --bilibili-login` to connect Bilibi
 <Tip>
   **Review Before Publishing:** Every generated title, caption, and cover can be edited inline on the result card before you click Publish. You can also export locally first and schedule posts later.
 </Tip>
+
+### Publish Calendar
+
+Open the **Publish Calendar** tab in the top header to track every published and scheduled post across all projects. Switch between **Month**, **Week**, and **List** views, and filter by project, platform, or status. Click **Refresh status** to sync the latest results from each platform, and select a post to open its details in a side drawer.
