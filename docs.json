@@ -340,12 +340,180 @@
       "destination": "/cn/providers"
     },
     {
+      "source": "/en/models",
+      "destination": "/en/providers"
+    },
+    {
+      "source": "/en/model-config",
+      "destination": "/en/providers"
+    },
+    {
+      "source": "/en/llm",
+      "destination": "/en/providers"
+    },
+    {
+      "source": "/en/local-models",
+      "destination": "/en/providers"
+    },
+    {
+      "source": "/ja/models",
+      "destination": "/ja/providers"
+    },
+    {
+      "source": "/ja/model-config",
+      "destination": "/ja/providers"
+    },
+    {
+      "source": "/ja/llm",
+      "destination": "/ja/providers"
+    },
+    {
+      "source": "/ja/local-models",
+      "destination": "/ja/providers"
+    },
+    {
+      "source": "/ko/models",
+      "destination": "/ko/providers"
+    },
+    {
+      "source": "/ko/model-config",
+      "destination": "/ko/providers"
+    },
+    {
+      "source": "/ko/llm",
+      "destination": "/ko/providers"
+    },
+    {
+      "source": "/ko/local-models",
+      "destination": "/ko/providers"
+    },
+    {
+      "source": "/es/models",
+      "destination": "/es/providers"
+    },
+    {
+      "source": "/es/model-config",
+      "destination": "/es/providers"
+    },
+    {
+      "source": "/es/llm",
+      "destination": "/es/providers"
+    },
+    {
+      "source": "/es/local-models",
+      "destination": "/es/providers"
+    },
+    {
+      "source": "/pt/models",
+      "destination": "/pt/providers"
+    },
+    {
+      "source": "/pt/model-config",
+      "destination": "/pt/providers"
+    },
+    {
+      "source": "/pt/llm",
+      "destination": "/pt/providers"
+    },
+    {
+      "source": "/pt/local-models",
+      "destination": "/pt/providers"
+    },
+    {
+      "source": "/fr/models",
+      "destination": "/fr/providers"
+    },
+    {
+      "source": "/fr/model-config",
+      "destination": "/fr/providers"
+    },
+    {
+      "source": "/fr/llm",
+      "destination": "/fr/providers"
+    },
+    {
+      "source": "/fr/local-models",
+      "destination": "/fr/providers"
+    },
+    {
+      "source": "/ru/models",
+      "destination": "/ru/providers"
+    },
+    {
+      "source": "/ru/model-config",
+      "destination": "/ru/providers"
+    },
+    {
+      "source": "/ru/llm",
+      "destination": "/ru/providers"
+    },
+    {
+      "source": "/ru/local-models",
+      "destination": "/ru/providers"
+    },
+    {
       "source": "/en/cli-mcp",
       "destination": "/en/mcp"
     },
     {
       "source": "/en/cli",
       "destination": "/en/mcp"
+    },
+    {
+      "source": "/cn/cli-mcp",
+      "destination": "/cn/mcp"
+    },
+    {
+      "source": "/cn/cli",
+      "destination": "/cn/mcp"
+    },
+    {
+      "source": "/ja/cli-mcp",
+      "destination": "/ja/mcp"
+    },
+    {
+      "source": "/ja/cli",
+      "destination": "/ja/mcp"
+    },
+    {
+      "source": "/ko/cli-mcp",
+      "destination": "/ko/mcp"
+    },
+    {
+      "source": "/ko/cli",
+      "destination": "/ko/mcp"
+    },
+    {
+      "source": "/es/cli-mcp",
+      "destination": "/es/mcp"
+    },
+    {
+      "source": "/es/cli",
+      "destination": "/es/mcp"
+    },
+    {
+      "source": "/pt/cli-mcp",
+      "destination": "/pt/mcp"
+    },
+    {
+      "source": "/pt/cli",
+      "destination": "/pt/mcp"
+    },
+    {
+      "source": "/fr/cli-mcp",
+      "destination": "/fr/mcp"
+    },
+    {
+      "source": "/fr/cli",
+      "destination": "/fr/mcp"
+    },
+    {
+      "source": "/ru/cli-mcp",
+      "destination": "/ru/mcp"
+    },
+    {
+      "source": "/ru/cli",
+      "destination": "/ru/mcp"
     },
     {
       "source": "/docs/installation",
