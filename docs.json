@@ -362,6 +362,62 @@
     {
       "source": "/en/workflows/studio-workbench",
       "destination": "/en/workflows/style-cloner"
+    },
+    {
+      "source": "/cn/workflows/nle-export",
+      "destination": "/cn/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/cn/workflows/studio-workbench",
+      "destination": "/cn/workflows/style-cloner"
+    },
+    {
+      "source": "/ja/workflows/nle-export",
+      "destination": "/ja/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/ja/workflows/studio-workbench",
+      "destination": "/ja/workflows/style-cloner"
+    },
+    {
+      "source": "/ko/workflows/nle-export",
+      "destination": "/ko/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/ko/workflows/studio-workbench",
+      "destination": "/ko/workflows/style-cloner"
+    },
+    {
+      "source": "/es/workflows/nle-export",
+      "destination": "/es/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/es/workflows/studio-workbench",
+      "destination": "/es/workflows/style-cloner"
+    },
+    {
+      "source": "/pt/workflows/nle-export",
+      "destination": "/pt/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/pt/workflows/studio-workbench",
+      "destination": "/pt/workflows/style-cloner"
+    },
+    {
+      "source": "/fr/workflows/nle-export",
+      "destination": "/fr/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/fr/workflows/studio-workbench",
+      "destination": "/fr/workflows/style-cloner"
+    },
+    {
+      "source": "/ru/workflows/nle-export",
+      "destination": "/ru/workflows/packaging-and-publish"
+    },
+    {
+      "source": "/ru/workflows/studio-workbench",
+      "destination": "/ru/workflows/style-cloner"
     }
   ]
 }
