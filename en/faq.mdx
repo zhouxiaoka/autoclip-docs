@@ -7,7 +7,7 @@ Find quick answers to common installation, model configuration, subtitle renderi
 
 <AccordionGroup>
   <Accordion title="macOS says 'AutoClip is damaged' or 'Unidentified developer'">
-    Because AutoClip is community-built open-source software, macOS Gatekeeper may block the first launch until Apple Developer ID notarization is active on all releases.
+    Starting in v1.7.3, the macOS Apple Silicon build is signed with an Apple Developer ID and notarized, so it opens without this warning. The steps below are for older or unsigned builds that macOS Gatekeeper blocks on first launch.
 
     1. Right-click (or Control-click) **AutoClip.app** in **Applications** and choose **Open**, then confirm **Open**.
     2. Alternatively, open **System Settings → Privacy & Security**, scroll to the bottom, and click **Open Anyway**.
@@ -29,6 +29,7 @@ Find quick answers to common installation, model configuration, subtitle renderi
     - **Desktop App:** AutoClip bundles its own portable Python and FFmpeg runtime. If an export fails immediately, check that you have at least 5–10 GB of free disk space and that your antivirus did not quarantine `ffmpeg` inside the AutoClip install folder.
     - **CLI / MCP Server:** Ensure `ffmpeg` is installed and accessible in your shell `PATH` (`ffmpeg -version`).
     - **Local ASR (Whisper / SenseVoice):** The first run downloads speech model weights. If your network drops mid-download, retry or test the pipeline first by importing a local video paired with an `.srt` file.
+    - **Whisper download stuck at 0% (mainland China):** Upgrade to v1.6.7 or later. When `huggingface.co` is unreachable, AutoClip downloads Whisper models from ModelScope first, then falls back to `hf-mirror.com`. Stalled downloads now time out instead of hanging.
   </Accordion>
 
   <Accordion title="Ollama Qwen3 / Qwen3.5 hangs or times out during Test & Enable">
